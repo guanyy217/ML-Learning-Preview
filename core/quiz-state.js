@@ -81,6 +81,11 @@
       total: items.length
     };
   }
-  const api = {create, submit, retry, valid, result, shuffleOptions};
+  // 题型名称；两个选项恰为“正确／错误”的单选题按判断题显示。
+  const NAMES = {s: "单选题", m: "多选题", n: "计算题", f: "填空题", o: "排序题", p: "配对题"};
+  function typeName(q) {
+    return q.type ==="s" && q.options?.length ===2 && q.options.includes("正确") && q.options.includes("错误")?"判断题": NAMES[q.type];
+  }
+  const api = {create, submit, retry, valid, result, shuffleOptions, typeName};
   if(typeof module !=="undefined")module.exports = api; else root.QuizState = api;
 })(typeof window ==="undefined"?globalThis: window);

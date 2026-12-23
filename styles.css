@@ -3764,6 +3764,14 @@ dialog input,textarea {
 .quiz-body .question { font-size: clamp(21px, 2vw, 26px); line-height: 1.65; margin: 0; font-weight: 720; overflow-wrap: anywhere; }
 .quiz-answer-title { margin: 0 0 12px; font-size: 15px; font-weight: 780; color: #536c87; }
 .quiz-body .plot { width: min(100%, 620px); height: auto; margin: 16px auto 0; border: 1px solid #e1e8e6; }
+/* 题干引用的数据表：三条线，数字居中。窄屏放不下时单元格折行：短单元格只在空格、标点之后折（不拆开短语），长句才按汉字折。 */
+.quiz-table { margin: 2px 0 16px; max-width: 100%; overflow-x: auto; }
+.quiz-table-caption { margin: 0 0 6px; font-size: 14px; font-weight: 760; color: #3d5566; }
+.quiz-table table { width: auto; min-width: 62%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.quiz-table th,.quiz-table td { padding: 7px 18px; border: 0; text-align: center; white-space: normal; line-height: 1.5; word-break: keep-all; color: #26364a; }
+.quiz-table .phrase { word-break: normal; }
+.quiz-table th { font-weight: 760; border-top: 2px solid #4d76b1; border-bottom: 1px solid #9fb3c8; background: none; }
+.quiz-table tr:last-child td { border-bottom: 2px solid #4d76b1; }
 .quiz-interaction .option-grid { gap: 10px; }
 .quiz-interaction .option-grid > .option-grid { min-width: 0; }
 .quiz-interaction .option-text { line-height: 1.55; }
@@ -3830,12 +3838,17 @@ dialog input,textarea {
   .quiz-interaction .option { min-height: 52px; padding: 9px 11px; }
   .quiz-footer { padding-inline: 0; margin-top: 10px; }
   .quiz-answer-title { font-size: 14px; margin-bottom: 9px; }
+  .quiz-table table { font-size: 14px; }
+  .quiz-table th,.quiz-table td { padding: 6px 10px; }
   .lesson-intro { grid-template-columns: minmax(0,1fr); gap: 20px; align-content: start; padding: 24px 20px; }
   .lesson-main { display: contents; }
   .lesson-main .lesson-kicker { margin: 0; }
   .lesson-main h1,.lesson-main .lesson-concept { margin: 0; }
   .lesson-example { padding: 20px; grid-row: 5; }
   .lesson-start { margin: 0; max-width: none; }
+}
+@media(max-width: 480px) {
+  .quiz-table th,.quiz-table td { padding: 6px 8px; }
 }
 @media(max-width: 1000px) {
   /* 移动端参数进入文档流，图表吸顶，拖动时仍能直接观察。 */

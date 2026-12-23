@@ -239,9 +239,9 @@
     trigger.append(mark, label, icon("M6 9l6 6 6-6"));
     $("courseMenu").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.course ===active)));
   }
-  // 根据关卡布局绘制连线并更新各节点进度。
+  // 根据关卡布局绘制连线并更新各节点进度；相邻章节在两套配色间交替。
   function chapterTrail(ch, next) {
-    const section = el("section", "trail-section "+(ch.id ==="02"?"chapter-two": "chapter-one"));
+    const section = el("section", "trail-section "+(Number(ch.id)%2 ===0?"chapter-two": "chapter-one"));
     section.id = "chapter-"+ch.id;
     const count = ch.units.filter(completion).length, header = el("div", "trail-banner"), title = el("div");
     title.append(el("div", "trail-chapter", "第 "+Number(ch.id)+" 章"), el("h2", "", ch.title));
@@ -473,7 +473,7 @@
   // 错题本支持按订正状态筛选、搜索和批量复习。
   function practice() {
     head("错题本");
-    const qs = summary(course()).qs, types = {s: "单选题", m: "多选题", n: "计算题", f: "填空题", o: "排序题", p: "配对题"};
+    const qs = summary(course()).qs;
     const box = card(),
       header = el("div", "wrongbook-head"),
       numbers = el("div", "wrongbook-count"),
@@ -538,7 +538,7 @@
           row = el("article", "wrongbook-item"),
           main = el("div", "wrongbook-info"),
           meta = el("div", "wrongbook-meta");
-        meta.append(el("span", "pill "+(corrected?"green": entry.wrongCount?"wrongbook-red": "gold"), corrected?"已订正": entry.wrongCount?"待巩固": "手动添加"), el("span", "small muted", types[q.type] || ""), el("span", "small muted", "答错 "+entry.wrongCount+" 次"));
+        meta.append(el("span", "pill "+(corrected?"green": entry.wrongCount?"wrongbook-red": "gold"), corrected?"已订正": entry.wrongCount?"待巩固": "手动添加"), el("span", "small muted", QuizState.typeName(q)), el("span", "small muted", "答错 "+entry.wrongCount+" 次"));
         main.append(meta, el("strong", "wrongbook-prompt", q.prompt), el("span", "small muted", byUnit.get(q.unit)?.title || ""));
         if(entry.lastValue != null)main.append(el("span", "small wrongbook-answer", "最近错误作答："+displayAnswer(q, entry.lastValue)));
         const actions = el("div", "wrongbook-actions");

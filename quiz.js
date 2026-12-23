@@ -6,7 +6,6 @@
     const persist = () => api.saveDraft?.(session);
     // 首次显示即保存排列，尚未作答就刷新也不会重新洗牌。
     persist();
-    const types = {s: "单选题", m: "多选题", n: "计算题", f: "填空题", o: "排序题", p: "配对题"};
     // 将六类题型的结构化答案转换为学生可读文本。
     function answerText(q) {
       if(q.type ==="s")return q.options[q.answer];
@@ -106,6 +105,33 @@
       wrap.append(canvas);
       return wrap;
     }
+    // 显示宽度按汉字计：汉字、全角符号记 1，其余记 0.55；超过 9 个汉字宽的句子才允许在任意两个字之间折行。
+    function ems(text) {
+      let n = 0;
+      for(const ch of String(text))n += ch.codePointAt(0) >= 0x2e80?1: .55;
+      return n;
+    }
+    // 数据表只有表头一行和数据行；异常结构不渲染，题目仍可作答。
+    function dataTable(data) {
+      const wrap = el("div", "table-wrap quiz-table");
+      if(!Array.isArray(data?.head) || !Array.isArray(data.rows))return wrap;
+      if(data.caption)wrap.append(el("p", "quiz-table-caption", String(data.caption)));
+      const t = el("table"), head = el("tr");
+      const cell = (tag, text) => {
+        const node = el(tag, "", String(text));
+        if(ems(text)>9)node.classList.add("phrase");
+        return node;
+      };
+      data.head.forEach(h => head.append(cell("th", h)));
+      t.append(head);
+      data.rows.forEach(r => {
+        const row = el("tr");
+        if(Array.isArray(r))r.forEach(c => row.append(cell("td", c)));
+        t.append(row);
+      });
+      wrap.append(t);
+      return wrap;
+    }
     // 切题前保存草稿，避免返回上一题时丢失输入。
     function navigate(i) {
       session.index = i;
@@ -144,7 +170,7 @@
       });
       wrap.append(jump);
       const card = el("section", "quiz-body"), ctx = api.context?.(q) || unit, meta = el("div", "quiz-meta");
-      meta.append(el("span", "quiz-location", "第 "+Number(q.chapter)+" 章 / "+ctx.title), el("span", "pill", types[q.type]));
+      meta.append(el("span", "quiz-location", "第 "+Number(q.chapter)+" 章 / "+ctx.title), el("span", "pill", QuizState.typeName(q)));
       if(item.attempts>0 && !checked)meta.append(el("span", "pill gold", "重新练习"));
       if(api.inWrongbook && api.changeBook) {
         const bookActions = el("div", "quiz-book-actions");
@@ -178,7 +204,10 @@
         refreshBookmark();
         meta.append(bookActions);
       }
-      card.append(meta, el("h2", "question", q.prompt));
+      card.append(meta);
+      // 题目自带的数据表放在题干上方，单元格一律按文本写入。
+      if(q.table)card.append(dataTable(q.table));
+      card.append(el("h2", "question", q.prompt));
       if(q.figure)card.append(figure(q.figure));
       const questionArea = el("div", "quiz-question-area");
       while(card.firstChild)questionArea.append(card.firstChild);
