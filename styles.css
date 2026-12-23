@@ -547,16 +547,7 @@ h3 {
 
 .trail-section {
   margin-bottom: 30px;
-  --chapter: #16878b;
-  --chapter-deep: #076068;
-  --trail: #ccdfdf;
   scroll-margin-top: 98px;
-}
-
-.trail-section.chapter-two {
-  --chapter: #437fbd;
-  --chapter-deep: #2d5e98;
-  --trail: #d6e2f1;
 }
 
 .trail-banner {
@@ -575,7 +566,7 @@ h3 {
 .trail-chapter {
   font-size: 13px;
   font-weight: 700;
-  opacity: .87;
+  opacity: .95;
   margin-bottom: 4px;
 }
 
@@ -600,7 +591,7 @@ h3 {
 
 .chapter-progress span {
   font-size: 11px;
-  opacity: .85;
+  opacity: .92;
 }
 
 .trail-map {
@@ -711,8 +702,9 @@ h3 {
 }
 
 .trail-node.current:hover .node-face {
-  background: #3289a6;
+  background: var(--chapter);
   color: white;
+  filter: brightness(1.15);
 }
 
 .trail-node.completed:hover .node-face {
@@ -3699,16 +3691,15 @@ dialog input,textarea {
   --accent: #217b68;
   --accent2: #185b4f;
 }
-.trail-section {
-  --chapter: #217b68;
-  --chapter-deep: #145846;
-  --trail: #cadcd2;
-}
-.trail-section.chapter-two {
-  --chapter: #4568a8;
-  --chapter-deep: #304a82;
-  --trail: #cbd6ed;
-}
+/* 每章一种颜色，八种循环。--chapter 用于章横幅和当前关卡，--chapter-deep 用于底边、标题和讲解页的章号，--trail 用于路径虚线。 */
+.trail-section { --chapter: #217b68; --chapter-deep: #145846; --trail: #cadcd2; }
+.chapter-2 { --chapter: #4568a8; --chapter-deep: #304a82; --trail: #cbd6ed; }
+.chapter-3 { --chapter: #a94f0d; --chapter-deep: #7e3a08; --trail: #e7d4c2; }
+.chapter-4 { --chapter: #8446ad; --chapter-deep: #623382; --trail: #e0d2e4; }
+.chapter-5 { --chapter: #5f7416; --chapter-deep: #47580f; --trail: #d8dbc4; }
+.chapter-6 { --chapter: #b0457f; --chapter-deep: #87335f; --trail: #e9d2da; }
+.chapter-7 { --chapter: #0e7389; --chapter-deep: #0a5667; --trail: #c7dbdc; }
+.chapter-8 { --chapter: #a5232e; --chapter-deep: #7d1a22; --trail: #e7cac9; }
 .trail-banner { border-radius: 17px; }
 .trail-node.upcoming .node-face { background: #ecece5; }
 .learning-rail { background: #fcfbf7; }
@@ -3727,7 +3718,7 @@ dialog input,textarea {
   padding: 42px clamp(20px, 5vw, 64px);
 }
 .lesson-main { min-width: 0; }
-.lesson-kicker { display: block; color: #476a9d; font-weight: 750; margin: 24px 0 12px; }
+.lesson-kicker { display: block; color: var(--chapter-deep, #476a9d); font-weight: 750; margin: 24px 0 12px; }
 .lesson-main h1 { font-size: clamp(28px, 4vw, 43px); margin-bottom: 24px; }
 .lesson-concept { font-size: 18px; line-height: 1.9; max-width: 38em; }
 .lesson-start { display: block; margin: 28px 0 13px; width: 100%; max-width: 330px; }

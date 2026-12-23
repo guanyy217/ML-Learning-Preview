@@ -239,9 +239,11 @@
     trigger.append(mark, label, icon("M6 9l6 6 6-6"));
     $("courseMenu").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.course ===active)));
   }
-  // 根据关卡布局绘制连线并更新各节点进度；相邻章节在两套配色间交替。
+  // 每章一种颜色，八种循环；颜色定义在 styles.css 的 .chapter-1 到 .chapter-8。
+  const chapterTone = id => "chapter-"+((Math.max(1, Number(id) || 1)-1)%8+1);
+  // 根据关卡布局绘制连线并更新各节点进度。
   function chapterTrail(ch, next) {
-    const section = el("section", "trail-section "+(Number(ch.id)%2 ===0?"chapter-two": "chapter-one"));
+    const section = el("section", "trail-section "+chapterTone(ch.id));
     section.id = "chapter-"+ch.id;
     const count = ch.units.filter(completion).length, header = el("div", "trail-banner"), title = el("div");
     title.append(el("div", "trail-chapter", "第 "+Number(ch.id)+" 章"), el("h2", "", ch.title));
@@ -385,7 +387,7 @@
     document.body.classList.add("lesson-mode");
     screen.replaceChildren();
     window.scrollTo(0, 0);
-    const layout = el("article", "lesson-intro"), main = el("div", "lesson-main"), visual = el("aside", "lesson-example");
+    const layout = el("article", "lesson-intro "+chapterTone(unit.questions[0].chapter)), main = el("div", "lesson-main"), visual = el("aside", "lesson-example");
     const back = button("← 学习地图", () => goto("learn"), "quiet");
     main.append(back, el("span", "lesson-kicker", "第 "+Number(unit.questions[0].chapter)+" 章 · "+unit.topic), el("h1", "", unit.title), el("p", "lesson-concept", unit.lesson));
     visual.append(el("h2", "", "例子"), el("p", "", Curriculum.example(unit)));
