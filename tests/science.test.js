@@ -46,7 +46,7 @@ test("前端全部原创题答案判分", () => {
     if(q.type ==="n")assert.equal(sci.mark(q, a+100), false, q.id);
     if(q.type ==="s")assert.equal(sci.mark(q, (a+1)%q.options.length), false, q.id);
   }
-  assert.equal(n, 192);
+  assert.equal(n, 512);
 });
 
 test("PCA: 重复特征的标准化数据保留全部方差", () => {
@@ -66,5 +66,5 @@ test("全部题目的三段提示均存在、无空提示", () => {
     assert.ok(h.every(s => s.trim().length>1), q.id);
     count++;
   }
-  assert.equal(count, 192);
+  assert.equal(count, 512);
 });

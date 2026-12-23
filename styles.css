@@ -3772,6 +3772,12 @@ dialog input,textarea {
 .quiz-table .phrase { word-break: normal; }
 .quiz-table th { font-weight: 760; border-top: 2px solid #4d76b1; border-bottom: 1px solid #9fb3c8; background: none; }
 .quiz-table tr:last-child td { border-bottom: 2px solid #4d76b1; }
+/* 题目出处一行；答题后的出处详情用小字号，原题选项逐行列出。 */
+.quiz-origin { margin: -4px 0 14px; font-size: 13px; color: #6d716c; overflow-wrap: anywhere; }
+.quiz-provenance { font-size: 14px; }
+.quiz-provenance p { margin: 6px 0; overflow-wrap: anywhere; }
+.quiz-provenance a { color: #244d88; }
+.quiz-provenance .quiz-provenance-option { margin: 2px 0 2px 1.4em; color: #3d5566; }
 .quiz-interaction .option-grid { gap: 10px; }
 .quiz-interaction .option-grid > .option-grid { min-width: 0; }
 .quiz-interaction .option-text { line-height: 1.55; }

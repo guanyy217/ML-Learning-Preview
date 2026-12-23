@@ -132,6 +132,34 @@
       wrap.append(t);
       return wrap;
     }
+    // 题目与题源的关系：翻译、改写，还是依据课文编写。
+    function provenanceKind(p) {
+      return p.edit ==="改写"?"中文改写": p.edit ==="课文"?"依据课文编写": "中文翻译";
+    }
+    // 答题后可展开：原题、题源给出的答案和答案依据，供学生和教师核对。据课文编写的题没有原题，只列课文原句。
+    function provenanceBox(p) {
+      const box = el("details", "class-stats quiz-provenance"), link = el("a", "", p.name+" · "+p.item);
+      link.href = p.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const head = el("p", "", "题源：");
+      head.append(link, el("span", "", "（"+p.licence+"，"+provenanceKind(p)+"）"));
+      box.append(el("summary", "", "查看出处与答案依据"), head, el("p", "", (p.edit ==="课文"?"课文原句：": "原题：")+p.original));
+      (p.options || []).forEach((o, i) => box.append(el("p", "quiz-provenance-option", String.fromCharCode(65+i)+". "+o)));
+      box.append(el("p", "", p.key?"题源给出的答案："+p.key: p.edit ==="课文"?"本题依据课文编写，答案由课程组核定。": "题源没有公布答案，答案由课程组依据课文核定。"));
+      // 据课文编写的题，课文原句就是依据，不重复列一遍。
+      if(p.basis && !(p.edit ==="课文" && p.basis === p.original))box.append(el("p", "", "依据（课文原句）："+p.basis));
+      if(p.basisZh)box.append(el("p", "", "依据（中译）："+p.basisZh));
+      if(p.basisUrl) {
+        const ref = el("a", "", "依据所在课文");
+        ref.href = p.basisUrl;
+        ref.target = "_blank";
+        ref.rel = "noopener";
+        box.append(ref);
+      }
+      if(p.note)box.append(el("p", "", "备注："+p.note));
+      return box;
+    }
     // 切题前保存草稿，避免返回上一题时丢失输入。
     function navigate(i) {
       session.index = i;
@@ -205,6 +233,9 @@
         meta.append(bookActions);
       }
       card.append(meta);
+      // 题目出处写在题干上方：开放题源的题目写明题源、条目和许可，其余题目写明依据的课件材料。
+      const p = q.provenance;
+      card.append(el("p", "quiz-origin", "题目出处："+(p?p.name+" · "+p.item+"（"+p.licence+"，"+provenanceKind(p)+"）": q.source?.[2] || "课程题库")));
       // 题目自带的数据表放在题干上方，单元格一律按文本写入。
       if(q.table)card.append(dataTable(q.table));
       card.append(el("h2", "question", q.prompt));
@@ -357,6 +388,7 @@
         interaction.append(feedback);
         const first = item.first;
         interaction.append(el("p", "attempt-note", first.revealed?"首次查看了答案 · 重答属于订正": "首次作答："+(first.correct?"正确":"错误")+(first.assistance?"（使用提示）":"（独立）")));
+        if(p)interaction.append(provenanceBox(p));
         // 按需加载班级统计；访客只显示未连接状态。
         const stats = el("details", "class-stats");
         stats.append(el("summary", "", "查看同学作答统计"));

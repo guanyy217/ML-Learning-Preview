@@ -91,3 +91,45 @@ test("只有“正确／错误”两个选项的单选题显示为判断题", ()
   assert.equal(Quiz.typeName({type: "n"}), "计算题");
   assert.equal(Quiz.typeName({type: "f"}), "填空题");
 });
+
+// 课程组自编题的依据；第 1、2 章沿用它原有的标注。其余题目的 source[2] 由出处对象推出。
+const WRITTEN = ["课件例题（原创题）", "本章专业实践验证结果", "教学示例（自编数据）", "Google MLCC / 西瓜书基础知识（原创题）"];
+
+test("取自开放题源的题目带出处、原题和答案依据", () => {
+  let taken = 0;
+  for(const [u, q] of every(() => null)) {
+    const p = q.provenance;
+    if(!p) {
+      assert(WRITTEN.includes(q.source[2]), q.id + " " + q.source[2]);
+      continue;
+    }
+    taken++;
+    assert(["译", "改写", "课文"].includes(p.edit), q.id);
+    assert.equal(q.source[2], p.edit === "课文"? "据" + p.name + "课文编写（" + p.licence + "）": (p.edit === "改写"?"改写自": "译自") + p.name + "（" + p.licence + "）", q.id);
+    for(const field of ["set", "name", "licence", "item", "original"])assert(typeof p[field] === "string" && p[field].trim(), q.id + " " + field);
+    assert.match(p.url, /^https:\/\//, q.id);
+    assert(Array.isArray(p.options) && p.options.every(o => typeof o === "string" && o.trim()), q.id);
+    assert("key" in p, q.id + " key must be stated, null when the set publishes none");
+    if(p.key !== null)assert(typeof p.key === "string" && p.key.trim(), q.id);
+    // 据课文编写的题：没有原题和题源答案，必须给出课文原句作为依据。
+    if(p.edit === "课文") {
+      assert.equal(p.key, null, q.id);
+      assert.equal(p.options.length, 0, q.id);
+      assert(typeof p.basis === "string" && p.basis.length > 10, q.id);
+      assert.match(p.basisUrl, /^https:\/\//, q.id);
+      continue;
+    }
+    // 题源不公布答案时，必须给出课文原句作为依据。
+    if(p.key === null) {
+      assert(typeof p.basis === "string" && p.basis.length > 20, q.id);
+      assert.match(p.basisUrl, /^https:\/\//, q.id);
+    }
+    if(p.edit === "译")assert.equal(p.options.length, ["s", "m"].includes(q.type)? q.options.length: 0, q.id);
+    // 选项一一对应且顺序不变时，中文答案必须就是题源给出的答案。
+    if(q.type === "s" && /^[A-Z]+$/.test(p.key || "") && p.options.length === q.options.length)
+      assert.equal(q.answer, p.key.charCodeAt(0) - 65, q.id);
+    if(q.type === "m" && /^[A-Z]+$/.test(p.key || "") && p.options.length === q.options.length)
+      assert.deepEqual([...q.answer], [...p.key].map(c => c.charCodeAt(0) - 65), q.id);
+  }
+  assert(taken > 0, "no question taken from an open set");
+});

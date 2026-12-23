@@ -65,7 +65,7 @@ test("服务器判分、重复事件、错题持续保存、答案查看及教�
   assert.equal(r.status,200);const summary=r.data.students[0];
   assert.equal(summary.name,student.name);assert.equal(summary.id,student.id);
   assert.equal(summary.attempts,2);assert.equal(summary.accuracy,.5);assert.equal(summary.first,1);
-  assert.equal(summary.independent,0);assert.equal(summary.wrongbook,1);assert.equal(summary.exposures,1);assert.equal(summary.total,24);
+  assert.equal(summary.independent,0);assert.equal(summary.wrongbook,1);assert.equal(summary.exposures,1);assert.equal(summary.total,64);
   assert.equal(summary.recent.length,3);
   const s2=await login(env,student);
   state=(await call(env,"/api/state",undefined,s2)).data;

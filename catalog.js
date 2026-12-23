@@ -2857,25 +2857,123 @@ window.COURSE_CATALOG = {
                 {
                   "id": "ml-03-01-01",
                   "type": "s",
-                  "prompt": "模型估计某样品属于正类的概率为 0.70，可以据此确定它就是正类。",
+                  "prompt": "线性回归模型的输出，为什么不适合直接当作概率？",
                   "chapter": "03",
                   "course": "ml",
                   "unit": "ml-03-01",
                   "source": [
-                    "教师PPT 第03章 5页",
+                    "教师PPT 第03章 9、11页",
                     "分类任务与分类阈值",
-                    "课件例题（原创题）"
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
                   ],
-                  "explanation": "0.70 只是模型的估计，样品的真实类别要核实后才能确定。",
+                  "explanation": "线性回归的输出可以是任意大或任意小的数，而概率必须在 0 和 1 之间。逻辑回归用 Sigmoid 函数把得分压回 0 到 1。",
+                  "version": 1,
+                  "options": [
+                    "每个特征只有一个权重",
+                    "只有一个输出值",
+                    "偏置项会使输出偏斜",
+                    "它的预测值不限于 0 到 1 之间"
+                  ],
+                  "answer": 3,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Logistic regression 测验第 1 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge?hl=en",
+                    "original": "Why is a linear regression model's output a poor predictor of probability?",
+                    "options": [
+                      "It only has one weight per feature.",
+                      "It only has one output value.",
+                      "The bias parameter skews the output value.",
+                      "Its predictions are not restricted to values between 0 and 1."
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Notice that the linear equation can output very big or very small values of z, but the output of the sigmoid function, y', is always between 0 and 1, exclusive.",
+                    "basisZh": "注意：线性方程可以输出很大或很小的 z 值，而 Sigmoid 函数的输出 y′ 始终严格介于 0 和 1 之间。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-01-02",
+                  "type": "s",
+                  "prompt": "Sigmoid 函数永远不会输出 0，也永远不会输出 1。",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-01",
+                  "source": [
+                    "教师PPT 第03章 9页",
+                    "分类任务与分类阈值",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "Sigmoid 曲线无限接近 0 和 1，但只在输入趋于无穷大或无穷小时才逼近，永远取不到这两个值。",
                   "version": 1,
                   "options": [
                     "正确",
                     "错误"
                   ],
-                  "answer": 1
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Logistic regression 测验第 2 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge?hl=en",
+                    "original": "True or false: A sigmoid function never outputs the value 0 or the value 1.",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "As the input, x, increases, the output of the sigmoid function approaches but never reaches 1. Similarly, as the input decreases, the sigmoid function's output approaches but never reaches 0.",
+                    "basisZh": "随着输入 x 增大，Sigmoid 函数的输出逼近 1 但永远达不到 1。同样，随着输入减小，输出逼近 0 但永远达不到 0。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function?hl=en"
+                  }
                 },
                 {
-                  "id": "ml-03-01-02",
+                  "id": "ml-03-01-03",
+                  "type": "s",
+                  "prompt": "逻辑回归对每个样本给出各类别的概率。关于这些概率，下面哪一句正确？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-01",
+                  "source": [
+                    "教师PPT 第03章 5、11页",
+                    "分类任务与分类阈值",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "每个样本的概率是一个完整分布，各类相加等于 1；所以知道正类概率，就能得到负类概率。",
+                  "version": 1,
+                  "options": [
+                    "同一个样本各类概率之和恒等于 1.0",
+                    "同一类在所有样本上的概率之和恒等于 1.0",
+                    "同一类在各特征上的概率之和恒等于 1.0"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.01 第 7 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_01.md",
+                    "original": "In logistic regression's predict_proba method in scikit-learn, which of the following statements is true regarding the predicted probabilities?",
+                    "options": [
+                      "The sum of probabilities across different classes for a given sample is always equal to 1.0.",
+                      "The sum of probabilities across all samples for a given class is always equal to 1.0.",
+                      "The sum of probabilities across all features for a given class is always equal to 1.0."
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "Since probabilities sum to 1 we can get the class with the highest probability without using the threshold 0.5.",
+                    "basisZh": "由于各类概率之和为 1，不设 0.5 的阈值也能直接取概率最大的那个类别。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/metrics_classification.ipynb",
+                    "note": "原题提到 scikit-learn 的 predict_proba 方法，中文题面去掉了接口名。"
+                  }
+                },
+                {
+                  "id": "ml-03-01-04",
                   "type": "s",
                   "prompt": "某样品的得分为 0。它属于正类的概率是多少？",
                   "chapter": "03",
@@ -2896,7 +2994,7 @@ window.COURSE_CATALOG = {
                   "answer": 0
                 },
                 {
-                  "id": "ml-03-01-03",
+                  "id": "ml-03-01-05",
                   "type": "s",
                   "prompt": "阈值取 0.70 时，表中进入复核名单的是哪一件？",
                   "chapter": "03",
@@ -2941,7 +3039,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-01-04",
+                  "id": "ml-03-01-06",
                   "type": "n",
                   "prompt": "某样品属于正类的概率为 0.70。它属于负类的概率是多少？",
                   "chapter": "03",
@@ -2958,112 +3056,60 @@ window.COURSE_CATALOG = {
                   "verification": "1-0.7"
                 },
                 {
-                  "id": "ml-03-01-05",
-                  "type": "s",
-                  "prompt": "阈值从 0.50 提高到 0.70 后，表中 3.0 厘米那件被移出名单。对此能说什么？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-01",
-                  "source": [
-                    "教师PPT 第03章 12页",
-                    "分类任务与分类阈值",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "移出样品的真实类别还没核实：是真正类就多一次漏报，是真负类就少一次误报。",
-                  "version": 1,
-                  "options": [
-                    "多了一次漏报",
-                    "少了一次误报",
-                    "只是少复核一件"
-                  ],
-                  "answer": 2,
-                  "table": {
-                    "head": [
-                      "直径（厘米）",
-                      "得分",
-                      "正类概率"
-                    ],
-                    "rows": [
-                      [
-                        "2.5",
-                        "−1",
-                        "约 0.27"
-                      ],
-                      [
-                        "3.0",
-                        "0",
-                        "0.50"
-                      ],
-                      [
-                        "3.5",
-                        "1",
-                        "约 0.73"
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "id": "ml-03-01-06",
-                  "type": "f",
-                  "prompt": "在肿瘤分类中，训练时用来对照的、已核实的良恶结果称为____。",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-01",
-                  "source": [
-                    "教师PPT 第03章 6页",
-                    "分类任务与分类阈值",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "已核实的良恶结果是标签（良性 0，恶性 1）；预测新记录时，输入只有当时能测得的直径。",
-                  "version": 1,
-                  "answer": [
-                    "标签",
-                    "真实标签",
-                    "标记",
-                    "类别标签"
-                  ]
-                },
-                {
                   "id": "ml-03-01-07",
                   "type": "s",
-                  "prompt": "用模型判断一条新来的肿瘤记录，可以作为输入的是什么？",
+                  "prompt": "模型估计某样品属于正类的概率为 0.70，可以据此确定它就是正类。",
                   "chapter": "03",
                   "course": "ml",
                   "unit": "ml-03-01",
                   "source": [
-                    "教师PPT 第03章 6页",
+                    "教师PPT 第03章 5页",
                     "分类任务与分类阈值",
                     "课件例题（原创题）"
                   ],
-                  "explanation": "良恶结果正是要预测的对象，此时还不知道；能用的只有已经测得的直径。",
+                  "explanation": "0.70 只是模型的估计，样品的真实类别要核实后才能确定。",
                   "version": 1,
                   "options": [
-                    "测得的肿瘤直径",
-                    "尚未核实的良恶结果",
-                    "两者都可以"
+                    "正确",
+                    "错误"
                   ],
-                  "answer": 0
+                  "answer": 1
                 },
                 {
                   "id": "ml-03-01-08",
                   "type": "s",
-                  "prompt": "模型对某样品的得分升高，它给出的正类概率会怎样？",
+                  "prompt": "下列哪个问题适合用逻辑回归来解决？",
                   "chapter": "03",
                   "course": "ml",
                   "unit": "ml-03-01",
                   "source": [
-                    "教师PPT 第03章 9页",
+                    "教师PPT 第03章 5页",
                     "分类任务与分类阈值",
-                    "课件例题（原创题）"
+                    "译自微软《机器学习入门》（MIT）"
                   ],
-                  "explanation": "Sigmoid 是递增函数：得分越高，正类概率越大，并且始终在 0 和 1 之间。",
+                  "explanation": "逻辑回归解决分类问题，输出样本属于某一类的概率；票数是连续值，要用回归。",
                   "version": 1,
                   "options": [
-                    "变大",
-                    "不变",
-                    "变小"
+                    "判断一个苹果是否成熟",
+                    "预测一个月能卖多少张票",
+                    "预测明天下午 6 点天空是什么颜色"
                   ],
-                  "answer": 0
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Logistic Regression 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Use Logistic Regression to predict",
+                    "options": [
+                      "whether an apple is ripe or not",
+                      "how many tickets can be sold in a month",
+                      "what color the sky will turn tomorrow at 6 PM"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
                 }
               ]
             },
@@ -3076,6 +3122,45 @@ window.COURSE_CATALOG = {
               "questions": [
                 {
                   "id": "ml-03-02-01",
+                  "type": "s",
+                  "prompt": "逻辑回归的决策边界是怎样划分两类的？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-02",
+                  "source": [
+                    "教师PPT 第03章 15–16页",
+                    "线性决策边界",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "边界方程是权重乘特征再相加、加上截距等于 0，几个输入一起决定边界；它是一条直线，不弯曲。",
+                  "version": 1,
+                  "options": [
+                    "只用其中一个输入特征",
+                    "用多个输入特征的组合",
+                    "常常是弯曲的形状"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.01 第 5 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_01.md",
+                    "original": "The decision boundaries of a logistic regression model:",
+                    "options": [
+                      "split classes using only one of the input features",
+                      "split classes using a combination of the input features",
+                      "often have curved shapes"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "For the mathematically inclined reader, the equation of the decision boundary is: coef0 * x0 + coef1 * x1 + intercept = 0 where x0 is \"Culmen Length (mm)\" and x1 is \"Culmen Depth (mm)\".",
+                    "basisZh": "决策边界的方程是 coef0 * x0 + coef1 * x1 + intercept = 0，其中 x0 是“喙峰长度（毫米）”，x1 是“喙峰深度（毫米）”。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/logistic_regression.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-02-02",
                   "type": "s",
                   "prompt": "得分 = 两项输入之和 − 3，阈值取 0.50。表中判为负类的是哪个点？",
                   "chapter": "03",
@@ -3120,7 +3205,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-02-02",
+                  "id": "ml-03-02-03",
                   "type": "s",
                   "prompt": "恰好落在决策边界上的样本，按课堂约定判为正类。",
                   "chapter": "03",
@@ -3140,7 +3225,7 @@ window.COURSE_CATALOG = {
                   "answer": 0
                 },
                 {
-                  "id": "ml-03-02-03",
+                  "id": "ml-03-02-04",
                   "type": "n",
                   "prompt": "得分 = x₁ + x₂ − 3。输入 (1，1) 的得分是多少？",
                   "chapter": "03",
@@ -3157,7 +3242,7 @@ window.COURSE_CATALOG = {
                   "verification": "1+1-3"
                 },
                 {
-                  "id": "ml-03-02-04",
+                  "id": "ml-03-02-05",
                   "type": "n",
                   "prompt": "得分 = x₁ + x₂ − 3。边界与横轴交于一点，这一点的 x₁ 是多少？",
                   "chapter": "03",
@@ -3174,7 +3259,7 @@ window.COURSE_CATALOG = {
                   "verification": "3-0"
                 },
                 {
-                  "id": "ml-03-02-05",
+                  "id": "ml-03-02-06",
                   "type": "s",
                   "prompt": "恰好落在决策边界上的点，正类概率是多少？",
                   "chapter": "03",
@@ -3195,7 +3280,7 @@ window.COURSE_CATALOG = {
                   "answer": 1
                 },
                 {
-                  "id": "ml-03-02-06",
+                  "id": "ml-03-02-07",
                   "type": "s",
                   "prompt": "得分 = x₁ + x₂ − 3。沿决策边界移动，两项输入怎样变化？",
                   "chapter": "03",
@@ -3212,27 +3297,6 @@ window.COURSE_CATALOG = {
                     "一项增大，另一项减小",
                     "两项同时增大",
                     "两项都不变"
-                  ],
-                  "answer": 0
-                },
-                {
-                  "id": "ml-03-02-07",
-                  "type": "s",
-                  "prompt": "两输入图上画着蓝线、红叉和蓝圈。它们分别表示什么？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-02",
-                  "source": [
-                    "教师PPT 第03章 15页",
-                    "线性决策边界",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "线由模型给出，是决策边界；红叉与蓝圈记录已经核实的真实标签。",
-                  "version": 1,
-                  "options": [
-                    "线是边界，叉和圈是真实标签",
-                    "三者都是模型的预测",
-                    "线是真实标签，叉圈是预测"
                   ],
                   "answer": 0
                 },
@@ -3268,6 +3332,180 @@ window.COURSE_CATALOG = {
               "questions": [
                 {
                   "id": "ml-03-03-01",
+                  "type": "s",
+                  "prompt": "数据不是线性可分的。单靠一个线性分类器，能在训练集上做到零预测误差吗？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-03",
+                  "source": [
+                    "教师PPT 第03章 17页",
+                    "平方特征与圆形决策边界",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "线性分类器只有一条直的边界，分不开被内外包住的两类点，训练集上必然有错分的样本。",
+                  "version": 1,
+                  "options": [
+                    "能",
+                    "不能"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.01 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_01.md",
+                    "original": "Is it possible to get a perfect fit (zero prediction error on the training set) with a linear classifier **by itself** on a non-linearly separable dataset?",
+                    "options": [
+                      "yes",
+                      "no"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "In the slides at the beginning of the module we mentioned that linear classification models are not suited to non-linearly separable data. … The three plots show typical cases of **underfitting** for linear models.",
+                    "basisZh": "我们在本模块开头的幻灯片里提到，线性分类模型不适合非线性可分的数据。……这三张图显示的是线性模型典型的欠拟合情形。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/linear_models_feature_engineering_classification.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-03-02",
+                  "type": "s",
+                  "prompt": "如果数据是非线性的，应该尝试哪一类回归？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-03",
+                  "source": [
+                    "教师PPT 第03章 17–18页",
+                    "平方特征与圆形决策边界",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "数据不是直线关系时，用多项式特征去拟合；平方特征把直线边界变成圆，是同一个思路。",
+                  "version": 1,
+                  "options": [
+                    "线性回归",
+                    "球形回归",
+                    "多项式回归"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Linear and Polynomial Regression 课后测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "If your data is nonlinear, try a ___ type of Regression",
+                    "options": [
+                      "linear",
+                      "spherical",
+                      "polynomial"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-03-03-03",
+                  "type": "s",
+                  "prompt": "一个流水线先做 2 次多项式特征扩充，再接线性回归。假设回归系数都不为零，数据集只有一个特征。这条流水线的预测函数是直线吗？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-03",
+                  "source": [
+                    "教师PPT 第03章 18页",
+                    "平方特征与圆形决策边界",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "特征扩充后多了平方项，预测值是输入的二次函数，图象是抛物线，不再是直线。",
+                  "version": 1,
+                  "options": [
+                    "是",
+                    "不是"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.02 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_02.md",
+                    "original": "Let us consider a pipeline that combines a polynomial feature extraction of degree 2 and a linear regression model. Let us assume that the linear regression coefficients are all non-zero and that the dataset contains a single feature. Is the prediction function of this pipeline a straight line?",
+                    "options": [
+                      "yes",
+                      "no"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "This kind of transformation is called a polynomial feature expansion: … This makes our machine learning pipeline more expressive and less likely to underfit, even if the last stage of the pipeline is a simple linear regression model.",
+                    "basisZh": "这种变换叫作多项式特征扩充：……它让流水线的表达能力更强、更不容易欠拟合，即使流水线的最后一级只是一个简单的线性回归模型。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/linear_regression_non_linear_link.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-03-04",
+                  "type": "m",
+                  "prompt": "把特征工程变换器接进模型流水线，会带来什么？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-03",
+                  "source": [
+                    "教师PPT 第03章 18页",
+                    "平方特征与圆形决策边界",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "多出变换后的特征，模型能表达更复杂的关系；变换本身的参数（比如多项式的次数）也要调，但并不保证消除欠拟合或外推准确。",
+                  "version": 1,
+                  "options": [
+                    "模型的表达能力更强",
+                    "无论数据怎样分布，模型都能准确外推",
+                    "可能需要多调一些超参数",
+                    "必然消除欠拟合"
+                  ],
+                  "answer": [
+                    0,
+                    2
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.02 第 3 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_02.md",
+                    "original": "Combining (one or more) feature engineering transformers in a single pipeline:",
+                    "options": [
+                      "increases the expressivity of the model",
+                      "ensures that models extrapolate accurately regardless of the distribution of the data",
+                      "may require tuning additional hyperparameters",
+                      "inherently prevents any underfitting"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "It can be useful to combine several feature engineering transformers in a single pipeline to build a more expressive model, for instance to favor axis-aligned extrapolation while also capturing interactions. … If we use too few knots, the model would underfit the data, as shown on the moons dataset. If we use too many knots, the model would overfit the data.",
+                    "basisZh": "把几个特征工程变换器组合在一条流水线里，有助于建出表达能力更强的模型，例如既照顾沿坐标轴方向的外推，又捕捉交互作用。……节点太少，模型会欠拟合；节点太多，模型又会过拟合。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/linear_models_feature_engineering_classification.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-03-05",
+                  "type": "s",
+                  "prompt": "把输入换成平方项后，原始坐标里的决策边界是一个圆。",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-03",
+                  "source": [
+                    "教师PPT 第03章 17–18页",
+                    "平方特征与圆形决策边界",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "边界上 x₁² + x₂² = 1，这些点到原点的距离都相等，所以边界是圆。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-03-03-06",
                   "type": "s",
                   "prompt": "得分 = x₁² + x₂² − 1。表中判为负类的是哪个点？",
                   "chapter": "03",
@@ -3312,7 +3550,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-03-02",
+                  "id": "ml-03-03-07",
                   "type": "n",
                   "prompt": "得分 = x₁² + x₂² − 1。输入 (0，2) 的得分是多少？",
                   "chapter": "03",
@@ -3329,86 +3567,7 @@ window.COURSE_CATALOG = {
                   "verification": "0+2*2-1"
                 },
                 {
-                  "id": "ml-03-03-03",
-                  "type": "s",
-                  "prompt": "把输入换成平方项后，原始坐标里的决策边界是一个圆。",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-03",
-                  "source": [
-                    "教师PPT 第03章 17–18页",
-                    "平方特征与圆形决策边界",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "边界上 x₁² + x₂² = 1，这些点到原点的距离都相等，所以边界是圆。",
-                  "version": 1,
-                  "options": [
-                    "正确",
-                    "错误"
-                  ],
-                  "answer": 0
-                },
-                {
-                  "id": "ml-03-03-04",
-                  "type": "s",
-                  "prompt": "圆心附近的点和外圈的点分属两类。用一条直线去分，会怎样？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-03",
-                  "source": [
-                    "教师PPT 第03章 17页",
-                    "平方特征与圆形决策边界",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "两类被内外包住，直线无法同时分开，所以要换成平方特征。",
-                  "version": 1,
-                  "options": [
-                    "一定能分开",
-                    "很难完整分开",
-                    "和特征的选法无关"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "id": "ml-03-03-05",
-                  "type": "n",
-                  "prompt": "得分 = x₁² + x₂² − 1。边界圆的半径是多少？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-03",
-                  "source": [
-                    "教师PPT 第03章 18页",
-                    "平方特征与圆形决策边界",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "边界上 x₁² + x₂² = 1，即到原点的距离等于 1。",
-                  "version": 1,
-                  "answer": 1.0,
-                  "verification": "1"
-                },
-                {
-                  "id": "ml-03-03-06",
-                  "type": "s",
-                  "prompt": "点 (0，1) 的平方和是 1。它相对于边界圆在哪里？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-03",
-                  "source": [
-                    "教师PPT 第03章 18页",
-                    "平方特征与圆形决策边界",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "平方和等于 1 时得分为 0，点落在圆周上，按约定判为正类。",
-                  "version": 1,
-                  "options": [
-                    "圆内",
-                    "圆外",
-                    "圆周上"
-                  ],
-                  "answer": 2
-                },
-                {
-                  "id": "ml-03-03-07",
+                  "id": "ml-03-03-08",
                   "type": "s",
                   "prompt": "换成平方特征后，得分不再是特征的线性组合。",
                   "chapter": "03",
@@ -3426,27 +3585,6 @@ window.COURSE_CATALOG = {
                     "错误"
                   ],
                   "answer": 1
-                },
-                {
-                  "id": "ml-03-03-08",
-                  "type": "s",
-                  "prompt": "得分 = x₁² + x₂² − 1。输入 (1，1) 判为哪一类？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-03",
-                  "source": [
-                    "教师PPT 第03章 18页",
-                    "平方特征与圆形决策边界",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "平方和是 2，得分 1，点在圆外，判为正类。",
-                  "version": 1,
-                  "options": [
-                    "负类",
-                    "正类",
-                    "无法判断"
-                  ],
-                  "answer": 1
                 }
               ]
             },
@@ -3459,6 +3597,47 @@ window.COURSE_CATALOG = {
               "questions": [
                 {
                   "id": "ml-03-04-01",
+                  "type": "s",
+                  "prompt": "下面哪一组，正确对应了线性回归和逻辑回归各自使用的损失函数？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-04",
+                  "source": [
+                    "教师PPT 第03章 19、23页",
+                    "对数损失与训练代价",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "线性回归用平方损失；逻辑回归的输出经过 Sigmoid，改用对数损失。两者训练过程相同，差别在损失函数和正则化。",
+                  "version": 1,
+                  "options": [
+                    "线性回归：均方误差；逻辑回归：均方误差",
+                    "线性回归：均方误差；逻辑回归：平均绝对误差",
+                    "线性回归：均方误差；逻辑回归：对数损失",
+                    "线性回归：对数损失；逻辑回归：均方误差"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Logistic regression 测验第 4 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge?hl=en",
+                    "original": "Which of the following options matches both Linear Regression and Logistic Regression with appropriate loss functions for calculating loss?",
+                    "options": [
+                      "Linear Regression: Mean squared error / Logistic Regression: Mean squared error",
+                      "Linear Regression: Mean squared error / Logistic Regression: Mean absolute error",
+                      "Linear Regression: Mean squared error / Logistic Regression: Log Loss",
+                      "Linear Regression: Log Loss / Logistic Regression: Mean squared error"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Logistic regression models are trained similarly to linear regression models but use Log Loss instead of squared loss and require regularization.",
+                    "basisZh": "逻辑回归的训练方式和线性回归类似，但用对数损失代替平方损失，并且需要正则化。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-04-02",
                   "type": "s",
                   "prompt": "下表中两件样品的正类概率都是 0.70。对数损失更大的是哪一件？",
                   "chapter": "03",
@@ -3498,7 +3677,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-04-02",
+                  "id": "ml-03-04-03",
                   "type": "n",
                   "prompt": "样品的真实类别是负类，模型给出的正类概率为 0.70。真实类别分到多少概率？",
                   "chapter": "03",
@@ -3515,7 +3694,7 @@ window.COURSE_CATALOG = {
                   "verification": "1-0.7"
                 },
                 {
-                  "id": "ml-03-04-03",
+                  "id": "ml-03-04-04",
                   "type": "s",
                   "prompt": "样品确实是正类。模型报 0.50 和 0.70，哪个报告的损失更小？",
                   "chapter": "03",
@@ -3534,23 +3713,6 @@ window.COURSE_CATALOG = {
                     "一样大"
                   ],
                   "answer": 0
-                },
-                {
-                  "id": "ml-03-04-04",
-                  "type": "n",
-                  "prompt": "样品是负类，模型却把正类概率报成 0.99。真实类别分到多少概率？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-04",
-                  "source": [
-                    "教师PPT 第03章 21、23页",
-                    "对数损失与训练代价",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "1 − 0.99 = 0.01，几乎没给真实类别，损失陡增。",
-                  "version": 1,
-                  "answer": 0.01,
-                  "verification": "0.01"
                 },
                 {
                   "id": "ml-03-04-05",
@@ -3646,6 +3808,161 @@ window.COURSE_CATALOG = {
                 {
                   "id": "ml-03-05-01",
                   "type": "s",
+                  "prompt": "下面哪一项控制梯度下降每一步的步长？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-05",
+                  "source": [
+                    "教师PPT 第03章 25页",
+                    "梯度下降与参数更新",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "学习率决定每一步沿负梯度方向走多远：太小收敛慢，太大可能越过最低点。",
+                  "version": 1,
+                  "options": [
+                    "学习率",
+                    "损失函数",
+                    "批量大小",
+                    "正则化强度"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Linear regression 测验第 4 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge?hl=en",
+                    "original": "Which of these controls the size of the steps of the gradient descent algorithm?",
+                    "options": [
+                      "Learning rate",
+                      "Loss function",
+                      "Batch size",
+                      "Regularization rate"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "The learning rate determines the magnitude of the changes to make to the weights and bias during each step of the gradient descent process.",
+                    "basisZh": "学习率决定梯度下降每一步对权重和偏置改动的大小。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-05-02",
+                  "type": "s",
+                  "prompt": "训练约 100 轮后，损失仍然偏高，并且在缓慢下降。最可能的原因是什么？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-05",
+                  "source": [
+                    "教师PPT 第03章 25页",
+                    "梯度下降与参数更新",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "每轮只前进一点点、损失下降很慢，是学习率太小的典型表现；学习率太大会来回震荡甚至发散。",
+                  "version": 1,
+                  "options": [
+                    "学习率太大",
+                    "学习率太小",
+                    "数据集样本太多",
+                    "数据集样本太少"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Linear regression 测验第 5 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge?hl=en",
+                    "original": "Suppose you are training a linear regression model and after about 100 iterations you notice that the loss is high and trending downward, but not by a significant amount. What is likely to be the problem?",
+                    "options": [
+                      "The learning rate is too large.",
+                      "The learning rate is too small.",
+                      "Your dataset has too many examples.",
+                      "Your dataset does not have enough examples."
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "In contrast, a learning rate that's too small can take too many iterations to converge. In Figure 21, the loss curve shows the model making only minor improvements after each iteration",
+                    "basisZh": "相反，学习率太小可能要很多轮才收敛。图 21 的损失曲线显示，模型每一轮只有很小的改进。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-05-03",
+                  "type": "s",
+                  "prompt": "下列哪一项是线性回归模型在训练中计算出来的参数？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-05",
+                  "source": [
+                    "教师PPT 第03章 29页",
+                    "梯度下降与参数更新",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "权重和截距由训练算出，是参数；学习率由人设定，是超参数；预测值和标签不是参数。",
+                  "version": 1,
+                  "options": [
+                    "权重",
+                    "学习率",
+                    "预测值",
+                    "标签"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Linear regression 测验第 1 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge?hl=en",
+                    "original": "Which of these is an example of a parameter that is calculated during training for a linear regression model?",
+                    "options": [
+                      "Weight",
+                      "Learning rate",
+                      "Prediction",
+                      "Label"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "In contrast, parameters are the variables, like the weights and bias, that are part of the model itself. … hyperparameters are values that you control; parameters are values that the model calculates during training.",
+                    "basisZh": "相反，参数是权重和偏置这样的变量，是模型本身的一部分。……超参数是你设定的值；参数是模型在训练中计算出来的值。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-05-04",
+                  "type": "n",
+                  "prompt": "二手车模型的标签是成交价，特征有 4 个：车型年份、厂商指导价、里程、油耗。这个线性回归模型有几个权重？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-05",
+                  "source": [
+                    "教师PPT 第03章 27–28页",
+                    "梯度下降与参数更新",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "每个特征配一个单独的权重，4 个特征就有 4 个权重；截距另算。",
+                  "version": 1,
+                  "answer": 4.0,
+                  "verification": "4",
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Linear regression 测验第 2 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge?hl=en",
+                    "original": "Suppose you are building a linear regression model to predict the sale price of a used car. The training dataset includes the following information: sale price (label), model year (feature), MSRP (feature), odometer mileage (feature), gas mileage (feature). How many weights will there be for this model? ___",
+                    "options": [],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "a more sophisticated model might rely on multiple features, each having a separate weight (w₁, w₂, etc.). For example, a model that relies on five features would be written as follows: … y' = b + w₁x₁ + w₂x₂ + w₃x₃ + w₄x₄ + w₅x₅",
+                    "basisZh": "更复杂的模型可能依赖多个特征，每个特征有一个单独的权重（w1、w2 等）。例如，依赖五个特征的模型会写成 y′ = b + w1x1 + w2x2 + w3x3 + w4x4 + w5x5。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression?hl=en",
+                    "note": "原题是填空题，这里改成填写数值的计算题。"
+                  }
+                },
+                {
+                  "id": "ml-03-05-05",
+                  "type": "s",
                   "prompt": "逻辑回归中，损失对得分的导数等于“预测概率减真实标签”。",
                   "chapter": "03",
                   "course": "ml",
@@ -3664,28 +3981,7 @@ window.COURSE_CATALOG = {
                   "answer": 0
                 },
                 {
-                  "id": "ml-03-05-02",
-                  "type": "s",
-                  "prompt": "一条记录的真实标签是 1，模型给的概率只有 0.30。要降低损失，得分应该怎样变？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-05",
-                  "source": [
-                    "教师PPT 第03章 26页",
-                    "梯度下降与参数更新",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "概率减标签 = 0.30 − 1 = −0.70，为负；提高得分能让概率靠近 1。",
-                  "version": 1,
-                  "options": [
-                    "提高",
-                    "降低",
-                    "不变"
-                  ],
-                  "answer": 0
-                },
-                {
-                  "id": "ml-03-05-03",
+                  "id": "ml-03-05-06",
                   "type": "s",
                   "prompt": "下表中四条记录的旧概率都是 0.50。截距的梯度（差值的平均）是多少？",
                   "chapter": "03",
@@ -3735,7 +4031,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-05-04",
+                  "id": "ml-03-05-07",
                   "type": "n",
                   "prompt": "同一张表中，权重梯度是“差值 × 直径”的平均。它的值是多少？",
                   "chapter": "03",
@@ -3781,7 +4077,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-05-05",
+                  "id": "ml-03-05-08",
                   "type": "s",
                   "prompt": "学习率 0.02，权重梯度 −1.875，旧权重为 0。更新后的权重是多少？",
                   "chapter": "03",
@@ -3800,68 +4096,6 @@ window.COURSE_CATALOG = {
                     "1.875"
                   ],
                   "answer": 1
-                },
-                {
-                  "id": "ml-03-05-06",
-                  "type": "s",
-                  "prompt": "先更新截距，再用新截距重算概率去求权重梯度，两个梯度仍对应同一个旧模型。",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-05",
-                  "source": [
-                    "教师PPT 第03章 29页",
-                    "梯度下降与参数更新",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "两项梯度都要在同一组旧参数上算出，再同时更新。",
-                  "version": 1,
-                  "options": [
-                    "正确",
-                    "错误"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "id": "ml-03-05-07",
-                  "type": "s",
-                  "prompt": "更新后权重上升、截距仍为 0。四条记录的正类概率会怎样？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-05",
-                  "source": [
-                    "教师PPT 第03章 30页",
-                    "梯度下降与参数更新",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "四条直径都大于 0，得分都变大，概率从 0.50 升高。",
-                  "version": 1,
-                  "options": [
-                    "都降低",
-                    "不变",
-                    "都升高"
-                  ],
-                  "answer": 2
-                },
-                {
-                  "id": "ml-03-05-08",
-                  "type": "s",
-                  "prompt": "学习率设得过大，可能出现什么情况？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-05",
-                  "source": [
-                    "教师PPT 第03章 25页",
-                    "梯度下降与参数更新",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "学习率是步长，太大可能越过最低点，损失反而变大。",
-                  "version": 1,
-                  "options": [
-                    "梯度变成 0",
-                    "概率超出 1",
-                    "一步越过下降区域"
-                  ],
-                  "answer": 2
                 }
               ]
             },
@@ -3874,6 +4108,208 @@ window.COURSE_CATALOG = {
               "questions": [
                 {
                   "id": "ml-03-06-01",
+                  "type": "s",
+                  "prompt": "一个模型的训练准确率是 95%，测试准确率是 30%。这种情况叫什么？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-06",
+                  "source": [
+                    "教师PPT 第03章 33、35页",
+                    "过拟合与模型验证",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "训练集上很好、没见过的数据上很差，是过拟合：模型记住了训练数据的细节，没有学到能推广的规律。",
+                  "version": 1,
+                  "options": [
+                    "过拟合",
+                    "欠拟合",
+                    "双重拟合"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Introduction to Regression 课后测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "If your Machine Learning model's training accuracy is 95 % and the testing accuracy is 30 %, then what type of condition it is called?",
+                    "options": [
+                      "Overfitting",
+                      "Underfitting",
+                      "Double Fitting"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-03-06-02",
+                  "type": "s",
+                  "prompt": "一个模型处于过拟合状态时，训练误差和测试误差是怎样的？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-06",
+                  "source": [
+                    "教师PPT 第03章 33、35页",
+                    "过拟合与模型验证",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "模型把训练集的变化几乎都记住了，训练误差很小；但这些变化里有不能推广的噪声，测试误差反而更大。",
+                  "version": 1,
+                  "options": [
+                    "训练误差和测试误差都高",
+                    "训练误差低，测试误差高",
+                    "训练误差高，测试误差低",
+                    "训练误差和测试误差都低"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "学习曲线与验证曲线测验 M2.02 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/overfit/learning_validation_curves_quiz_m2_02.md",
+                    "original": "A model is overfitting when:",
+                    "options": [
+                      "both the train and test errors are high",
+                      "train error is low but test error is high",
+                      "train error is high but the test error is low",
+                      "both train and test errors are low"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "For max_depth > 10, the decision tree overfits. The training error becomes very small, while the testing error increases.",
+                    "basisZh": "当 max_depth > 10 时，决策树过拟合：训练误差变得很小，而测试误差上升。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_validation_curve.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-06-03",
+                  "type": "m",
+                  "prompt": "一个欠拟合的模型有哪些特点？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-06",
+                  "source": [
+                    "教师PPT 第03章 33页",
+                    "过拟合与模型验证",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "欠拟合的模型太简单、太受约束，连训练集的规律都抓不住，训练误差和测试误差都高。",
+                  "version": 1,
+                  "options": [
+                    "太复杂，过于灵活",
+                    "太受约束，表达能力有限",
+                    "即使在训练样本上也常出错",
+                    "过分关注训练集中的噪声细节"
+                  ],
+                  "answer": [
+                    1,
+                    2
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "过拟合与欠拟合测验 M2.01 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/overfit/overfitting_vs_under_fitting_quiz_m2_01.md",
+                    "original": "A model that is underfitting:",
+                    "options": [
+                      "is too complex and thus highly flexible",
+                      "is too constrained and thus limited by its expressivity",
+                      "often makes prediction errors, even on training samples",
+                      "focuses too much on noisy details of the training set"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "The training error and therefore the testing error are both high. The model is too constrained and cannot capture much of the variability of the target variable.",
+                    "basisZh": "训练误差和测试误差都很高。模型太受约束，抓不住目标变量的大部分变化。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_validation_curve.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-06-04",
+                  "type": "m",
+                  "prompt": "一个过拟合的模型有哪些特点？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-06",
+                  "source": [
+                    "教师PPT 第03章 33页",
+                    "过拟合与模型验证",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "过拟合的模型过于灵活，连训练集里的噪声都记住了；它训练误差小，但在测试集上表现差。",
+                  "version": 1,
+                  "options": [
+                    "太复杂，过于灵活",
+                    "太受约束，表达能力有限",
+                    "即使在训练样本上也常出错",
+                    "过分关注训练集中的噪声细节"
+                  ],
+                  "answer": [
+                    0,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "过拟合与欠拟合测验 M2.01 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/overfit/overfitting_vs_under_fitting_quiz_m2_01.md",
+                    "original": "A model that is overfitting:",
+                    "options": [
+                      "is too complex and thus highly flexible",
+                      "is too constrained and thus limited by its expressivity",
+                      "often makes prediction errors, even on training samples",
+                      "focuses too much on noisy details of the training set"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Here, we observe a small training error (actually zero), meaning that the model is not under-fitting: it is flexible enough to capture any variations present in the training set. However the significantly larger testing error tells us that the model is over-fitting: the model has memorized many variations of the training set that could be considered \"noisy\" because they do not generalize",
+                    "basisZh": "这里训练误差很小（实际为零），说明模型没有欠拟合：它足够灵活，能抓住训练集里的各种变化。但明显更大的测试误差告诉我们模型过拟合了：它记住了训练集里许多可以视为“噪声”的变化，而这些变化并不能推广。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_validation_curve.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-06-05",
+                  "type": "s",
+                  "prompt": "开始训练模型之前，通常先把数据划分成哪两部分？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-06",
+                  "source": [
+                    "教师PPT 第03章 33页",
+                    "过拟合与模型验证",
+                    "改写自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "训练集用来拟合参数；测试集没有参与训练，用来检验模型面对新记录时的表现。",
+                  "version": 1,
+                  "options": [
+                    "训练集和预测集",
+                    "训练集和测试集",
+                    "验证集和评估集"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Tools and Techniques 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Split your data into:",
+                    "options": [
+                      "training and turing sets",
+                      "training and test sets",
+                      "validation and evaluation sets"
+                    ],
+                    "key": "B",
+                    "edit": "改写",
+                    "note": "原题第一个干扰项 “training and turing sets” 是拼写玩笑，中文改为“训练集和预测集”。"
+                  }
+                },
+                {
+                  "id": "ml-03-06-06",
                   "type": "s",
                   "prompt": "三个模型用同一批 12 条记录训练、另外 12 条验证，错分数如下表。给新样品分类应优先选哪个？",
                   "chapter": "03",
@@ -3916,162 +4352,6 @@ window.COURSE_CATALOG = {
                       ]
                     ]
                   }
-                },
-                {
-                  "id": "ml-03-06-02",
-                  "type": "s",
-                  "prompt": "在训练集上错分最少的模型，在验证集上一定也错分最少。",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-06",
-                  "source": [
-                    "教师PPT 第03章 33、35页",
-                    "过拟合与模型验证",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "验证集没有参与训练，更能反映模型面对新记录时的表现。",
-                  "version": 1,
-                  "options": [
-                    "正确",
-                    "错误"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "id": "ml-03-06-03",
-                  "type": "s",
-                  "prompt": "一个模型的边界绕着个别训练点走，训练错分很少。要判断它是不是过拟合，还需要什么？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-06",
-                  "source": [
-                    "教师PPT 第03章 32页",
-                    "过拟合与模型验证",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "训练点上的表现无法证明过拟合，要用一批没有参与训练的记录来比较。",
-                  "version": 1,
-                  "options": [
-                    "更多的训练点",
-                    "没有参与训练的记录",
-                    "更复杂的边界"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "id": "ml-03-06-04",
-                  "type": "m",
-                  "prompt": "一次参数更新后，结果如下表。下列说法正确的有哪些？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-06",
-                  "source": [
-                    "教师PPT 第03章 31页",
-                    "过拟合与模型验证",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "表中一条损失增加、一条减少，平均仍下降；对新记录的表现，要用留出的记录检验。",
-                  "version": 1,
-                  "options": [
-                    "四条损失的平均值下降",
-                    "每条记录的损失都下降",
-                    "有的记录损失上升",
-                    "这次更新对新记录也一定有效"
-                  ],
-                  "answer": [
-                    0,
-                    2
-                  ],
-                  "table": {
-                    "head": [
-                      "检查对象",
-                      "重算后变化",
-                      "说明"
-                    ],
-                    "rows": [
-                      [
-                        "2 厘米，真负类",
-                        "损失增加",
-                        "给真实负类的概率变小"
-                      ],
-                      [
-                        "10 厘米，真正类",
-                        "损失减少",
-                        "真实正类得到更多概率"
-                      ],
-                      [
-                        "全部四行",
-                        "均值下降",
-                        "改善可能集中在部分记录"
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "id": "ml-03-06-05",
-                  "type": "s",
-                  "prompt": "三个模型用同一批玻璃训练，再用另一批玻璃验证，错分件数如下表。模型 C 最可能是什么情况？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-06",
-                  "source": [
-                    "教师PPT 第03章 35页",
-                    "过拟合与模型验证",
-                    "教学示例（自编数据）"
-                  ],
-                  "explanation": "C 在训练批上一件没错，验证批上却错得最多，是过拟合的迹象。",
-                  "version": 1,
-                  "options": [
-                    "欠拟合",
-                    "阈值选得太低",
-                    "过拟合"
-                  ],
-                  "answer": 2,
-                  "table": {
-                    "head": [
-                      "模型",
-                      "训练错分",
-                      "验证错分"
-                    ],
-                    "rows": [
-                      [
-                        "A",
-                        "6",
-                        "6"
-                      ],
-                      [
-                        "B",
-                        "2",
-                        "3"
-                      ],
-                      [
-                        "C",
-                        "0",
-                        "7"
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "id": "ml-03-06-06",
-                  "type": "s",
-                  "prompt": "下面哪种做法可以缓解过拟合？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-06",
-                  "source": [
-                    "教师PPT 第03章 34页",
-                    "过拟合与模型验证",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "三种办法是增加训练样本、删除特征、正则化；验证集是用来比较模型的，不能删。",
-                  "version": 1,
-                  "options": [
-                    "删掉验证集",
-                    "补充观测稀少区间的记录",
-                    "提高学习率"
-                  ],
-                  "answer": 1
                 },
                 {
                   "id": "ml-03-06-07",
@@ -4126,6 +4406,164 @@ window.COURSE_CATALOG = {
                 {
                   "id": "ml-03-07-01",
                   "type": "s",
+                  "prompt": "训练逻辑回归时，正则化不如训练线性回归时那么重要。",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-07",
+                  "source": [
+                    "教师PPT 第03章 39页",
+                    "正则化与阈值选择",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "逻辑回归的输出逼近 0 和 1 却永远取不到。不加正则化时，特征一多，损失会一直被推向 0，模型越来越复杂。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Logistic regression 测验第 3 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge?hl=en",
+                    "original": "True or false: Applying regularization is less important when training logistic regression models than it is for training linear regression models.",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Regularization, such as L2 regularization or early stopping, is crucial in logistic regression to prevent overfitting due to the model's asymptotic nature.",
+                    "basisZh": "由于逻辑回归模型的渐近性质，L2 正则化或早停等正则化手段对防止过拟合至关重要。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-07-02",
+                  "type": "s",
+                  "prompt": "下列哪一项是逻辑回归模型行之有效的正则化技术？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-07",
+                  "source": [
+                    "教师PPT 第03章 37页",
+                    "正则化与阈值选择",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "早停是在损失还在下降时就停止训练，限制模型继续变复杂。梯度下降是训练算法，不是正则化。",
+                  "version": 1,
+                  "options": [
+                    "暂退法（Dropout）正则化",
+                    "晚停",
+                    "早停",
+                    "梯度下降"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Logistic regression 测验第 5 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge?hl=en",
+                    "original": "Which of the following is an effective regularization technique for logistic regression models?",
+                    "options": [
+                      "Dropout regularization",
+                      "Late stopping",
+                      "Early stopping",
+                      "Gradient descent"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Consequently, most logistic regression models use one of the following two strategies to decrease model complexity: … Early stopping: Limiting the number of training steps to halt training while loss is still decreasing.",
+                    "basisZh": "因此，大多数逻辑回归模型用下面两种策略之一来降低模型复杂度：……早停，即限制训练步数，在损失仍在下降时停止训练。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-03-07-03",
+                  "type": "s",
+                  "prompt": "正则化的作用是什么？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-07",
+                  "source": [
+                    "教师PPT 第03章 37页",
+                    "正则化与阈值选择",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "正则化约束权重的大小，让模型不能靠很大的权重去迁就个别训练点，过拟合随之减轻。",
+                  "version": 1,
+                  "options": [
+                    "让模型对离群点更稳健",
+                    "迫使权重接近 0，从而减少过拟合",
+                    "让问题线性可分，从而减少欠拟合"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.03 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_03.md",
+                    "original": "Regularization allows:",
+                    "options": [
+                      "to create a model robust to outliers (samples that differ widely from other observations)",
+                      "to reduce overfitting by forcing the weights to stay close to zero",
+                      "to reduce underfitting by making the problem linearly separable"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Such a gap between the training and testing scores is an indication that our model overfitted the training set. … In fact, we could force large positive or negative weights to shrink toward zero. This is known as regularization.",
+                    "basisZh": "训练得分和测试得分之间这样的差距，说明我们的模型过拟合了训练集。……我们可以迫使很大的正权重或负权重向零收缩，这就叫作正则化。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/linear_models_regularization.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-07-04",
+                  "type": "s",
+                  "prompt": "增大正则化强度，对模型权重有什么效果？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-07",
+                  "source": [
+                    "教师PPT 第03章 37页",
+                    "正则化与阈值选择",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "正则化强度越大，对大权重的惩罚越重，权重整体向 0 收缩；它不会让权重相等，也不会全部变成 0。",
+                  "version": 1,
+                  "options": [
+                    "所有权重的绝对值都向 0 收缩",
+                    "让所有权重相等",
+                    "把一部分权重恰好变成 0",
+                    "迫使所有权重大于 0"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "线性模型测验 M4.03 第 6 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/linear_models/linear_models_quiz_m4_03.md",
+                    "original": "The effect of increasing the regularization strength in a ridge model is to:",
+                    "options": [
+                      "shrink all weights towards zero",
+                      "make all weights equal",
+                      "set a subset of the weights to exactly zero",
+                      "constrain all the weights to be positive"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "On the other hand, regularization adds constraints on the weights of the model through the alpha parameter. … we could force large positive or negative weights to shrink toward zero. This is known as regularization.",
+                    "basisZh": "正则化通过 alpha 参数给模型权重加上约束。……我们可以迫使很大的正权重或负权重向零收缩，这就叫作正则化。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/linear_models_regularization.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-03-07-05",
+                  "type": "s",
                   "prompt": "训练时正则化的惩罚过重，多数权重被压到接近 0。最可能出现什么结果？",
                   "chapter": "03",
                   "course": "ml",
@@ -4145,48 +4583,7 @@ window.COURSE_CATALOG = {
                   "answer": 2
                 },
                 {
-                  "id": "ml-03-07-02",
-                  "type": "s",
-                  "prompt": "只把分类阈值从 0.50 调到 0.40，可以直接使用已有的预测概率；把正则化强度加倍，则需要重新训练。",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-07",
-                  "source": [
-                    "教师PPT 第03章 39–40页",
-                    "正则化与阈值选择",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "阈值只用来比较已有的概率；正则化强度进入训练目标，改变它就要重新训练。",
-                  "version": 1,
-                  "options": [
-                    "正确",
-                    "错误"
-                  ],
-                  "answer": 0
-                },
-                {
-                  "id": "ml-03-07-03",
-                  "type": "s",
-                  "prompt": "正则化强度 λ 取 0 时，训练目标是什么？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-07",
-                  "source": [
-                    "教师PPT 第03章 37页",
-                    "正则化与阈值选择",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "λ = 0 时惩罚项消失，回到原来的目标。",
-                  "version": 1,
-                  "options": [
-                    "只有权重平方和",
-                    "原来的代价函数",
-                    "零"
-                  ],
-                  "answer": 1
-                },
-                {
-                  "id": "ml-03-07-04",
+                  "id": "ml-03-07-06",
                   "type": "s",
                   "prompt": "按本章约定，截距也要受正则化惩罚。",
                   "chapter": "03",
@@ -4206,7 +4603,7 @@ window.COURSE_CATALOG = {
                   "answer": 1
                 },
                 {
-                  "id": "ml-03-07-05",
+                  "id": "ml-03-07-07",
                   "type": "n",
                   "prompt": "特征值放大 10 倍，权重缩小到原来的十分之一，乘积不变。新的权重平方是原来的多少分之一？",
                   "chapter": "03",
@@ -4223,66 +4620,24 @@ window.COURSE_CATALOG = {
                   "verification": "10*10"
                 },
                 {
-                  "id": "ml-03-07-06",
+                  "id": "ml-03-07-08",
                   "type": "s",
-                  "prompt": "比较不同的正则化强度之前，要先做什么？",
+                  "prompt": "只把分类阈值从 0.50 调到 0.40，可以直接使用已有的预测概率；把正则化强度加倍，则需要重新训练。",
                   "chapter": "03",
                   "course": "ml",
                   "unit": "ml-03-07",
                   "source": [
-                    "教师PPT 第03章 38页",
+                    "教师PPT 第03章 39–40页",
                     "正则化与阈值选择",
                     "课件例题（原创题）"
                   ],
-                  "explanation": "尺度不同，同一个贡献受罚不同；标准化要用训练批确定，再同样用于验证和测试。",
-                  "version": 1,
-                  "options": [
-                    "把阈值提高",
-                    "删掉验证集",
-                    "固定特征尺度和预处理"
-                  ],
-                  "answer": 2
-                },
-                {
-                  "id": "ml-03-07-07",
-                  "type": "s",
-                  "prompt": "对固定的模型只改阈值，模型估计的概率保持不变。",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-07",
-                  "source": [
-                    "教师PPT 第03章 39页",
-                    "正则化与阈值选择",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "阈值只改变哪些样品进入名单，概率在训练结束时就已经定了。",
+                  "explanation": "阈值只用来比较已有的概率；正则化强度进入训练目标，改变它就要重新训练。",
                   "version": 1,
                   "options": [
                     "正确",
                     "错误"
                   ],
                   "answer": 0
-                },
-                {
-                  "id": "ml-03-07-08",
-                  "type": "s",
-                  "prompt": "玻璃方案要比较两档惩罚强度。这一步需要做什么？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-07",
-                  "source": [
-                    "教师PPT 第03章 40页",
-                    "正则化与阈值选择",
-                    "课件例题（原创题）"
-                  ],
-                  "explanation": "改变惩罚强度就改变了训练目标，必须重新训练。",
-                  "version": 1,
-                  "options": [
-                    "只改阈值",
-                    "重新拟合",
-                    "重新标注"
-                  ],
-                  "answer": 1
                 }
               ]
             },
@@ -4295,6 +4650,42 @@ window.COURSE_CATALOG = {
               "questions": [
                 {
                   "id": "ml-03-08-01",
+                  "type": "s",
+                  "prompt": "一个好的分类模型，它的混淆矩阵（统计误认、漏认的表格）里哪种格子最多？",
+                  "chapter": "03",
+                  "course": "ml",
+                  "unit": "ml-03-08",
+                  "source": [
+                    "教师PPT 第03章 41页",
+                    "阈值选择与专业案例",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "真阳性是查对的，真阴性是放对的；两者多，误认和漏认才少。",
+                  "version": 1,
+                  "options": [
+                    "假阳性和真阴性多",
+                    "真阳性和真阴性多",
+                    "真阳性和假阴性多"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Logistic Regression 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "A good model will have:",
+                    "options": [
+                      "a large number of false positives and true negatives in its confusion matrix",
+                      "a large number of true positives and true negatives in its confusion matrix",
+                      "a large number of true positives and false negatives in its confusion matrix"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-03-08-02",
                   "type": "s",
                   "prompt": "漏认一件记 2 分，误认一件记 1 分。阈值取 0.50 时，表中四件样品的总损失是多少？",
                   "chapter": "03",
@@ -4345,7 +4736,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-08-02",
+                  "id": "ml-03-08-03",
                   "type": "s",
                   "prompt": "阈值由 0.50 降到 0.35 后，表中新进入复核名单的是哪两件？",
                   "chapter": "03",
@@ -4396,7 +4787,7 @@ window.COURSE_CATALOG = {
                   }
                 },
                 {
-                  "id": "ml-03-08-03",
+                  "id": "ml-03-08-04",
                   "type": "s",
                   "prompt": "今天最多复核 2 件，而阈值取 0.08 时表中要复核 3 件。可行的做法是？",
                   "chapter": "03",
@@ -4442,50 +4833,6 @@ window.COURSE_CATALOG = {
                         "丁",
                         "0.03",
                         "通过"
-                      ]
-                    ]
-                  }
-                },
-                {
-                  "id": "ml-03-08-04",
-                  "type": "s",
-                  "prompt": "同一模型对 29 件玻璃取两个门槛，结果如下表。门槛由 0.50 降到 0.40，送检件数增加了多少？",
-                  "chapter": "03",
-                  "course": "ml",
-                  "unit": "ml-03-08",
-                  "source": [
-                    "教师PPT 第03章 41页",
-                    "阈值选择与专业案例",
-                    "本章专业实践验证结果"
-                  ],
-                  "explanation": "送检从 9 件增加到 11 件，多了 2 件。",
-                  "version": 1,
-                  "options": [
-                    "5 件",
-                    "2 件",
-                    "1 件"
-                  ],
-                  "answer": 1,
-                  "table": {
-                    "caption": "两个门槛的筛查结果（29 件玻璃）",
-                    "head": [
-                      "门槛",
-                      "送检",
-                      "漏检",
-                      "误报"
-                    ],
-                    "rows": [
-                      [
-                        "0.50",
-                        "9 件",
-                        "5 件",
-                        "4 件"
-                      ],
-                      [
-                        "0.40",
-                        "11 件",
-                        "4 件",
-                        "5 件"
                       ]
                     ]
                   }
@@ -4651,32 +4998,9674 @@ window.COURSE_CATALOG = {
         {
           "id": "04",
           "title": "神经网络的前向计算与训练",
-          "units": [],
-          "enabled": false
+          "units": [
+            {
+              "id": "ml-04-01",
+              "title": "人工神经元与网络层",
+              "pages": "4–9",
+              "lesson": "人工神经元先算加权和：每个输入乘对应的权重，相加，再加一次偏置；激活函数把加权和变成单元的输出。一层有几个单元就收下几个激活，下一层接着用。",
+              "topic": "人工神经元与网络层",
+              "questions": [
+                {
+                  "id": "ml-04-01-01",
+                  "type": "s",
+                  "prompt": "传统机器学习和深度学习在技术上有什么区别？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 4–5页",
+                    "人工神经元与网络层",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "深度学习是神经网络层数很多的一类模型；本章从一个神经元、一层单元开始，再把这些层连接起来。",
+                  "version": 1,
+                  "options": [
+                    "传统机器学习发明得更早",
+                    "深度学习使用有很多层的神经网络",
+                    "深度学习用在机器人上"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Introduction to Machine Learning 课前测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What is the technical difference between classical ML and deep learning?",
+                    "options": [
+                      "classical ML was invented first",
+                      "deep learning uses neural networks with many layers",
+                      "deep learning is used in robots"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-01-02",
+                  "type": "s",
+                  "prompt": "人工神经网络最初的灵感来自哪里？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 5页",
+                    "人工神经元与网络层",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "人工神经元是对生物神经元的简化模仿：收下多个输入，汇总后给出一个输出。",
+                  "version": 1,
+                  "options": [
+                    "智能机器",
+                    "人脑",
+                    "猩猩"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Introduction to Machine Learning 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Artificial neural networks were originally inspired by",
+                    "options": [
+                      "intelligent machines",
+                      "the human brain",
+                      "orangutans"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-01-03",
+                  "type": "s",
+                  "prompt": "感知机（最早的人工神经元模型）是一种什么类型的模型？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 5页",
+                    "人工神经元与网络层",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "感知机只输出 0 或 1，回答“是或不是”，所以是二分类模型；多分类要把多个这样的单元接起来。",
+                  "version": 1,
+                  "options": [
+                    "多分类模型",
+                    "聚类模型",
+                    "二分类模型"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 3 Introduction to Neural Networks – Perceptron 课前测验第 3 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "A perceptron is a ___ type of model",
+                    "options": [
+                      "multi-class classification",
+                      "clustering",
+                      "binary classification"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-01-04",
+                  "type": "n",
+                  "prompt": "一个网络有 3 个输入、4 个隐藏单元、1 个输出，每个单元都带偏置。它一共有多少个参数（权重加偏置）？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 8、11页",
+                    "人工神经元与网络层",
+                    "改写自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "隐藏层：每个单元 3 个权重加 1 个偏置，共 16；输出层：4 个权重加 1 个偏置，共 5；合计 21。",
+                  "version": 1,
+                  "answer": 21.0,
+                  "verification": "(3+1)*4+(4+1)*1",
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks: Nodes and hidden layers 练习 2",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=en",
+                    "original": "How many parameters (weights and biases) does this neural network model have? (3 input nodes, a hidden layer with 4 neurons, 1 output node)",
+                    "options": [
+                      "4",
+                      "12",
+                      "16",
+                      "21"
+                    ],
+                    "key": "D",
+                    "edit": "改写",
+                    "basis": "There are 4 parameters used to calculate each of the 4 node values in the hidden layer—3 weights (one for each input value) and a bias—which sums to 16 parameters. Then there are 5 parameters used to calculate the output value: 4 weights (one for each node in the hidden layer) and a bias. In total, this neural network has 21 parameters.",
+                    "basisZh": "隐藏层 4 个节点各用 4 个参数——3 个权重（每个输入一个）和 1 个偏置——共 16 个参数；输出值再用 5 个参数：4 个权重（每个隐藏节点一个）和 1 个偏置。这个神经网络总共有 21 个参数。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=en",
+                    "note": "原题是四选一的练习题，这里改成填写数值。"
+                  }
+                },
+                {
+                  "id": "ml-04-01-05",
+                  "type": "n",
+                  "prompt": "第一个隐藏单元的四项输入与权重配对后，乘积依次是 −1、−1、0、0。它的加权和是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 9页",
+                    "人工神经元与网络层",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "四项乘积相加：−1 − 1 + 0 + 0 = −2。偏置不在这里加，下一步再加。",
+                  "version": 1,
+                  "answer": -2.0,
+                  "verification": "(-1)+(-1)+0+0"
+                },
+                {
+                  "id": "ml-04-01-06",
+                  "type": "s",
+                  "prompt": "上题的加权和 −2 加上偏置 2，再送进 Sigmoid，激活是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 9页",
+                    "人工神经元与网络层",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "−2 + 2 = 0，分数为 0；Sigmoid(0) = 0.5。分数和激活是上下两格，不能都写 0。",
+                  "version": 1,
+                  "options": [
+                    "0",
+                    "0.5",
+                    "2"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-01-07",
+                  "type": "s",
+                  "prompt": "参数固定后，同一条输入重复一次前向计算，输出能够重现。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 5页",
+                    "人工神经元与网络层",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "固定参数后的前向只由输入决定；标签只在计算损失时才用到，不进入前向。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-01-08",
+                  "type": "s",
+                  "prompt": "隐藏单元的名字（比如“可负担性”）是训练时人为指定的。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-01",
+                  "source": [
+                    "教师PPT 第04章 7页",
+                    "人工神经元与网络层",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "隐藏单元可能学到价格和运费的组合，但训练并没有给它们指定含义，名字只是为了讲解方便。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-04-02",
+              "title": "前向预测与数组形状",
+              "pages": "10–16",
+              "lesson": "单条样本前向时，上一层输出的个数要等于下一层每个单元的输入个数：一行四列乘四行三列，得到一行三列的隐藏激活，再乘三行一列得到一个概率。阈值只改变判定，不改变概率。",
+              "topic": "前向预测与数组形状",
+              "questions": [
+                {
+                  "id": "ml-04-02-01",
+                  "type": "s",
+                  "prompt": "隐藏层里每个神经元的值是怎样算出来的？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 5、11页",
+                    "前向预测与数组形状",
+                    "据Google 机器学习速成课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "隐藏神经元的算法和线性模型的输出一样：乘加再加偏置。下一层再把这一层的输出当作输入。",
+                  "version": 1,
+                  "options": [
+                    "每个输入乘各自的权重，相加，再加偏置",
+                    "把所有输入直接取平均",
+                    "只取最大的那个输入"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《Nodes and hidden layers》",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=en",
+                    "original": "The value of each neuron in the hidden layer is calculated the same way as the output of a linear model: take the sum of the product of each of its inputs (the neurons in the previous network layer) and a unique weight parameter, plus the bias.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "The value of each neuron in the hidden layer is calculated the same way as the output of a linear model: take the sum of the product of each of its inputs (the neurons in the previous network layer) and a unique weight parameter, plus the bias.",
+                    "basisZh": "隐藏层每个神经元的值的计算方式与线性模型的输出相同：把每个输入（上一层的神经元）与各自唯一的权重相乘后求和，再加上偏置。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-02-02",
+                  "type": "s",
+                  "prompt": "一件 T 恤有 4 项特征，隐藏层有 3 个单元。这一层的权重表有几行几列？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 11页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "每个单元用一列 4 个权重，三个单元合起来就是 4 行 3 列：行对特征，列对单元。",
+                  "version": 1,
+                  "options": [
+                    "3 行 4 列",
+                    "4 行 3 列",
+                    "4 行 4 列"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-02-03",
+                  "type": "s",
+                  "prompt": "一行四列的输入乘四行三列的权重，得到的隐藏激活是什么形状？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 11–12页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "一行样本对三个单元，得到一行三列；写成三行就把单元当成了样本。",
+                  "version": 1,
+                  "options": [
+                    "一行三列",
+                    "三行一列",
+                    "四行三列"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-02-04",
+                  "type": "s",
+                  "prompt": "咖啡记录 (200, 17) 写成两行一列，程序会把它当成一条记录。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 15页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "一行才是一条记录；两行一列会被当成两条各只有一个特征的记录，特征也就送错了。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-02-05",
+                  "type": "s",
+                  "prompt": "咖啡记录一行两列进入 Dense(3)，再进入 Dense(1)。两层的输出形状依次是什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 16页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "同一条记录在第一层得到三个中间结果，在末层得到一个合格概率。",
+                  "version": 1,
+                  "options": [
+                    "一行三列、一行一列",
+                    "三行一列、一行一列",
+                    "一行两列、一行一列"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-02-06",
+                  "type": "s",
+                  "prompt": "模型算出的热销概率固定为 0.5575。阈值一次取在它之下，一次取在它之上，两次不同的是什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 14页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "概率只由模型和输入决定；阈值在概率之后才参与比较，换阈值只换判定。",
+                  "version": 1,
+                  "options": [
+                    "模型算出的概率",
+                    "判定的类别",
+                    "两项输入特征"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-02-07",
+                  "type": "s",
+                  "prompt": "末层只有一个单元。它读取三项隐藏激活时怎样配权重和偏置？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 12–13页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "输出单元对三项激活各用一列权重里的一个数，相加后再加一次偏置。",
+                  "version": 1,
+                  "options": [
+                    "三项共用一个权重，偏置加三次",
+                    "三项各配一个权重，偏置只加一次",
+                    "不配权重，直接相加"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-02-08",
+                  "type": "s",
+                  "prompt": "只改“营销”这一列输入，与它相连、通向三个隐藏单元的三条边各用哪个数？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-02",
+                  "source": [
+                    "教师PPT 第04章 8页",
+                    "前向预测与数组形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "每条边有自己的权重，其中有的也可以取零；同一项输入到不同单元，配的权重可以不同。",
+                  "version": 1,
+                  "options": [
+                    "三条边共用同一个权重",
+                    "三条边各有自己的权重",
+                    "这三条边不用权重"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-04-03",
+              "title": "向量化前向与矩阵维度",
+              "pages": "17–22",
+              "lesson": "一批样本可以共用同一组权重：m 行 d 列的输入乘 d 行 h 列的权重，得到 m 行 h 列的隐藏激活。矩阵乘法沿特征轴求和；偏置按列加，最后逐项取激活。",
+              "topic": "批量预测与矩阵形状",
+              "questions": [
+                {
+                  "id": "ml-04-03-01",
+                  "type": "s",
+                  "prompt": "n 个样本、每个样本 d 个特征，隐藏层有 h 个单元。隐藏层的权重矩阵和隐藏层输出的形状分别是什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 18页",
+                    "批量预测与矩阵形状",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "权重把 d 个特征送给 h 个单元，所以是 d×h；n 个样本各有 h 个激活，输出是 n×h。",
+                  "version": 1,
+                  "options": [
+                    "权重 n×h，输出 d×h",
+                    "权重 d×h，输出 n×h",
+                    "权重 n×d，输出 h×d"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《多层感知机》",
+                    "url": "https://zh.d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+                    "original": "对于小批量设计矩阵 \\(\\mathbf{X} \\in \\mathbb{R}^{n \\times d}\\)（\\(n\\) 个样本、\\(d\\) 个输入特征），宽度为 \\(h\\) 的单个隐藏层包含权重 \\(\\mathbf{W}^{(1)} \\in \\mathbb{R}^{d \\times h}\\) 和偏置 \\(\\mathbf{b}^{(1)} \\in \\mathbb{R}^h\\)，输出层包含权重 \\(\\mathbf{W}^{(2)} \\in \\mathbb{R}^{h \\times q}\\) 和偏置 \\(\\mathbf{b}^{(2)} \\in \\mathbb{R}^q\\)。 … 非线性激活函数 \\(\\phi\\) 按元素作用于预激活值（pre-activation）\\(\\mathbf{Z} = \\mathbf{X}\\mathbf{W}^{(1)} + \\mathbf{b}^{(1)}\\)，生成隐藏激活值（activation）\\(\\mathbf{H} \\in \\mathbb{R}^{n \\times h}\\)。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "对于小批量设计矩阵 \\(\\mathbf{X} \\in \\mathbb{R}^{n \\times d}\\)（\\(n\\) 个样本、\\(d\\) 个输入特征），宽度为 \\(h\\) 的单个隐藏层包含权重 \\(\\mathbf{W}^{(1)} \\in \\mathbb{R}^{d \\times h}\\) 和偏置 \\(\\mathbf{b}^{(1)} \\in \\mathbb{R}^h\\)，输出层包含权重 \\(\\mathbf{W}^{(2)} \\in \\mathbb{R}^{h \\times q}\\) 和偏置 \\(\\mathbf{b}^{(2)} \\in \\mathbb{R}^q\\)。 … 非线性激活函数 \\(\\phi\\) 按元素作用于预激活值（pre-activation）\\(\\mathbf{Z} = \\mathbf{X}\\mathbf{W}^{(1)} + \\mathbf{b}^{(1)}\\)，生成隐藏激活值（activation）\\(\\mathbf{H} \\in \\mathbb{R}^{n \\times h}\\)。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+                    "note": "公式为网页源码写法。"
+                  }
+                },
+                {
+                  "id": "ml-04-03-02",
+                  "type": "n",
+                  "prompt": "两条咖啡记录进入三个隐藏单元。隐藏激活一共有多少个元素？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 18页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "输出是两行三列，一共 2 × 3 = 6 个激活；权重表不随样本数改变。",
+                  "version": 1,
+                  "answer": 6.0,
+                  "verification": "2*3"
+                },
+                {
+                  "id": "ml-04-03-03",
+                  "type": "n",
+                  "prompt": "咖啡记录 200 摄氏度、17 分钟进入第二个隐藏单元：温度权重 −3，时长权重 4，偏置 1。加偏置后的加权和是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 19页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "200×(−3) = −600，17×4 = 68，相加得 −532，再加偏置 1 得 −531。它还不是合格概率。",
+                  "version": 1,
+                  "answer": -531.0,
+                  "verification": "200*(-3)+17*4+1"
+                },
+                {
+                  "id": "ml-04-03-04",
+                  "type": "n",
+                  "prompt": "输入行 [1, 2] 与权重列 [3, 4] 做点积（没有偏置和激活）。结果是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 21页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "1×3 + 2×4 = 11：输出格的行随样本，列随单元。",
+                  "version": 1,
+                  "answer": 11.0,
+                  "verification": "1*3+2*4"
+                },
+                {
+                  "id": "ml-04-03-05",
+                  "type": "s",
+                  "prompt": "上题中把第二行的两项输入都取反，第二行的点积结果会怎样？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 21页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "没有偏置的点积是线性的：输入取反，结果也取反。这个结论在加了偏置或激活后不一定成立。",
+                  "version": 1,
+                  "options": [
+                    "保持不变",
+                    "也各取反",
+                    "变成 0"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-03-06",
+                  "type": "s",
+                  "prompt": "循环逐列计算和矩阵乘法，只要输入、权重、偏置和激活函数相同，两种写法的结果相同。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 20页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "矩阵乘法只是把逐列的点积交给一次运算；偏置照样按列加，激活照样最后逐项取。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-03-07",
+                  "type": "s",
+                  "prompt": "m 行 d 列的输入要乘一个权重矩阵，得到 m 行 h 列的结果。权重矩阵必须是几行几列？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 18、21页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "矩阵相乘时中间两维必须相等：输入的列数 d 对上权重的行数 d，外侧留下样本行 m 和单元列 h。",
+                  "version": 1,
+                  "options": [
+                    "m 行 h 列",
+                    "d 行 h 列",
+                    "h 行 d 列"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-03-08",
+                  "type": "s",
+                  "prompt": "把一行输入和权重表直接逐格相乘，也能得到一个矩阵并求和。这种做法错在哪里？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-03",
+                  "source": [
+                    "教师PPT 第04章 22页",
+                    "批量预测与矩阵形状",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "逐元素乘法要把输入竖排成特征行再广播，沿两条特征行求和才对；直接乘虽然能运行，结果却对错了轴。",
+                  "version": 1,
+                  "options": [
+                    "没有沿特征轴求和，对齐的是单元列而不是特征行",
+                    "矩阵形状一定不兼容，程序无法运行",
+                    "偏置被重复加了很多次"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-04-04",
+              "title": "激活函数与训练目标",
+              "pages": "23–28",
+              "lesson": "矩阵乘法只能得到加权和；激活函数把它变换后才交给下一层。Sigmoid 把得分压到 0 和 1 之间，可作概率；ReLU 把负数截成 0；线性输出保留正负。两层乘加不加激活，合起来仍是直线。",
+              "topic": "激活函数与训练目标",
+              "questions": [
+                {
+                  "id": "ml-04-04-01",
+                  "type": "s",
+                  "prompt": "神经网络模型在训练中能够自动学到什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 23、28页",
+                    "激活函数与训练目标",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "堆叠非线性的激活，让网络学到输入之间很复杂的关系；激活函数、超参数和损失函数都要人来选。",
+                  "version": 1,
+                  "options": [
+                    "激活函数",
+                    "超参数",
+                    "特征之间的非线性交互",
+                    "损失函数"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks 测验第 1 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge?hl=en",
+                    "original": "Fill in the blank in the following sentence: Neural network models can automatically learn ___ during training.",
+                    "options": [
+                      "Activation functions",
+                      "Hyperparameters",
+                      "Nonlinear feature interactions",
+                      "The loss function"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Stacking nonlinearities on nonlinearities lets us model very complicated relationships between the inputs and the predicted outputs.",
+                    "basisZh": "把非线性叠加在非线性之上，让我们能对输入和预测输出之间非常复杂的关系建模。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-04-02",
+                  "type": "s",
+                  "prompt": "计算 ReLU(−3)。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 25页",
+                    "激活函数与训练目标",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "ReLU 在输入小于 0 时返回 0，在输入不小于 0 时返回输入本身。",
+                  "version": 1,
+                  "options": [
+                    "−3",
+                    "0",
+                    "3",
+                    "9"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks 测验第 2 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge?hl=en",
+                    "original": "Evaluate this expression: ReLU(–3)",
+                    "options": [
+                      "–3",
+                      "0",
+                      "3",
+                      "9"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "If the input value x is less than 0, return 0. If the input value x is greater than or equal to 0, return the input value. ReLU can be represented mathematically using the max() function: F(x)=max(0,x)",
+                    "basisZh": "如果输入 x 小于 0，返回 0；如果输入 x 大于或等于 0，返回输入本身。ReLU 可以用 max() 函数表示：F(x)=max(0,x)。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-04-03",
+                  "type": "s",
+                  "prompt": "只增加隐藏层、不加激活函数，模型仍然不能表达非线性关系。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 27页",
+                    "激活函数与训练目标",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "对线性计算的结果再做线性计算，仍然是线性的；要表达非线性关系，必须在层间加入激活函数。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks: Nodes and hidden layers 练习 2 最后一问",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=en",
+                    "original": "Can this model learn nonlinearities? (a model with a hidden layer of four neurons, all calculations linear)",
+                    "options": [
+                      "Yes",
+                      "No"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "If you then click on the output node and review the calculation below, you'll see that this calculation is also linear. Linear calculations performed on the output of linear calculations are also linear, which means this model cannot learn nonlinearities.",
+                    "basisZh": "如果再点开输出节点看它的计算，会发现那一步计算也是线性的。对线性计算的结果再做线性计算仍然是线性的，这意味着这个模型学不到非线性。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-04-04",
+                  "type": "s",
+                  "prompt": "单层网络能把什么样的两类分开？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 27页",
+                    "激活函数与训练目标",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "单层网络只有一条直的边界，只能分开能用一条直线隔开的两类。",
+                  "version": 1,
+                  "options": [
+                    "线性拼接的类",
+                    "线性可分的类",
+                    "单层的类"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 4 Neural Networks 课前测验第 2 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "One layer network is capable of classifying ____",
+                    "options": [
+                      "linearly joined classes",
+                      "linearly separable classes",
+                      "single layers of classes"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-04-05",
+                  "type": "s",
+                  "prompt": "回归任务常用哪些损失函数？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 24、46页",
+                    "激活函数与训练目标",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "绝对误差和均方误差都是回归常用的损失。本章计算图里用的“残差平方的一半”，就是均方误差的单样本形式。",
+                  "version": 1,
+                  "options": [
+                    "绝对误差",
+                    "均方误差",
+                    "以上都是"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 4 Neural Networks 课后测验第 1 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "We use ____ for regression loss functions",
+                    "options": [
+                      "absolute error",
+                      "mean squared error",
+                      "all of the above"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-04-06",
+                  "type": "s",
+                  "prompt": "同一个加权和 0 送进三种激活，输出依次是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 25页",
+                    "激活函数与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "Sigmoid(0) = 0.5；ReLU(0) = 0；线性输出原样给 0。",
+                  "version": 1,
+                  "options": [
+                    "0.5、0、0",
+                    "0、0.5、0",
+                    "1、0、0"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "加权和",
+                      "Sigmoid",
+                      "ReLU",
+                      "线性输出"
+                    ],
+                    "rows": [
+                      [
+                        "0",
+                        "?",
+                        "?",
+                        "?"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-04-04-07",
+                  "type": "s",
+                  "prompt": "加权和是 −2。三种激活的输出，哪种说法正确？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 26页",
+                    "激活函数与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "负输入时三种函数分道扬镳：Sigmoid 留在 0 和 1 之间，ReLU 截成 0，线性输出保留负数。",
+                  "version": 1,
+                  "options": [
+                    "三者都是 −2",
+                    "Sigmoid 为正且小于 1，ReLU 为 0，线性为 −2",
+                    "三者都是 0"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-04-08",
+                  "type": "s",
+                  "prompt": "第一层得分为负时 ReLU 输出 0，第二层只能读到这个 0。这说明 ReLU 让网络怎样新增了能力？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-04",
+                  "source": [
+                    "教师PPT 第04章 28页",
+                    "激活函数与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "两段直线在折点处相接，整体不再是同一条直线；不加 ReLU 的两层乘加合起来仍是仿射关系。",
+                  "version": 1,
+                  "options": [
+                    "没有新增能力，仍是一条直线",
+                    "把直线变成带折点的曲线",
+                    "等同于去掉激活函数"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-04-05",
+              "title": "多分类概率与交叉熵",
+              "pages": "29–35",
+              "lesson": "互斥的多分类先给每个类别一个分数，再用 Softmax 把一行分数变成一行概率：每个分数取指数，除以这一行指数之和。损失只看真实类别分到的概率：−ln(真实类别的概率)。",
+              "topic": "Softmax 与交叉熵",
+              "questions": [
+                {
+                  "id": "ml-04-05-01",
+                  "type": "s",
+                  "prompt": "Softmax 把一行分数变成概率后，各类概率之和等于 1。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 31页",
+                    "Softmax 与交叉熵",
+                    "据Google 机器学习速成课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "每一项都除以同一行的指数之和，所以加起来恰好是 1；分数大的类别分到大概率。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《Multi-class classification》",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en",
+                    "original": "For one-vs.-one, we can instead apply a function called softmax, which assigns decimal probabilities to each class in a multi-class problem such that all probabilities add up to 1.0.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "For one-vs.-one, we can instead apply a function called softmax, which assigns decimal probabilities to each class in a multi-class problem such that all probabilities add up to 1.0. This additional constraint helps training converge more quickly than it otherwise would.",
+                    "basisZh": "对于一对一分类，可以改用一种叫 softmax 的函数，它为多分类问题里的每个类别分配小数概率，使所有概率加起来等于 1.0。这个额外的约束有助于训练更快收敛。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-05-02",
+                  "type": "s",
+                  "prompt": "Softmax 回归是一个线性模型。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 30页",
+                    "Softmax 与交叉熵",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "Softmax 之前的分数是输入特征的仿射变换；Softmax 只把分数变成概率，决策边界仍然是线性的。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《softmax回归》",
+                    "url": "https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html",
+                    "original": "与线性回归一样，类别之间的边界始终是平直超平面；要刻画弯曲或非凸的决策区域，则需要隐藏层",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "softmax 回归为每个类别计算一个仿射 logit … 与线性回归一样，类别之间的边界始终是平直超平面；要刻画弯曲或非凸的决策区域，则需要隐藏层",
+                    "basisUrl": "https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html"
+                  }
+                },
+                {
+                  "id": "ml-04-05-03",
+                  "type": "n",
+                  "prompt": "一条样本的三个指数权重是 1、2、3。Softmax 的分母是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 31、33页",
+                    "Softmax 与交叉熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "分母是这一行所有指数权重之和：1 + 2 + 3 = 6。",
+                  "version": 1,
+                  "answer": 6.0,
+                  "verification": "1+2+3"
+                },
+                {
+                  "id": "ml-04-05-04",
+                  "type": "s",
+                  "prompt": "同一条样本被预测为第三类，真实类别是第一类。交叉熵损失 −ln(真实类别的概率) 约是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 33页",
+                    "Softmax 与交叉熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "损失只读真实类别那一列：第一类分到 1/6，−ln(1/6) ≈ 1.79。模型选了第三类不影响这一步。",
+                  "version": 1,
+                  "options": [
+                    "0.69",
+                    "1.10",
+                    "1.79"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-04-05-05",
+                  "type": "s",
+                  "prompt": "Softmax 的分母是这一行所有类别指数权重的和，每条样本各算一个分母。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 31页",
+                    "Softmax 与交叉熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "一条样本一个分母；另来一条样本，就另算一个分母。假如每项都除以自己，会得到几个 1。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-05-06",
+                  "type": "s",
+                  "prompt": "真实类别是第二类，模型只给第二类 0.20，预测的却是第四类。这条记录的交叉熵约是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 34页",
+                    "Softmax 与交叉熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "−ln(0.20) ≈ 1.61。损失看的是真实类别分到的概率，不是模型选中那一类的概率。",
+                  "version": 1,
+                  "options": [
+                    "0.20",
+                    "1.61",
+                    "1.79"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-05-07",
+                  "type": "s",
+                  "prompt": "两个模型都把真实为第二类的记录判成第四类。甲给第二类 0.05，乙给第二类 0.20。哪个模型的交叉熵更大？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 35页",
+                    "Softmax 与交叉熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "同样判错，甲给真实类别的概率更小，−ln(0.05) ≈ 3.00，比乙的 1.61 更大。",
+                  "version": 1,
+                  "options": [
+                    "甲",
+                    "乙",
+                    "一样大"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-05-08",
+                  "type": "s",
+                  "prompt": "只要两次预测的类别相同，交叉熵就相同。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-05",
+                  "source": [
+                    "教师PPT 第04章 35页",
+                    "Softmax 与交叉熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "交叉熵还看真实类别分到了多少概率：同样判错，0.05 和 0.20 的损失差了一倍。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-04-06",
+              "title": "输出接口与多标签任务",
+              "pages": "36–43",
+              "lesson": "互斥的多分类共用一个 Softmax 分母，一张图只有一个真实类别；多标签任务的每一项单独回答“有没有”，各用一个 Sigmoid 概率，可以同时为 1。类别编号不等于输出列的位置。",
+              "topic": "多分类与多标签的输出",
+              "questions": [
+                {
+                  "id": "ml-04-06-01",
+                  "type": "s",
+                  "prompt": "你在训练一个图像分类器，按纯种犬的类别表预测照片里狗的品种。纯种犬和混种犬都要能分出来。应该用哪种分类模型？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 37页",
+                    "多分类与多标签的输出",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "一张照片可能同时属于几个品种（混种犬），不能假定每个样本恰好属于一类；要用一对多，每个类别一个独立的逻辑回归。",
+                  "version": 1,
+                  "options": [
+                    "二分类模型",
+                    "一对多模型",
+                    "一对一模型（带 Softmax 的多分类）",
+                    "以上都不对"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks 测验第 5 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge?hl=en",
+                    "original": "You are training an image classifier model to predict a dog's breed(s) from a photo of the dog, using a list of pure-breed classes provided by the international FCI breed registry. The model should successfully classify both pure-breed dogs and mixed-breed dogs. Which type of classification model should you use?",
+                    "options": [
+                      "Binary classification",
+                      "One-vs.-all",
+                      "One-vs.-one (multi-class with softmax)",
+                      "None of the above"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Softmax assumes that each example is a member of exactly one class. Some examples, however, can simultaneously be a member of multiple classes. For such examples: You may not use softmax. You must rely on multiple logistic regressions.",
+                    "basisZh": "Softmax 假定每个样本恰好属于一个类别。但有些样本可以同时属于多个类别。对这类样本：不能用 softmax，必须依靠多个逻辑回归。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-06-02",
+                  "type": "s",
+                  "prompt": "一对多模型给每个类别单独配一个 Sigmoid 输出。这些输出的概率加起来一定等于 1。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 37页",
+                    "多分类与多标签的输出",
+                    "据Google 机器学习速成课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "每个 Sigmoid 各自回答“是不是这一类”，互相独立，加起来不一定是 1；只有 Softmax 才保证和为 1。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《Multi-class classification》",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en",
+                    "original": "You may have noticed that the probability values in the output layer of Figure 8 don't sum to 1.0 (or 100%). (In fact, they sum to 1.43.) In a one-vs.-all approach, the probability of each binary set of outcomes is determined independently of all the other sets.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "You may have noticed that the probability values in the output layer of Figure 8 don't sum to 1.0 (or 100%). (In fact, they sum to 1.43.) In a one-vs.-all approach, the probability of each binary set of outcomes is determined independently of all the other sets.",
+                    "basisZh": "你可能注意到图 8 输出层的概率值加起来不等于 1.0（事实上它们的和是 1.43）。在一对多方法里，每一对二元结果的概率都是独立于其他各对确定的。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-06-03",
+                  "type": "s",
+                  "prompt": "一个样本可以同时属于多个类别（比如街景里同时有车和行人）。输出层应该怎样设计？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 37页",
+                    "多分类与多标签的输出",
+                    "据Google 机器学习速成课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "Softmax 假定每个样本恰好属于一类。可以同时属于多类时，每一项单独回答存在与否。",
+                  "version": 1,
+                  "options": [
+                    "仍用一个 Softmax，取概率最大的",
+                    "每个类别用一个独立的逻辑回归（Sigmoid）",
+                    "只保留一个类别，删去其余标签"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《Multi-class classification》One label versus many labels",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en",
+                    "original": "Softmax assumes that each example is a member of exactly one class. Some examples, however, can simultaneously be a member of multiple classes. For such examples: You may not use softmax. You must rely on multiple logistic regressions.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Softmax assumes that each example is a member of exactly one class. Some examples, however, can simultaneously be a member of multiple classes. For such examples: You may not use softmax. You must rely on multiple logistic regressions.",
+                    "basisZh": "Softmax 假定每个样本恰好属于一个类别。但有些样本可以同时属于多个类别。对这类样本：不能用 softmax，必须依靠多个逻辑回归。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-06-04",
+                  "type": "s",
+                  "prompt": "街景图按“轿车、公交车、行人”的顺序打多标签。左图同时出现了轿车和行人，标签是？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 40页",
+                    "多分类与多标签的输出",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "多标签的每一项独立回答“有没有”：有轿车、没有公交车、有行人，所以是 1、0、1。",
+                  "version": 1,
+                  "options": [
+                    "1、0、1",
+                    "1、1、0",
+                    "只能有一个 1"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-06-05",
+                  "type": "s",
+                  "prompt": "六种玻璃的类别编号里没有 4 号。编号为 6 的类别排在输出向量的第几列？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 41页",
+                    "多分类与多标签的输出",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "记录里的编号不等于输出列的位置：编号 1、2、3、5、6、7 依次占第 1 到第 6 列，6 号在第 5 列。",
+                  "version": 1,
+                  "options": [
+                    "第 4 列",
+                    "第 5 列",
+                    "第 6 列"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-06-06",
+                  "type": "n",
+                  "prompt": "手写数字图是 8×8 的格点，每个格子统计落在这一格的笔画像素数。一张图有多少项输入？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 42页",
+                    "多分类与多标签的输出",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "8 行 8 列共 64 个格子，每个格子一项读数，除以 16 后落在 0 到 1 之间。",
+                  "version": 1,
+                  "answer": 64.0,
+                  "verification": "8*8"
+                },
+                {
+                  "id": "ml-04-06-07",
+                  "type": "s",
+                  "prompt": "手写数字识别网络的三个宽度依次是什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 42页",
+                    "多分类与多标签的输出",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "64 个格点读数进入 16 个隐藏单元，末层给出 0 到 9 十个数字的概率。",
+                  "version": 1,
+                  "options": [
+                    "64 项输入、16 个隐藏激活、10 个概率",
+                    "64 项输入、10 个隐藏激活、16 个概率",
+                    "16 项输入、64 个隐藏激活、10 个概率"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-06-08",
+                  "type": "s",
+                  "prompt": "玻璃样品 155 的最高概率只有约 0.403，前两名只差 0.007。按“看前两名的概率是否接近”这条规则，应不应该把它送去人工复核？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-06",
+                  "source": [
+                    "教师PPT 第04章 43页",
+                    "多分类与多标签的输出",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "前两名只差 0.007，模型在两个类别之间拿不定主意，适合送人工复核；这不等于说它一定分错了。",
+                  "version": 1,
+                  "options": [
+                    "应该，前两名太接近",
+                    "不应该，最高概率超过 0.40",
+                    "应该，因为它一定分错了"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-04-07",
+              "title": "计算图与反向传播",
+              "pages": "44–51",
+              "lesson": "把前向计算画成计算图，每个节点留下中间值；求梯度时沿相反方向，把每一步的局部导数连乘。梯度要用这次前向的旧参数和中间值来算；ReLU 处于负段时斜率为 0，梯度在这里截断。",
+              "topic": "计算图与反向传播",
+              "questions": [
+                {
+                  "id": "ml-04-07-01",
+                  "type": "s",
+                  "prompt": "线性模型通常用梯度下降训练。神经网络在此之外还要用哪种算法？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 44页",
+                    "计算图与反向传播",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "反向传播让多层网络也能算梯度：沿计算图反向，把每一步的局部导数连乘到各个参数上。",
+                  "version": 1,
+                  "options": [
+                    "Sigmoid",
+                    "隐藏层",
+                    "激活函数",
+                    "反向传播"
+                  ],
+                  "answer": 3,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks 测验第 3 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge?hl=en",
+                    "original": "Fill in the blank in the following sentence: A linear model is commonly trained using gradient descent. Neural networks additionally also use the ___ algorithm.",
+                    "options": [
+                      "Sigmoid",
+                      "Hidden layers",
+                      "Activation functions",
+                      "Backpropagation"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Backpropagation is the most common training algorithm for neural networks. It makes gradient descent feasible for multi-layer neural networks.",
+                    "basisZh": "反向传播是神经网络最常用的训练算法，它让梯度下降在多层神经网络上可行。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-07-02",
+                  "type": "s",
+                  "prompt": "降低学习率有助于防止神经网络训练中的梯度爆炸。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 51页",
+                    "计算图与反向传播",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "权重很大时梯度会由许多大数连乘而爆炸；批归一化和降低学习率都能缓解。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Neural networks 测验第 4 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge?hl=en",
+                    "original": "True or False: Lowering the learning rate can help prevent exploding gradients during neural network training.",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "If the weights in a network are very large, then the gradients for the lower layers involve products of many large terms. In this case you can have exploding gradients: gradients that get too large to converge. Batch normalization can help prevent exploding gradients, as can lowering the learning rate.",
+                    "basisZh": "如果网络里的权重很大，较低层的梯度就会是许多大项的乘积，可能出现梯度爆炸：梯度大到无法收敛。批归一化有助于防止梯度爆炸，降低学习率也一样。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-04-07-03",
+                  "type": "s",
+                  "prompt": "训练多层感知机的方法叫什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 44页",
+                    "计算图与反向传播",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "前向传播只负责算出预测；训练要靠反向传播，把损失对每个参数的梯度算出来。",
+                  "version": 1,
+                  "options": [
+                    "反向传播",
+                    "多重传播",
+                    "前向传播"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 4 Neural Networks 课前测验第 3 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "The method of training multi-layered perceptron is called ____",
+                    "options": [
+                      "back propagation",
+                      "multiple propagation",
+                      "front propagation"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-07-04",
+                  "type": "n",
+                  "prompt": "线性单元：输入 −2，权重 2，偏置 8，真实值 2。乘积 c=−4，预测 a=4。损失 J = ½(a−y)² 是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 46页",
+                    "计算图与反向传播",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "残差 d = a − y = 2，J = ½ × 2² = 2。平方损失的回传要从残差开始。",
+                  "version": 1,
+                  "answer": 2.0,
+                  "verification": "0.5*(4-2)**2"
+                },
+                {
+                  "id": "ml-04-07-05",
+                  "type": "n",
+                  "prompt": "同一线性单元（输入 −2，残差 2），损失 J = ½(a−y)²。回传到权重 w 的梯度是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 47页",
+                    "计算图与反向传播",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "路径 w→c→a→d→J 上的局部因子是 x=−2、1、1、d=2，连乘得 −4。",
+                  "version": 1,
+                  "answer": -4.0,
+                  "verification": "(4-2)*(-2)"
+                },
+                {
+                  "id": "ml-04-07-06",
+                  "type": "s",
+                  "prompt": "上题的权重梯度是 −4。把权重增大一点，损失会变大。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 47页",
+                    "计算图与反向传播",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "梯度为负，说明增大权重会让损失变小；偏置梯度是 +2，增大偏置才会让损失变大。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-04-07-07",
+                  "type": "s",
+                  "prompt": "两层 ReLU 网络里，第一层权重改成 −1，第一层激活变成 0。下列哪个参数仍然能收到梯度？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 50页",
+                    "计算图与反向传播",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "第二层权重乘的是送进来的激活 0，第一层又乘了 ReLU 负段的斜率 0；只有第二层偏置不经过这两个零，直接收到残差 −4。",
+                  "version": 1,
+                  "options": [
+                    "第一层的权重",
+                    "第二层的权重",
+                    "第二层的偏置"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-04-07-08",
+                  "type": "s",
+                  "prompt": "和普通梯度下降相比，Adam 多利用了什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-07",
+                  "source": [
+                    "教师PPT 第04章 51页",
+                    "计算图与反向传播",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "普通梯度下降只用当前梯度；Adam 还看近期梯度的方向和大小，按参数调整更新方向和步幅。",
+                  "version": 1,
+                  "options": [
+                    "近期梯度及其平方的移动平均",
+                    "不再使用梯度",
+                    "每一步同时更新两个参数"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-04-08",
+              "title": "参数更新与验证",
+              "pages": "52–54",
+              "lesson": "各参数的梯度要在同一个旧点上一次算齐，再同时更新；先改一项再算另一项，两组梯度就不再对应同一个模型。更新后重算同一条记录，只说明这次更新对它有效，新样本上的表现要另外验证。",
+              "topic": "参数更新与验证",
+              "questions": [
+                {
+                  "id": "ml-04-08-01",
+                  "type": "s",
+                  "prompt": "梯度下降的每一步更新的是什么？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 53页",
+                    "参数更新与验证",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "梯度指出方向，学习率给出步长，被更新的是权重（和偏置）。",
+                  "version": 1,
+                  "options": [
+                    "学习率",
+                    "权重",
+                    "梯度"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 3 Introduction to Neural Networks – Perceptron 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "During gradient descent, each step updates the ___",
+                    "options": [
+                      "learning rate",
+                      "weights",
+                      "gradient"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-08-02",
+                  "type": "s",
+                  "prompt": "要最小化关于权重的函数，可以使用梯度下降。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 51、53页",
+                    "参数更新与验证",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "损失是关于权重的函数；沿负梯度方向一小步一小步地改权重，损失逐步下降。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 3 Introduction to Neural Networks – Perceptron 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "To minimize the function of weights, you can use gradient descent",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-08-03",
+                  "type": "s",
+                  "prompt": "深度学习里常选用随机梯度下降（SGD），因为经典的（全批量）梯度下降可能怎样？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 51页",
+                    "参数更新与验证",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "每走一步都要把全部样本算一遍，样本多时很慢；SGD 每步只用少量样本估计梯度。",
+                  "version": 1,
+                  "options": [
+                    "很快",
+                    "很慢"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 8 Pre-trained Networks and Transfer Learning 课前测验第 3 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "We choose Stochastic Gradient Descent(SGD) in deep learning because classical gradient descent can be ____",
+                    "options": [
+                      "fast",
+                      "slow"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-08-04",
+                  "type": "s",
+                  "prompt": "训练深度神经网络需要大量的计算。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 51页",
+                    "参数更新与验证",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "层数多、参数多，每一步都要在大量样本上做前向和反向计算。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 5 Neural Networks: Frameworks 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "Deep Neural Network training requires a lot of computations",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-04-08-05",
+                  "type": "s",
+                  "prompt": "网络有四个参数要更新。正确的做法是：先把四个梯度在同一个旧点上算齐，再同时更新。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 53页",
+                    "参数更新与验证",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "先改一项再回来求另一项，第二套中间值就来自另一组参数，梯度不再对应同一个旧模型。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-08-06",
+                  "type": "n",
+                  "prompt": "学习率 0.01，权重梯度 −4、偏置梯度 2，旧权重为 2、旧偏置为 8。更新后的权重是多少？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 53页",
+                    "参数更新与验证",
+                    "教学示例（自编数据）"
+                  ],
+                  "explanation": "新权重 = 旧权重 − 学习率 × 梯度 = 2 − 0.01×(−4) = 2.04；新偏置 = 8 − 0.01×2 = 7.98。",
+                  "version": 1,
+                  "answer": 2.04,
+                  "verification": "2-0.01*(-4)"
+                },
+                {
+                  "id": "ml-04-08-07",
+                  "type": "s",
+                  "prompt": "先改了权重，再用新权重重算偏置的梯度。这样做出错在哪里？",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 53页",
+                    "参数更新与验证",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "两个梯度都应来自同一组旧参数和这一次前向的中间值；改了一项，另一个梯度的起点就变了。",
+                  "version": 1,
+                  "options": [
+                    "两组梯度不再对应同一个旧模型",
+                    "学习率应该加倍",
+                    "偏置本来就不需要梯度"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-04-08-08",
+                  "type": "s",
+                  "prompt": "用新参数重算这一条训练记录，损失下降了。这说明模型在新样本上也会更好。",
+                  "chapter": "04",
+                  "course": "ml",
+                  "unit": "ml-04-08",
+                  "source": [
+                    "教师PPT 第04章 54页",
+                    "参数更新与验证",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "这只说明这次更新对这一条记录有效；新样本上的表现，要用模型没见过的样本来检验。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                }
+              ]
+            }
+          ],
+          "enabled": true
         },
         {
           "id": "05",
           "title": "模型评价、误差分析与项目迭代",
-          "units": [],
-          "enabled": false
+          "units": [
+            {
+              "id": "ml-05-01",
+              "title": "评价目的与评分口径",
+              "pages": "4–7",
+              "lesson": "比较两个模型，要让它们面对同一批记录，并说清指标在哪一段数据上、用什么口径算。带符号的残差相加会抵消，评分要用平方或绝对值。交叉熵看概率质量，错分率只数判错多少条。",
+              "topic": "模型评价与评价指标",
+              "questions": [
+                {
+                  "id": "ml-05-01-01",
+                  "type": "s",
+                  "prompt": "怎样知道一个分类算法是否按预期工作？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 7页",
+                    "模型评价与评价指标",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "先看预测和真值的吻合程度。本章继续追问：在哪段数据上算、分母是谁。",
+                  "version": 1,
+                  "options": [
+                    "检查它预测的准确率",
+                    "拿它和其他算法比较",
+                    "查历史上类似算法的表现"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Classification 2 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "How do you know if the classification algorithm is working as expected?",
+                    "options": [
+                      "By checking the accuracy of its predictions",
+                      "By checking it against other algorithms",
+                      "By looking at historical data for how good this algorithm is at solving similar problems"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-01-02",
+                  "type": "s",
+                  "prompt": "准确率把判对的条数除以总条数，但它不区分模型错在哪一类。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 7、41页",
+                    "模型评价与评价指标",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "准确率把各种错误合在一起。要分开看“报对没有”和“漏掉没有”，就得用混淆矩阵和精确率、召回率。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《分类指标》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/metrics_classification.ipynb",
+                    "original": "The comparison that we did above and the accuracy that we calculated did not take into account the type of error our classifier was making. Accuracy is an aggregate of the errors made by the classifier.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "The comparison that we did above and the accuracy that we calculated did not take into account the type of error our classifier was making. Accuracy is an aggregate of the errors made by the classifier.",
+                    "basisZh": "上面的比较和算出的准确率没有考虑分类器犯的是哪一类错误。准确率是分类器所犯错误的汇总。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/metrics_classification.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-05-01-03",
+                  "type": "n",
+                  "prompt": "模型估价 269.2 千美元，实际成交价是 315 千美元。带符号的残差“预测减实际”是多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 5页",
+                    "模型评价与评价指标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "269.2 − 315 = −45.8：负数表示估低。成交价要等成交后才能拿来评分，预测时只知道估价。",
+                  "version": 1,
+                  "answer": -45.8,
+                  "verification": "269.2-315"
+                },
+                {
+                  "id": "ml-05-01-04",
+                  "type": "s",
+                  "prompt": "一条记录估高 1 千美元，另一条估低 1 千美元。两条残差先平方再相加，是多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 6页",
+                    "模型评价与评价指标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "带符号相加是 0，会掩盖误差；平方后各是 1，合计 2，两次偏差都算进去。",
+                  "version": 1,
+                  "options": [
+                    "0",
+                    "2",
+                    "1"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-01-05",
+                  "type": "s",
+                  "prompt": "把一批记录的残差直接带符号相加，正负可能互相抵消。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 6页",
+                    "模型评价与评价指标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "估高和估低会抵消，所以评分要用平方或绝对值，让每次偏差都算进去。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-01-06",
+                  "type": "s",
+                  "prompt": "两条记录模型都判对了正类：一条给正类概率 0.60，另一条 0.90。交叉熵还能看出什么不同？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 7页",
+                    "模型评价与评价指标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "交叉熵评价概率质量：真实类别分到的概率越大，损失越小。0.90 只是一条记录的概率，不是准确率。",
+                  "version": 1,
+                  "options": [
+                    "0.90 那条给真实类别更多概率，交叉熵更小",
+                    "0.90 等于 90% 的准确率",
+                    "两条交叉熵相同"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-01-07",
+                  "type": "s",
+                  "prompt": "两份报告都写“误差 10”，一份来自训练时见过的房，另一份来自没见过的房。能只凭 10 说两者表现一样吗？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 5、8页",
+                    "模型评价与评价指标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "同一个数在不同数据段上含义不同：已见记录回答拟合得怎样，留出记录才回答能否推广。",
+                  "version": 1,
+                  "options": [
+                    "能，误差相同",
+                    "不能，要补上是哪段数据、什么指标",
+                    "不能，误差应该写成百分数"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-01-08",
+                  "type": "s",
+                  "prompt": "关于训练目标和评价指标，下面哪句正确？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-01",
+                  "source": [
+                    "教师PPT 第05章 6页",
+                    "模型评价与评价指标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "训练目标用来优化参数，可以加惩罚；评价指标评价的是已经固定的模型，按所评分那段数据自己的条数汇总。",
+                  "version": 1,
+                  "options": [
+                    "评价指标在训练时用来更新参数",
+                    "训练目标可以带权重惩罚；评价指标在模型固定后按数据段汇总",
+                    "两者必须在同一段数据上计算"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-05-02",
+              "title": "泛化误差与数据边界",
+              "pages": "8–13",
+              "lesson": "已用过的记录回答模型拟合得怎样，留出的记录才回答能否推广。训练段确定参数和预处理量，验证段用来选候选，测试段只在方案定下后检验。用测试分数反复挑选，分数就会偏乐观。",
+              "topic": "数据划分与泄漏",
+              "questions": [
+                {
+                  "id": "ml-05-02-01",
+                  "type": "s",
+                  "prompt": "在测试数据上一直训练到损失很低，是防止过拟合的好办法。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 11页",
+                    "数据划分与泄漏",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "测试数据只能用来检验，不能参与训练或挑选；盯着测试分数改模型，测试就影响了最终方案。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Datasets, generalization, and overfitting 测验第 4 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/test-your-knowledge?hl=en",
+                    "original": "True or False: Training your model until it achieves a low loss value on your test data is a good way to prevent overfitting.",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "The more often you use the same test set, the more likely the model closely fits the test set. Like a teacher \"teaching to the test,\" the model inadvertently fits the test set, which might make it harder for the model to fit real-world data.",
+                    "basisZh": "同一批测试集用得越多，模型就越可能紧紧拟合这批测试集。就像老师“照着考题教”，模型在不知不觉中拟合了测试集，这可能让它更难拟合真实数据。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-02-02",
+                  "type": "s",
+                  "prompt": "为什么要把数据分成训练集和测试集？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 8、10页",
+                    "数据划分与泄漏",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "训练误差只说明对已见数据拟合得怎样；目的是让没见过的数据上的误差小，那才是要检验的。",
+                  "version": 1,
+                  "options": [
+                    "让模型训练得更快",
+                    "在没有见过的数据上检验模型",
+                    "提高模型的准确率"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "数值流水线测验 M1.02 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/predictive_modeling_pipeline/02_numerical_pipeline_quiz_m1_02.md",
+                    "original": "Why do we need two sets: a train set and a test set?",
+                    "options": [
+                      "to train the model faster",
+                      "to validate the model on unseen data",
+                      "to improve the accuracy of the model"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "We trained a predictive model to minimize the training error but our aim is to minimize the error on data that has not been seen during training.",
+                    "basisZh": "我们训练预测模型是为了最小化训练误差，但我们的目标是最小化模型在训练时没见过的数据上的误差。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_train_test.ipynb",
+                    "note": "原题是多选题，这里改为单选。"
+                  }
+                },
+                {
+                  "id": "ml-05-02-03",
+                  "type": "s",
+                  "prompt": "按一定比例把数据拆成训练集和测试集（比如调用 train_test_split），这种做法叫什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 9页",
+                    "数据划分与泄漏",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "留出一部分数据不参与训练，专门用来检验，叫留出验证。",
+                  "version": 1,
+                  "options": [
+                    "交叉验证",
+                    "留出验证",
+                    "留一验证"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Introduction to Regression 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "The process of splitting a dataset into a certain ratio of training and testing dataset using Scikit Learn's 'train_test_split()' method/function is called:",
+                    "options": [
+                      "Cross-Validation",
+                      "Hold-Out Validation",
+                      "Leave one out Validation"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-02-04",
+                  "type": "s",
+                  "prompt": "“向前滚动”验证（walk-forward validation）是怎样做的？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 8页",
+                    "数据划分与泄漏",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "要预测将来的批次，就留下更晚的记录做验证：每向前推进一段，就用截至那时的数据重新训练再检验。",
+                  "version": 1,
+                  "options": [
+                    "边验证边重新评价模型",
+                    "随着验证向前推进，逐步重新训练模型",
+                    "边验证边重新配置模型"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Time Series ARIMA 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "'Walk-Forward' validation involves",
+                    "options": [
+                      "re-evaluating a model progressively as it is validated",
+                      "re-training a model progressively as it is validated",
+                      "re-configuring a model progressively as it is validated"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-02-05",
+                  "type": "s",
+                  "prompt": "既用同一批验证分数来调参，又用它报告最终成绩。这样的成绩往往怎样？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 11页",
+                    "数据划分与泄漏",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "调参时已经挑过对这批数据最有利的设置，再拿同一批数据打分，分数会偏高；要另留一批没参与选择的数据来评价。",
+                  "version": 1,
+                  "options": [
+                    "偏乐观",
+                    "偏悲观",
+                    "恰好准确"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《嵌套交叉验证》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_nested.ipynb",
+                    "original": "We observe that the generalization performance estimated without using nested CV is higher than what we obtain with nested CV. … Otherwise, the results obtained without nested cross-validation are often overly optimistic.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "We observe that the generalization performance estimated without using nested CV is higher than what we obtain with nested CV. … Otherwise, the results obtained without nested cross-validation are often overly optimistic.",
+                    "basisZh": "我们观察到，不用嵌套交叉验证估计出的泛化性能，高于用嵌套交叉验证得到的结果。……否则，不用嵌套交叉验证得到的结果往往过于乐观。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_nested.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-05-02-06",
+                  "type": "s",
+                  "prompt": "预测一套没见过的房的价格时，同一栋房的多条记录应该怎样分段？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 8、13页",
+                    "数据划分与泄漏",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "同一栋房的记录彼此太像，分到两段就等于把答案漏给模型；要一起分段。",
+                  "version": 1,
+                  "options": [
+                    "随机分到训练和测试各一半",
+                    "一起放进同一段",
+                    "优先放进测试段"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-02-07",
+                  "type": "s",
+                  "prompt": "标准化的均值、标准差和缺失值的填充值，应该在哪一段数据上确定？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 9、13页",
+                    "数据划分与泄漏",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "这些量都是训练时定下的；验证和测试只代入。用验证或测试数据算它们，就发生了泄漏。",
+                  "version": 1,
+                  "options": [
+                    "训练段",
+                    "验证段",
+                    "测试段"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-02-08",
+                  "type": "s",
+                  "prompt": "看完最终测试分数后，觉得分数不高，回去把网络层数改了再测。错在哪里？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-02",
+                  "source": [
+                    "教师PPT 第05章 9、11页",
+                    "数据划分与泄漏",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "层数是待选项之一，按测试分数改层数，测试就影响了最终方案，当前分数不再独立。",
+                  "version": 1,
+                  "options": [
+                    "层数本身就是一次选择，测试数据参与了选择",
+                    "没有问题，因为权重没有用测试数据更新",
+                    "应该改用更深的网络"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-05-03",
+              "title": "比较基准与模型选择",
+              "pages": "14–17",
+              "lesson": "比较模型要有比较基准：均值基线忽略所有特征，对每套房报同一个价。候选模型要在同一批验证记录上比较，均值要从训练段算；方案选定后，测试记录才第一次打开。",
+              "topic": "比较基准与验证选型",
+              "questions": [
+                {
+                  "id": "ml-05-03-01",
+                  "type": "s",
+                  "prompt": "均值基线（总是预测训练集目标均值的模型）做预测时，用到输入特征吗？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 14–15页",
+                    "比较基准与验证选型",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "它对所有房子报同一个价，完全忽略面积。候选模型的误差要和它比，才知道建模有没有带来好处。",
+                  "version": 1,
+                  "options": [
+                    "用到",
+                    "不用到"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "模型评价测验 M7.01 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/evaluation/evaluation_quiz_m7_01.md",
+                    "original": "Does a dummy classifier or regressor rely on the input feature values in the input data X to make the predictions?",
+                    "options": [
+                      "Yes",
+                      "No"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "In regression, we can use the DummyRegressor class to predict the mean target value observed on the training set without using the input features.",
+                    "basisZh": "在回归里，可以用 DummyRegressor 预测训练集上观察到的目标均值，完全不使用输入特征。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_baseline.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-05-03-02",
+                  "type": "s",
+                  "prompt": "前六栋训练房的房价之和是 2171 千美元。均值基线对任何房子都报多少（保留一位小数）？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 14页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "2171 ÷ 6 = 361.83，记成 361.8。这个均值来自训练段，它忽略面积。",
+                  "version": 1,
+                  "options": [
+                    "361.8 千美元",
+                    "2171 千美元",
+                    "723.7 千美元"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-03-03",
+                  "type": "n",
+                  "prompt": "均值基线在两条验证记录上的残差是 46.8 和 162.8。按“平方和除以 4”的口径，它的验证损失是多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 14–15页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "46.8² + 162.8² = 28694.08，再除以 4 得 7173.52。候选模型要在同样的两条记录上和它比。",
+                  "version": 1,
+                  "answer": 7173.52,
+                  "verification": "(46.8**2+162.8**2)/4"
+                },
+                {
+                  "id": "ml-05-03-04",
+                  "type": "s",
+                  "prompt": "基线用的均值 361.8 应该从哪一段数据算？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 14页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "用两条验证真实值的均值做常数，就等于用验证数据重新拟合了，验证分数不再独立。",
+                  "version": 1,
+                  "options": [
+                    "训练段",
+                    "验证段",
+                    "测试段"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-03-05",
+                  "type": "s",
+                  "prompt": "为什么均值基线和一次模型要用同样两套房来比较？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 15页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "同一批验证记录上，唯一不同的是建模办法，误差差别才能归因于它。",
+                  "version": 1,
+                  "options": [
+                    "因为验证集只能有两条",
+                    "才能把误差的差别和建模办法联系起来",
+                    "因为两条记录就够推断整个市场"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-03-06",
+                  "type": "s",
+                  "prompt": "一次、二次、五次三个房价模型，由哪一段数据决定选哪一个？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 12、16页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "训练记录拟合系数，验证记录决定次数；测试房屋的价格在方案选定之前先不看。",
+                  "version": 1,
+                  "options": [
+                    "训练记录",
+                    "验证记录",
+                    "测试记录"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-03-07",
+                  "type": "s",
+                  "prompt": "验证集只有两条记录。如果换成另外两栋房，选出的模型是不是一定相同？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 16–17页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "两条记录太少，结论可能随样本改变；方案定下后，要用没参与选择的测试记录来检验整套选择办法。",
+                  "version": 1,
+                  "options": [
+                    "一定相同",
+                    "不一定，这正是最终测试要回答的问题",
+                    "一定不同"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-03-08",
+                  "type": "s",
+                  "prompt": "一次模型的独立测试只用了两条记录。为什么不能据此推断整个市场？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-03",
+                  "source": [
+                    "教师PPT 第05章 17页",
+                    "比较基准与验证选型",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "先判断两次估价是偏高还是偏低，再记住样本只有两条，不能推广到整个市场。",
+                  "version": 1,
+                  "options": [
+                    "因为两条记录太少，结果受样本运气影响大",
+                    "因为测试记录参与过训练",
+                    "因为一次模型一定比五次差"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-05-04",
+              "title": "偏差方差与学习曲线",
+              "pages": "18–27",
+              "lesson": "训练误差离参照水平有多远，验证误差比训练误差高多少，这两个差值是诊断信号。模型越复杂，训练误差越低而验证误差可能回升；数据越多，验证误差往往下降。先判断该改模型还是补数据，再动手。",
+              "topic": "误差诊断与学习曲线",
+              "questions": [
+                {
+                  "id": "ml-05-04-01",
+                  "type": "s",
+                  "prompt": "过拟合通常是因为什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 20–21页",
+                    "误差诊断与学习曲线",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "模型太灵活，连训练数据里的偶然细节也学了进去，换一批数据就不灵。",
+                  "version": 1,
+                  "options": [
+                    "测试数据不够多",
+                    "模型太强（太复杂）",
+                    "输出数据噪声太多"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 5 Neural Networks: Frameworks 课前测验第 2 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "Overfitting occurs because of ____",
+                    "options": [
+                      "Not enough testing data",
+                      "Too powerful model",
+                      "Too much noise in output data"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-04-02",
+                  "type": "m",
+                  "prompt": "训练集不变，逐个给模型增加参数、让它更灵活。更可能观察到什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 21页",
+                    "误差诊断与学习曲线",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "模型越灵活越能把训练集拟合得好，训练误差下降；但多出来的灵活性可能只记住了噪声，测试误差上升，差距变宽。",
+                  "version": 1,
+                  "options": [
+                    "训练误差与测试误差的差距变宽",
+                    "训练误差与测试误差的差距缩小",
+                    "训练误差不变或上升",
+                    "训练误差下降"
+                  ],
+                  "answer": [
+                    0,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "学习曲线与验证曲线测验 M2.02 第 3 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/overfit/learning_validation_curves_quiz_m2_02.md",
+                    "original": "For a fixed training set, by sequentially adding parameters to give more flexibility to the model, we are more likely to observe:",
+                    "options": [
+                      "a wider difference between train and test errors",
+                      "a reduction in the difference between train and test errors",
+                      "an increased or steady train error",
+                      "a decrease in the train error"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "For max_depth > 10, the decision tree overfits. The training error becomes very small, while the testing error increases.",
+                    "basisZh": "当 max_depth > 10 时，决策树过拟合：训练误差变得很小，而测试误差上升。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_validation_curve.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-05-04-03",
+                  "type": "s",
+                  "prompt": "模型类型和验证集固定，只增加训练样本的条数。验证误差通常怎样变化？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 25–26页",
+                    "误差诊断与学习曲线",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "学习曲线的横轴是训练条数：样本越多，验证误差一般越低；等它不再下降，再考虑换更有表达力的模型。",
+                  "version": 1,
+                  "options": [
+                    "下降",
+                    "上升",
+                    "保持不变"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《学习曲线》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_learning_curve.ipynb",
+                    "original": "Looking at the testing error alone, we observe that the more samples are added into the training set, the lower the testing error becomes.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Looking at the testing error alone, we observe that the more samples are added into the training set, the lower the testing error becomes. Also, we are searching for the plateau of the testing error for which there is no benefit to adding samples anymore … In this case, using a more expressive model might help reduce the error further.",
+                    "basisZh": "只看测试误差，我们观察到加入训练集的样本越多，测试误差就越低。我们也在寻找测试误差的平台期，到了那里再加样本也没有收益……这种情况下，换一个更有表达力的模型可能有助于进一步降低误差。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/cross_validation_learning_curve.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-05-04-04",
+                  "type": "s",
+                  "prompt": "验证误差比训练误差高，一定是过拟合。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 19页",
+                    "误差诊断与学习曲线",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "先确认两段数据可比：训练录音较干净、验证是街边录音时，验证误差本来就会偏高。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-04-05",
+                  "type": "n",
+                  "prompt": "语音识别 A 组：人工转写错误 10.6%，模型训练错误 10.8%。训练离人工参照差多少个百分点？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 23–24页",
+                    "误差诊断与学习曲线",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "10.8 − 10.6 = 0.2 个百分点。这个差很小，说明当前版本在训练录音上已接近参照。",
+                  "version": 1,
+                  "answer": 0.2,
+                  "verification": "10.8-10.6"
+                },
+                {
+                  "id": "ml-05-04-06",
+                  "type": "n",
+                  "prompt": "同一组：训练错误 10.8%，验证错误 14.8%。验证比训练高多少个百分点？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 23–24页",
+                    "误差诊断与学习曲线",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "14.8 − 10.8 = 4.0 个百分点。差值较大，要先确认两段录音的难度和标签是否可比。",
+                  "version": 1,
+                  "answer": 4.0,
+                  "verification": "14.8-10.8"
+                },
+                {
+                  "id": "ml-05-04-07",
+                  "type": "s",
+                  "prompt": "左图固定线性模型：样本增加后，训练和验证误差都停在离参照很远的地方。应该优先试什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 26页",
+                    "误差诊断与学习曲线",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "直线没有弯曲的能力，加数据也降不下来；这是高偏差，先让模型更有表达力。",
+                  "version": 1,
+                  "options": [
+                    "继续加数据",
+                    "扩展特征或减小过强的惩罚",
+                    "提高阈值"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-04-08",
+                  "type": "s",
+                  "prompt": "右图固定较灵活的四次模型：小训练集时训练与验证相差很大。应该优先试什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-04",
+                  "source": [
+                    "教师PPT 第05章 26页",
+                    "误差诊断与学习曲线",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "这是高方差：更多同类样本可让验证更靠近训练。先少量增加同来源样本验证趋势，模型和验证口径保持不变。",
+                  "version": 1,
+                  "options": [
+                    "补更多同来源的训练样本",
+                    "换成更简单的常数模型",
+                    "删掉验证集"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-05-05",
+              "title": "错误分析与数据改进",
+              "pages": "28–33",
+              "lesson": "导出同一批验证样本的输入、预测和真值，逐条查看错例，数出可见的现象，再估计每类现象最多能减少多少错例。现象可以重叠，改进建议要回到验证集上复测。",
+              "topic": "错误分析与数据改进",
+              "questions": [
+                {
+                  "id": "ml-05-05-01",
+                  "type": "m",
+                  "prompt": "二手车数据集 2500 条，其中 150 条的里程缺失。下列哪些做法合理？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 31页",
+                    "错误分析与数据改进",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "缺失值要么删除、要么用合理办法填补；直接填 0 是凭空造出一个不存在的数，会误导模型。",
+                  "version": 1,
+                  "options": [
+                    "删掉这 150 条记录",
+                    "删掉里程这一列，只用年份和车型训练",
+                    "在所有空着的里程栏里填 0",
+                    "用车的年龄乘以全体车的年均里程来估算"
+                  ],
+                  "answer": [
+                    0,
+                    1,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Datasets, generalization, and overfitting 测验第 2 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/overfitting/test-your-knowledge?hl=en",
+                    "original": "You are preparing to train a model for predicting the sale price of used cars using a dataset that contains the following features: year, model, and mileage. When you examine the dataset, you discover that mileage values are missing for 150 out of 2,500 examples. Which of the following options would be reasonable actions to take? (Choose all that apply)",
+                    "options": [
+                      "Removing those 150 examples from the dataset",
+                      "Removing the mileage column from the dataset, and training the model on just year and model",
+                      "Inserting a value of 0 into all the empty mileage fields",
+                      "Inferring a mileage estimate for each empty field by multiplying the age of the car by the average yearly mileage for all cars in the dataset"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Incomplete examples with missing feature values should be handled by either deletion or imputation to avoid negatively impacting model training. … When imputing missing values, use reliable methods like mean/median imputation and consider adding an indicator column to signal imputed values to the model.",
+                    "basisZh": "特征值缺失的不完整样本应当通过删除或填补来处理，以免对模型训练产生负面影响。……填补缺失值时，要使用均值/中位数填补等可靠办法，并考虑增加一列指示标记，告诉模型哪些值是填补的。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-05-02",
+                  "type": "m",
+                  "prompt": "鞋码应在 6 到 16 之间。表中的六条记录，训练前应考虑清理掉哪些？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 31页",
+                    "错误分析与数据改进",
+                    "改写自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "样品 3 缺失，样品 4 的 105 明显是录入错误。重复的 9 不是错误，11 也在正常范围内。",
+                  "version": 1,
+                  "options": [
+                    "样品 2 或样品 6 中的一个",
+                    "样品 3",
+                    "样品 4",
+                    "样品 5"
+                  ],
+                  "answer": [
+                    1,
+                    2
+                  ],
+                  "table": {
+                    "head": [
+                      "样品",
+                      "鞋码"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "8.5"
+                      ],
+                      [
+                        "2",
+                        "9"
+                      ],
+                      [
+                        "3",
+                        "缺失"
+                      ],
+                      [
+                        "4",
+                        "105"
+                      ],
+                      [
+                        "5",
+                        "11"
+                      ],
+                      [
+                        "6",
+                        "9"
+                      ]
+                    ]
+                  },
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Working with numerical data 测验第 4 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/test-your-knowledge?hl=en",
+                    "original": "Your training data for a shoe recommendation model contains the feature shoe_size, which should contain values between 6 and 16. The following table shows the shoe_size values for six examples in the dataset: Example shoe_size 1 8.5 / 2 9 / 3 N/A / 4 105 / 5 11 / 6 9. Which examples should you consider scrubbing from the dataset prior to training? (Choose all that apply.)",
+                    "options": [
+                      "Example 1",
+                      "Either Example 2 or Example 6",
+                      "Example 3",
+                      "Example 4",
+                      "Example 5"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "Data should be checked and tested for bad data or outliers like inappropriate values before being used for training. … Features should be sensible, avoiding \"magic values\" that create discontinuities; instead, use separate boolean features or new discrete values to indicate missing data.",
+                    "basisZh": "训练前应当检查并测试数据中是否有坏数据或离群值（比如不合理的取值）。……特征应当合理，避免会造成不连续的“魔法值”；应改用单独的布尔特征或新的离散取值来表示数据缺失。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/numerical-data/qualities-of-good-numerical-features?hl=en",
+                    "note": "原题有五个选项，这里删去干扰项“样品 1”，并把六条记录排成表格"
+                  }
+                },
+                {
+                  "id": "ml-05-05-03",
+                  "type": "s",
+                  "prompt": "下列哪一项不属于特征工程？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 31页",
+                    "错误分析与数据改进",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "归一化、分箱（也叫分桶）都是把原始数据变成模型更好学的表示；调超参数是训练设置，不改输入表示。",
+                  "version": 1,
+                  "options": [
+                    "分箱",
+                    "超参数调优",
+                    "分桶",
+                    "归一化"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Working with numerical data 测验第 1 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/test-your-knowledge?hl=en",
+                    "original": "Which of the following techniques is not a form of feature engineering?",
+                    "options": [
+                      "Binning",
+                      "Hyperparameter tuning",
+                      "Bucketing",
+                      "Normalizing"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "The most common feature engineering techniques are: Normalization: Converting numerical values into a standard range. Binning (also referred to as bucketing): Converting numerical values into buckets of ranges.",
+                    "basisZh": "最常见的特征工程技术有：归一化，把数值转换到一个标准范围；分箱（也叫分桶），把数值转换成若干区间的桶。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/numerical-data/feature-vectors?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-05-04",
+                  "type": "s",
+                  "prompt": "为什么要先把数据可视化？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 29页",
+                    "错误分析与数据改进",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "逐条查看验证样本、把现象数出来，是错误分析的第一步；离群值和偏差的线索都藏在数据里。",
+                  "version": 1,
+                  "options": [
+                    "能发现离群值",
+                    "能发现偏差的潜在来源",
+                    "两者都是"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Tools and Techniques 课后测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "You should visualize your data because",
+                    "options": [
+                      "you can discover outliers",
+                      "you can discover potential cause for bias",
+                      "both of these"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-05-05",
+                  "type": "n",
+                  "prompt": "500 封验证邮件，模型错分了 100 封。错分率是百分之多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 33页",
+                    "错误分析与数据改进",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "100 ÷ 500 = 20%。这是改进前的基线，后面的收益都和它比。",
+                  "version": 1,
+                  "answer": 20.0,
+                  "verification": "100/500*100"
+                },
+                {
+                  "id": "ml-05-05-06",
+                  "type": "s",
+                  "prompt": "上题的 100 封错例里，有 21 封带药品推销现象。乐观假设它们全部修复后，错分率变为多少、下降多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 33页",
+                    "错误分析与数据改进",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "剩 79 封，79 ÷ 500 = 15.8%，比 20% 低 4.2 个百分点。写成“改善 21%”是相对当前错例数的比例，须注明。",
+                  "version": 1,
+                  "options": [
+                    "15.8%，下降 4.2 个百分点",
+                    "21%，下降 21 个百分点",
+                    "79%，下降 21 个百分点"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-05-07",
+                  "type": "s",
+                  "prompt": "同一封邮件可能既推销药品，又把文字藏在图片里。把两类现象的“最多可修复数”直接相加，作为总收益的上界。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 32–33页",
+                    "错误分析与数据改进",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "现象可以重叠，相加会重复计数；统计修正后的总错分数时，每封只算一次。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-05-08",
+                  "type": "s",
+                  "prompt": "邮件 017 真值是垃圾邮件，模型判成正常，促销文字只在图片里。怎样记录并检验这个现象？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-05",
+                  "source": [
+                    "教师PPT 第05章 29页",
+                    "错误分析与数据改进",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "现象要写成同伴能复查的观察；再提出单项检查，回到同一验证集上复测。",
+                  "version": 1,
+                  "options": [
+                    "记成“模型不知道促销”",
+                    "记成“正文未见促销词”，加图片文字后复测",
+                    "直接删掉这封邮件"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-05-06",
+              "title": "数据增强与迁移学习",
+              "pages": "34–36",
+              "lesson": "数据增强是在标签不变的前提下模拟真实使用环境的变化：样本仍能可靠辨认，才共享原标签。数据少时可以复用通用模型学到的早期层，只重训输出头。改进后要在新数据上独立复测。",
+              "topic": "数据增强与迁移学习",
+              "questions": [
+                {
+                  "id": "ml-05-06-01",
+                  "type": "s",
+                  "prompt": "迁移学习用的是完全没有训练过的模型来做分类。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 35页",
+                    "数据增强与迁移学习",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "迁移学习恰恰是复用已经在通用数据上训练好的模型：复制早期层，只重训输出头。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 8 Pre-trained Networks and Transfer Learning 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "Transfer learning approach uses untrained models for classification",
+                    "options": [
+                      "true",
+                      "false"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-06-02",
+                  "type": "s",
+                  "prompt": "下列哪一种变化值得保留，作为手写 A 的增强样本？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 34页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "增强的原则是标签不变：仍能可靠辨认成 A，就共享原标签；能代表应用环境的变化优先，随机像素扰动未必有用。",
+                  "version": 1,
+                  "options": [
+                    "轻微倾斜的 A",
+                    "形变得像另一个字母",
+                    "任意打乱像素"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-06-03",
+                  "type": "s",
+                  "prompt": "数据增强时，判断一个变换能不能用，靠的是什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 34页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "只要仍能可靠辨认成原来的类别，就共享原标签；标签已经变了，就不能再用原标签。",
+                  "version": 1,
+                  "options": [
+                    "变换的名字",
+                    "加入后的样本是否仍能可靠辨认、仍代表任务",
+                    "变换越复杂越好"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-06-04",
+                  "type": "s",
+                  "prompt": "从预测一千类的通用图像模型迁移到手写数字识别，哪些部分可以复用、哪些要重学？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 35页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "早期层学到的是通用图像特征，可以复制；十分类的输出头对应新任务，要重学。",
+                  "version": 1,
+                  "options": [
+                    "全部重学",
+                    "复制早期层，十分类输出头需要重学",
+                    "只复用输出头"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-06-05",
+                  "type": "s",
+                  "prompt": "手写数字的训练数据很少时，迁移学习可以先怎样做？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 35页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "数据少时先只训练新头；目标任务有足够证据时，再比较是否还要微调前面的层。",
+                  "version": 1,
+                  "options": [
+                    "只训练新加的输出头",
+                    "把所有层都随机初始化",
+                    "把输出头固定住"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-06-06",
+                  "type": "s",
+                  "prompt": "一张街景图裁出 8 个字符，随机分进训练集和验证集。这会带来什么问题？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 35页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "同一张图的字符彼此相关，要按图分组划分；随机分开相当于让模型在验证时见到熟悉的内容。",
+                  "version": 1,
+                  "options": [
+                    "没有问题",
+                    "训练和验证共享了同一张图的背景等信息，验证分数偏乐观",
+                    "验证集会太小"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-06-07",
+                  "type": "s",
+                  "prompt": "语音数据增强中，哪种情况加入后标签未必可靠？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 34页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "人都听不出内容，原标签就不再可靠；能代表使用环境、且仍可辨的变化才值得保留。",
+                  "version": 1,
+                  "options": [
+                    "加真实的路噪，仍能听清说的是什么",
+                    "噪声盖住了语音，人自己也听不出说了什么",
+                    "把音量稍微调低"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-05-06-08",
+                  "type": "s",
+                  "prompt": "一条数据改进的建议实施后成绩提高了。还要先确认什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-06",
+                  "source": [
+                    "教师PPT 第05章 36页",
+                    "数据增强与迁移学习",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "成绩提高要在同样的评分规则和样本群体上比较才有意义；接着还要考虑上线后的人工处理能力。",
+                  "version": 1,
+                  "options": [
+                    "评分规则和样本群体是否相同",
+                    "改进者的名字",
+                    "训练用了哪种编程语言"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-05-07",
+              "title": "偏斜分类与混淆矩阵",
+              "pages": "37–42",
+              "lesson": "正类很少时，准确率会掩盖问题：全报无病也能很准。要看真阳性、误报、漏报各多少。精确率的分母是报为正类的数目，召回率的分母是实际正类的数目。",
+              "topic": "类别偏斜与混淆矩阵",
+              "questions": [
+                {
+                  "id": "ml-05-07-01",
+                  "type": "s",
+                  "prompt": "数据里有 9,998 个负样本、2 个正样本，模型准确率 99.9%。只凭这个准确率，能信任这个模型吗？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 40页",
+                    "类别偏斜与混淆矩阵",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "一个把所有样本都判成负类的模型，准确率也有 99.98%，却毫无用处；类别严重不平衡时要看召回率、精确率。",
+                  "version": 1,
+                  "options": [
+                    "能",
+                    "不能"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Classification 测验第 2 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge?hl=en",
+                    "original": "The dataset that you split into train, test and evaluate sets has 9,998 negative examples and 2 positive examples. The resulting model has an accuracy rate of 99.9%. Can you trust this model based on that accuracy metric?",
+                    "options": [
+                      "Yes",
+                      "No"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "For heavily imbalanced datasets, where one class appears very rarely, say 1% of the time, a model that predicts negative 100% of the time would score 99% on accuracy, despite being useless.",
+                    "basisZh": "在严重不平衡的数据集里，某一类很少出现（比如只占 1%），一个永远预测为负类的模型准确率也能达到 99%，尽管它毫无用处。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-07-02",
+                  "type": "s",
+                  "prompt": "为什么要平衡数据？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 39–40页",
+                    "类别偏斜与混淆矩阵",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "一类样本过多时，模型学会偏向多数类也能得很高的分数；平衡之后才逼它学会分辨少数类。",
+                  "version": 1,
+                  "options": [
+                    "不平衡的数据画图难看",
+                    "平衡后模型不会偏向某一个类别，结果更好",
+                    "平衡能增加样本数"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Classification 1 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What's the best reason to balance your data?",
+                    "options": [
+                      "Imbalanced data looks bad in visualizations",
+                      "Balancing your data yields better results because an ML model won't skew towards one class",
+                      "Balancing your data gives you more data points"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-05-07-03",
+                  "type": "s",
+                  "prompt": "类别不平衡时，准确率高也可能没有意义，应改看精确率和召回率，或者平衡准确率。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 40、42页",
+                    "类别偏斜与混淆矩阵",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "一个从不报正类的基线也能拿到很高的准确率；精确率和召回率只盯正类，才看得出少数类有没有被找到。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《分类指标》类别不平衡一节",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/metrics_classification.ipynb",
+                    "original": "When the classes are imbalanced, accuracy should not be used. In this case, one should either use the precision and recall as presented above or the balanced accuracy score instead of accuracy.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "With the dummy classifier, which always predicts the negative class 'not donated', we obtain an accuracy score of 76%. Therefore, it means that this classifier, without learning anything from the data data, is capable of predicting as accurately as our logistic regression model. … When the classes are imbalanced, accuracy should not be used.",
+                    "basisZh": "用总是预测负类“未捐血”的虚拟分类器，我们得到 76% 的准确率。也就是说，这个没有从数据里学到任何东西的分类器，能预测得和逻辑回归模型一样准。……类别不平衡时，不应使用准确率。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/metrics_classification.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-05-07-04",
+                  "type": "s",
+                  "prompt": "一个从不报正类的模型，它的精确率是有定义的。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 40、42页",
+                    "类别偏斜与混淆矩阵",
+                    "据Google 机器学习速成课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "精确率 = 真阳性 ÷（真阳性 + 误报）。从不报正类时分子分母都是 0，精确率没有定义；只要确实存在正类，召回率是 0。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《Accuracy, recall, precision, and related metrics》",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+                    "original": "NaN, or \"not a number,\" appears when dividing by 0, which can happen with any of these metrics. … A model that never predicts positive, for example, would have 0 TPs and 0 FPs and thus a calculation of its precision would result in NaN.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "NaN, or \"not a number,\" appears when dividing by 0, which can happen with any of these metrics. When TP and FP are both 0, for example, the formula for precision has 0 in the denominator, resulting in NaN. … A model that never predicts positive, for example, would have 0 TPs and 0 FPs and thus a calculation of its precision would result in NaN.",
+                    "basisZh": "NaN（“非数”）出现在除以 0 的时候，这些指标都可能出现这种情况。例如 TP 和 FP 都为 0 时，精确率公式的分母是 0，结果是 NaN。……比如一个从不预测正类的模型，TP 和 FP 都是 0，精确率算出来就是 NaN。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-07-05",
+                  "type": "n",
+                  "prompt": "100 人里 5 人患病，模型把所有人都报成无病。它的召回率是多少？（填小数）",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 40页",
+                    "类别偏斜与混淆矩阵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "召回率 = 找到的患者 ÷ 实际患者 = 0 ÷ 5 = 0。它的准确率高达 99.5%，却一个患者也没找到。",
+                  "version": 1,
+                  "answer": 0.0,
+                  "verification": "0/5"
+                },
+                {
+                  "id": "ml-05-07-06",
+                  "type": "n",
+                  "prompt": "100 条记录中：真阳性 15、假阳性 5、假阴性 10。精确率是百分之多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 42页",
+                    "类别偏斜与混淆矩阵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "精确率 = 15 ÷ (15 + 5) = 75%：送来复核的 20 个里，有多少是真的。",
+                  "version": 1,
+                  "answer": 75.0,
+                  "verification": "15/20*100",
+                  "table": {
+                    "head": [
+                      "预测 \\ 实际",
+                      "实际正类",
+                      "实际负类"
+                    ],
+                    "rows": [
+                      [
+                        "预测正类",
+                        "15 真阳性",
+                        "5 假阳性"
+                      ],
+                      [
+                        "预测负类",
+                        "10 假阴性",
+                        "70 真阴性"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-05-07-07",
+                  "type": "n",
+                  "prompt": "同一张表。召回率是百分之多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 42页",
+                    "类别偏斜与混淆矩阵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "召回率 = 15 ÷ (15 + 10) = 60%：25 个实际正类里，找出了多少。",
+                  "version": 1,
+                  "answer": 60.0,
+                  "verification": "15/25*100",
+                  "table": {
+                    "head": [
+                      "预测 \\ 实际",
+                      "实际正类",
+                      "实际负类"
+                    ],
+                    "rows": [
+                      [
+                        "预测正类",
+                        "15 真阳性",
+                        "5 假阳性"
+                      ],
+                      [
+                        "预测负类",
+                        "10 假阴性",
+                        "70 真阴性"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-05-07-08",
+                  "type": "s",
+                  "prompt": "上线前把安静录音和路噪录音分开，分别报告错误和条数。这样做是因为什么？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-07",
+                  "source": [
+                    "教师PPT 第05章 39页",
+                    "类别偏斜与混淆矩阵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "总体指标由多数群体主导；分组报告才能看出少数群体上的问题，分类筛查里的少数类也是同样的计数问题。",
+                  "version": 1,
+                  "options": [
+                    "总体误差可能掩盖人数较少的一组",
+                    "两组的模型不同",
+                    "安静录音不需要评价"
+                  ],
+                  "answer": 0
+                }
+              ]
+            },
+            {
+              "id": "ml-05-08",
+              "title": "阈值、F1 与专业验证",
+              "pages": "43–50",
+              "lesson": "阈值降低，召回不会降低，精确率可能波动；选阈值要同时满足复核量的上限和召回率的底线。F1 是精确率和召回率的调和平均，两项相差大时靠近较小的那个。合成分数不能替代单项约束。",
+              "topic": "阈值选择与综合评价",
+              "questions": [
+                {
+                  "id": "ml-05-08-01",
+                  "type": "s",
+                  "prompt": "提高一个二分类器的分类阈值，通常会带来下列哪种影响？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 43页",
+                    "阈值选择与综合评价",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "阈值提高，进入名单的样品变少，误报（假阳性）随之减少；被挡在外面的真正类变多，漏报（假阴性）增加。",
+                  "version": 1,
+                  "options": [
+                    "假阳性增加",
+                    "假阳性减少",
+                    "假阳性和假阴性都增加",
+                    "假阳性和假阴性都减少"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Classification 测验第 1 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge?hl=en",
+                    "original": "Increasing a binary classifier’s threshold value is likely to produce which of the following effects?",
+                    "options": [
+                      "False positives increase",
+                      "False positives decrease",
+                      "False positives and false negatives both increase",
+                      "False positives and false negatives both decrease"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "increasing the classification threshold tends to decrease the number of false positives and increase the number of false negatives, while decreasing the threshold has the opposite effects.",
+                    "basisZh": "提高分类阈值往往会减少假阳性、增加假阴性；降低阈值则效果相反。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-08-02",
+                  "type": "s",
+                  "prompt": "一般来说，精确率升高时，召回率会怎样？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 43页",
+                    "阈值选择与综合评价",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "提高阈值减少了假阳性，精确率上升；但假阴性增多，召回率下降。两者往往此消彼长。",
+                  "version": 1,
+                  "options": [
+                    "不受影响",
+                    "按指数增长",
+                    "下降",
+                    "线性增长"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Classification 测验第 3 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge?hl=en",
+                    "original": "In general, when precision increases, what happens to recall?",
+                    "options": [
+                      "Recall is unaffected.",
+                      "Recall increases exponentially.",
+                      "Recall decreases.",
+                      "Recall increases linearly."
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "As a result, precision and recall often show an inverse relationship, where improving one of them worsens the other.",
+                    "basisZh": "因此，精确率和召回率往往呈反向关系，提升其中一个会使另一个变差。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-08-03",
+                  "type": "s",
+                  "prompt": "二分类模型 ROC 曲线上最靠近 (1,1)（右上角）的点，通常代表表现最好的那些阈值。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 43页",
+                    "阈值选择与综合评价",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "ROC 曲线横轴是假阳性率，纵轴是真阳性率，最好的阈值在靠近左上角 (0,1) 的地方。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Classification 测验第 4 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge?hl=en",
+                    "original": "True or False: The points on a binary classification model’s ROC (receiver-operating characteristic) curve closest to (1,1) (the upper-right corner) generally represent the best-performing thresholds for the model",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "The points on a ROC curve closest to (0,1) represent a range of the best-performing thresholds for the given model.",
+                    "basisZh": "ROC 曲线上最靠近 (0,1) 的点，代表给定模型的一组表现最好的阈值。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-08-04",
+                  "type": "s",
+                  "prompt": "模型 A 的 AUC 是 0.5，模型 B 的预测完全靠随机。哪个说法对？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 43页",
+                    "阈值选择与综合评价",
+                    "译自Google 机器学习速成课程（CC BY 4.0）"
+                  ],
+                  "explanation": "完全随机猜测的模型，ROC 曲线是从 (0,0) 到 (1,1) 的对角线，AUC 正好是 0.5。所以 A 并不比瞎猜强。",
+                  "version": 1,
+                  "options": [
+                    "A 比 B 好",
+                    "B 比 A 好",
+                    "A 和 B 表现一样",
+                    "以上都不对"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "Classification 测验第 5 题",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge?hl=en",
+                    "original": "You are evaluating the performance of two binary classification models: Model A and Model B. Model A has an AUC of 0.5. Model B's predictions are made completely randomly. Which of the following statements is true?",
+                    "options": [
+                      "Model A performs better than Model B",
+                      "Model B performs better than Model A",
+                      "Model A and Model B perform equally well",
+                      "None of the above"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "For a binary classifier, a model that does exactly as well as random guesses or coin flips has a ROC that is a diagonal line from (0,0) to (1,1). The AUC is 0.5, representing a 50% probability of correctly ranking a random positive and negative example.",
+                    "basisZh": "对二分类器来说，表现和随机猜测或抛硬币完全一样的模型，它的 ROC 是一条从 (0,0) 到 (1,1) 的对角线。AUC 为 0.5，表示正确排序一个随机正例和一个随机负例的概率是 50%。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-08-05",
+                  "type": "s",
+                  "prompt": "精确率和召回率相差很大时，F1 接近两者中较小的那个。",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 46页",
+                    "阈值选择与综合评价",
+                    "据Google 机器学习速成课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "F1 是调和平均：两项接近时 F1 接近它们，相差大时被较小的一项拖低。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLCC",
+                    "name": "Google 机器学习速成课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《Accuracy, recall, precision, and related metrics》F1 一节",
+                    "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en",
+                    "original": "The F1 score is the harmonic mean (a kind of average) of precision and recall. … when precision and recall are close in value, F1 will be close to their value. When precision and recall are far apart, F1 will be similar to whichever metric is worse.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "The F1 score is the harmonic mean (a kind of average) of precision and recall. … when precision and recall are close in value, F1 will be close to their value. When precision and recall are far apart, F1 will be similar to whichever metric is worse.",
+                    "basisZh": "F1 分数是精确率和召回率的调和平均（一种平均数）。……精确率和召回率数值接近时，F1 接近它们的值；两者相差很大时，F1 接近较差的那一个。",
+                    "basisUrl": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en"
+                  }
+                },
+                {
+                  "id": "ml-05-08-06",
+                  "type": "n",
+                  "prompt": "精确率 0.7、召回率 0.1。F1 = 2PR ÷ (P + R) 是多少？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 46页",
+                    "阈值选择与综合评价",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "两倍乘积 0.14，两项之和 0.8，F1 = 0.14 ÷ 0.8 = 0.175：被较小的召回率拖低。",
+                  "version": 1,
+                  "answer": 0.175,
+                  "verification": "2*0.7*0.1/(0.7+0.1)"
+                },
+                {
+                  "id": "ml-05-08-07",
+                  "type": "s",
+                  "prompt": "同批固定分数下，降低告警阈值。哪一项方向是确定的？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 43页",
+                    "阈值选择与综合评价",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "原来过线的都还在，新增的告警如果是正类，精确率可能一起升；多数是负类，精确率也会下降。只有召回不会降。",
+                  "version": 1,
+                  "options": [
+                    "召回率不会降低",
+                    "精确率一定上升",
+                    "误报一定减少"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-05-08-08",
+                  "type": "s",
+                  "prompt": "复核上限 20 人、召回底线 60%。表中三档阈值，哪一档两项都达标？",
+                  "chapter": "05",
+                  "course": "ml",
+                  "unit": "ml-05-08",
+                  "source": [
+                    "教师PPT 第05章 44–45页",
+                    "阈值选择与综合评价",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "0.70 复核 14 人没超，但召回 48% 不足；0.30 召回 76%，却要复核 39 人；只有 0.50 两项都过。",
+                  "version": 1,
+                  "options": [
+                    "0.70",
+                    "0.50",
+                    "0.30"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "阈值",
+                      "正确提醒",
+                      "全部提醒",
+                      "精确率",
+                      "召回率"
+                    ],
+                    "rows": [
+                      [
+                        "0.70",
+                        "12",
+                        "14",
+                        "85.7%",
+                        "48%"
+                      ],
+                      [
+                        "0.50",
+                        "15",
+                        "20",
+                        "75.0%",
+                        "60%"
+                      ],
+                      [
+                        "0.30",
+                        "19",
+                        "39",
+                        "48.7%",
+                        "76%"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "enabled": true
         },
         {
           "id": "06",
           "title": "决策树、随机森林与梯度提升",
-          "units": [],
-          "enabled": false
+          "units": [
+            {
+              "id": "ml-06-01",
+              "title": "沿树预测：根、节点与叶",
+              "pages": "4–9",
+              "lesson": "决策树由根节点、内部节点和叶节点组成。预测一条新记录时，从根出发，每个节点用一个特征的条件选一条路，走到叶才读出类别；没走到的节点不参与判断。训练标签只在建树时使用，预测时拿不到。每个节点只统计走到那里的训练记录。",
+              "topic": "决策树的预测过程与节点纯度",
+              "questions": [
+                {
+                  "id": "ml-06-01-01",
+                  "type": "m",
+                  "prompt": "决策树可以用于哪些监督学习任务？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 5页",
+                    "决策树的预测过程与节点纯度",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "决策树既能给出类别（分类），也能给出数值（回归）。聚类没有标签，不属于这里的监督学习任务。",
+                  "version": 1,
+                  "options": [
+                    "分类任务",
+                    "回归任务",
+                    "聚类任务"
+                  ],
+                  "answer": [
+                    0,
+                    1
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.01 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_01.md",
+                    "original": "From the presentation given in the video, for which kind of supervised learning tasks decision trees can be applied to:",
+                    "options": [
+                      "classification tasks",
+                      "regression tasks",
+                      "clustering tasks"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Decision tree are built as a set of rules for both classification and regression problems.",
+                    "basisZh": "决策树对分类和回归问题都是按一组规则建立起来的。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                },
+                {
+                  "id": "ml-06-01-02",
+                  "type": "s",
+                  "prompt": "分类决策树里的一个切分节点，做的是什么样的判断？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 7页",
+                    "决策树的预测过程与节点纯度",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "每个节点只问一个条件，答案只有“是”和“否”两种，所以是看单个特征的二元判断。",
+                  "version": 1,
+                  "options": [
+                    "只看一个特征的二元判断",
+                    "综合全部特征的二元判断",
+                    "对同一特征做多个二元判断",
+                    "全部特征非线性组合的判断"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.01 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_01.md",
+                    "original": "A given split node in a decision tree classifier makes:",
+                    "options": [
+                      "a binary decision considering a single feature at a time",
+                      "a binary decision considering a combination of all the input features",
+                      "multiple binary decisions considering a single feature",
+                      "a binary decision considering a non-linear combination of all input features"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Sequence of simple decision rules: one feature and one threshold at a time",
+                    "basisZh": "一系列简单的决策规则：每次只用一个特征和一个阈值。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                },
+                {
+                  "id": "ml-06-01-03",
+                  "type": "s",
+                  "prompt": "决策树是这样逐步建起来的：",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 8页",
+                    "决策树的预测过程与节点纯度",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "建树就是不断切分：每切一次，样本被分到更小的子集，再在子集里继续找下一个切分。",
+                  "version": 1,
+                  "options": [
+                    "一次又一次地切分数据",
+                    "反复修正每个节点的规则",
+                    "反复修正每个叶的规则"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.02 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_02.md",
+                    "original": "Trees are built incrementally:",
+                    "options": [
+                      "by splitting data over and over",
+                      "by refining the rules of each node",
+                      "by refining the rules of each leaf"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "We can incrementally expand any leaf to refine the decision function. At each step, the leaf focuses on a smaller subregion of the space.",
+                    "basisZh": "可以逐步展开任一叶节点来细化决策函数。每一步，这个叶只关注空间中更小的一块区域。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                },
+                {
+                  "id": "ml-06-01-04",
+                  "type": "s",
+                  "prompt": "分类树一个叶节点给出的类别，就是走到这个叶的训练样本里数量最多的那一类。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 9页",
+                    "决策树的预测过程与节点纯度",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "叶节点的预测取本叶训练样本中的多数类。尖耳圆脸叶 4 条全是猫，所以预测猫。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《构建分类决策树》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_classification.ipynb",
+                    "original": "Thus, we can conclude that a decision tree classifier predicts the most represented class within a partition.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Thus, we can conclude that a decision tree classifier predicts the most represented class within a partition.",
+                    "basisZh": "因此可以得出结论：决策树分类器预测的是这个分区里最有代表性的类别。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_classification.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-01-05",
+                  "type": "s",
+                  "prompt": "某个节点没有选用某项特征，预测走到这个节点时，该特征的取值就不影响判断。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 7页",
+                    "决策树的预测过程与节点纯度",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "只有路径上实际经过的节点才读取特征。课件里尖耳圆脸的记录没有走到胡须节点，有没有胡须都不改变结果。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《构建分类决策树》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_classification.ipynb",
+                    "original": "It is also important to note that the culmen length has been disregarded for the moment. It means that regardless of its value, it is not used during the prediction.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "It is also important to note that the culmen length has been disregarded for the moment. It means that regardless of its value, it is not used during the prediction.",
+                    "basisZh": "还要注意，喙长这一特征此刻被搁置不用。也就是说，无论它取什么值，预测时都不会用到。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_classification.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-01-06",
+                  "type": "s",
+                  "prompt": "用训练好的树预测一条新记录时，下面哪一项在预测当下还拿不到？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 5–6页",
+                    "决策树的预测过程与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "标签是训练时已知的答案，新记录的类别正是要预测的对象，所以不能拿它当分支条件。",
+                  "version": 1,
+                  "options": [
+                    "耳形",
+                    "已知类别（标签）",
+                    "体重"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-06-01-07",
+                  "type": "s",
+                  "prompt": "新记录是尖耳、圆脸、有胡须。沿课件的树走，它到达哪个叶，途中用了几个条件？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 7页",
+                    "决策树的预测过程与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "耳形（尖耳）→ 脸形（圆脸）→ 猫叶，共用到 2 个条件。胡须节点在垂耳那一侧，这条路径碰不到它。",
+                  "version": 1,
+                  "options": [
+                    "猫叶，3 个条件",
+                    "非猫叶，2 个条件",
+                    "猫叶，2 个条件"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-01-08",
+                  "type": "s",
+                  "prompt": "训练记录 4 是尖耳、非圆脸、有胡须，标签为非猫。沿课件的树走，它怎样到达非猫叶？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-01",
+                  "source": [
+                    "教师PPT 第06章 8页",
+                    "决策树的预测过程与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "它通过尖耳检查进入脸形节点，但不是圆脸，于是落到非猫叶。胡须节点不在它的路径上。",
+                  "version": 1,
+                  "options": [
+                    "止于耳形",
+                    "过耳形，止于脸形",
+                    "过耳形和胡须"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-06-02",
+              "title": "熵：节点里的类别有多杂",
+              "pages": "10–14",
+              "lesson": "熵衡量一个节点里类别有多混杂：只有一种标签时为 0，两类各半时最高（1 比特）。算比例时分母是本节点的记录数，不是根节点的 10 条。多数类预测只说明“多数明显”，不等于“全都相同”。",
+              "topic": "熵与节点纯度",
+              "questions": [
+                {
+                  "id": "ml-06-02-01",
+                  "type": "s",
+                  "prompt": "一个节点里猫和非猫各占一半，这时节点的熵是多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 10页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "两类一样多时最难猜，熵最高。按比特计是 1；只剩一种标签时降为 0。",
+                  "version": 1,
+                  "options": [
+                    "0 比特",
+                    "0.5 比特",
+                    "1 比特"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-02-02",
+                  "type": "s",
+                  "prompt": "节点里只剩一种标签时，它的熵是多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 10页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "只有一种标签就不用猜，熵为 0。尖耳圆脸叶 4 条全是猫，熵是 0。",
+                  "version": 1,
+                  "options": [
+                    "0.5 比特",
+                    "0 比特",
+                    "1 比特"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-06-02-03",
+                  "type": "s",
+                  "prompt": "尖耳组 5 条中 4 条是猫。如果只能猜一次类别，应猜哪一类？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 11页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "多数类是猫（4 对 1）。但那条非猫说明本组仍有不确定性，多数明显不等于全都相同。",
+                  "version": 1,
+                  "options": [
+                    "非猫，它更少见",
+                    "无法判断，要看别的特征",
+                    "猫，它是本组的多数类"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-02-04",
+                  "type": "s",
+                  "prompt": "建树时用熵或基尼指数衡量节点里类别的混杂程度，目的是让两个子节点都尽可能纯。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 10页",
+                    "熵与节点纯度",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "熵和基尼指数都在量“混杂”；切分要让子节点比父节点更纯。本章用熵，单位是比特。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《视频讲义：决策树》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md",
+                    "original": "Whenever we add a new split node, the selected feature and the optimal threshold are tuned by maximizing the improvement in a quantity named entropy or gini index that measures how mixed are the classes in the nodes. The goal is to find splits such that both child nodes are as pure as possible",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Whenever we add a new split node, the selected feature and the optimal threshold are tuned by maximizing the improvement in a quantity named entropy or gini index that measures how mixed are the classes in the nodes. The goal is to find splits such that both child nodes are as pure as possible",
+                    "basisZh": "每增加一个切分节点，所选特征和最优阈值都通过最大化某个量的改进来确定，这个量叫熵或基尼指数，衡量节点里各类别有多混杂。目标是找到让两个子节点都尽可能纯的切分。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                },
+                {
+                  "id": "ml-06-02-05",
+                  "type": "n",
+                  "prompt": "尖耳组 5 条记录中有 4 条猫。猫占本组的比例是多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 12页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "比例只在本节点内计算：4 ÷ 5 = 0.8。根节点的另外 5 条垂耳记录不在分母里。",
+                  "version": 1,
+                  "answer": 0.8,
+                  "verification": "4/5"
+                },
+                {
+                  "id": "ml-06-02-06",
+                  "type": "s",
+                  "prompt": "按表，三个节点中哪一个的熵最高？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 12页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "根节点两类各半，熵为 1，最混杂；尖耳组 4 比 1，约 0.72；尖耳圆脸叶只有猫，熵为 0。",
+                  "version": 1,
+                  "options": [
+                    "尖耳组",
+                    "根节点",
+                    "尖耳圆脸叶"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "节点",
+                      "记录数",
+                      "猫"
+                    ],
+                    "rows": [
+                      [
+                        "根节点",
+                        10,
+                        5
+                      ],
+                      [
+                        "尖耳组",
+                        5,
+                        4
+                      ],
+                      [
+                        "尖耳圆脸叶",
+                        4,
+                        4
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-06-02-07",
+                  "type": "s",
+                  "prompt": "新记录是垂耳、圆脸、有胡须。沿课件的树走，第二个用到的条件是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 13–14页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "垂耳把记录送到胡须节点，有胡须再到猫叶。题目给的圆脸在这条路径上用不到。",
+                  "version": 1,
+                  "options": [
+                    "脸形",
+                    "耳形",
+                    "胡须"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-02-08",
+                  "type": "n",
+                  "prompt": "垂耳组 5 条记录中有 1 条猫。猫占本组的比例是多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-02",
+                  "source": [
+                    "教师PPT 第06章 14页",
+                    "熵与节点纯度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "1 ÷ 5 = 0.2。分母是垂耳组的 5 条，不是根节点的 10 条；用 1 除以 10 就错了。",
+                  "version": 1,
+                  "answer": 0.2,
+                  "verification": "1/5"
+                }
+              ]
+            },
+            {
+              "id": "ml-06-03",
+              "title": "候选切分、权重与信息增益",
+              "pages": "15–21",
+              "lesson": "比较候选切分，看它把父节点的混杂减掉了多少：信息增益 = 父节点熵 − 按人数加权的子节点熵。权重要按各支的记录数，否则一个只有一条记录的小纯叶会被过度夸大，掩盖另一支还很混杂的事实。",
+              "topic": "信息增益与加权熵",
+              "questions": [
+                {
+                  "id": "ml-06-03-01",
+                  "type": "s",
+                  "prompt": "按表，用脸形切分根节点的 10 条记录，两支各有多少条？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 17页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "表第二行：圆脸 7 条（4 猫），非圆脸 3 条（1 猫）。括号外是人数，括号内是猫数。",
+                  "version": 1,
+                  "options": [
+                    "圆脸 5、非圆脸 5",
+                    "圆脸 7、非圆脸 3",
+                    "圆脸 4、非圆脸 6"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "候选",
+                      "左支样本（猫）",
+                      "右支样本（猫）"
+                    ],
+                    "rows": [
+                      [
+                        "耳形",
+                        "尖耳 5（4）",
+                        "垂耳 5（1）"
+                      ],
+                      [
+                        "脸形",
+                        "圆脸 7（4）",
+                        "非圆脸 3（1）"
+                      ],
+                      [
+                        "胡须",
+                        "有 4（3）",
+                        "无 6（2）"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-06-03-02",
+                  "type": "s",
+                  "prompt": "一个分支有 9 条记录，另一个只有 1 条。随机抽一条训练记录，它更可能来自哪个分支？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 18页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "抽到哪一支的机会与人数成正比。9 条的分支代表 90% 的记录，所以权重应当更大。",
+                  "version": 1,
+                  "options": [
+                    "1 条的分支",
+                    "两支机会相同",
+                    "9 条的分支"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-03-03",
+                  "type": "s",
+                  "prompt": "信息增益是怎样算出来的？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 19页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "起点是父节点的熵，切完后剩加权余熵，两者之差就是这次切分移走的混杂。",
+                  "version": 1,
+                  "options": [
+                    "两个子节点熵相加除以 2",
+                    "父节点熵减去按人数加权的子节点熵",
+                    "父节点熵加上子节点熵"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-06-03-04",
+                  "type": "s",
+                  "prompt": "按表，模拟候选左边只有 1 条纯记录。按人数加权时，哪个候选更好？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 20页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "模拟候选的 9 条大支仍混杂，按人数加权后这部分不能忽略；耳形两支各 5 条，总体余熵更低。",
+                  "version": 1,
+                  "options": [
+                    "模拟候选",
+                    "两个一样好",
+                    "耳形"
+                  ],
+                  "answer": 2,
+                  "table": {
+                    "head": [
+                      "候选",
+                      "左支（猫 / 总）",
+                      "右支（猫 / 总）"
+                    ],
+                    "rows": [
+                      [
+                        "模拟候选",
+                        "1 / 1",
+                        "4 / 9"
+                      ],
+                      [
+                        "耳形",
+                        "4 / 5",
+                        "1 / 5"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-06-03-05",
+                  "type": "s",
+                  "prompt": "给子节点的熵加权时，为什么要用各支的记录数作权重？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 18、20页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "不加权时，1 条记录的纯叶和 9 条记录的混杂支份量相同，会夸大纯叶的作用；按人数加权才反映多数记录的情况。",
+                  "version": 1,
+                  "options": [
+                    "让熵的数值更小",
+                    "让计算更快",
+                    "避免很小的纯分支掩盖另一支的混杂"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-03-06",
+                  "type": "s",
+                  "prompt": "按表，三个根候选中哪一个的加权余熵最低？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 21页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "余熵最低的是耳形（0.72），它的增益最大（0.28）。同一父节点起点相同，余熵小就意味着增益大。",
+                  "version": 1,
+                  "options": [
+                    "脸形",
+                    "耳形",
+                    "胡须"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "根候选",
+                      "加权余熵（比特）",
+                      "信息增益（比特）"
+                    ],
+                    "rows": [
+                      [
+                        "耳形",
+                        0.72,
+                        0.28
+                      ],
+                      [
+                        "脸形",
+                        0.97,
+                        0.03
+                      ],
+                      [
+                        "胡须",
+                        0.88,
+                        0.12
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-06-03-07",
+                  "type": "n",
+                  "prompt": "根节点熵为 1 比特，按耳形切分后的加权余熵为 0.72 比特。信息增益是多少比特？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 21页",
+                    "信息增益与加权熵",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "增益 = 1 − 0.72 = 0.28 比特，即这次切分移走的混杂。脸形只有 0.03，所以根节点先问耳形。",
+                  "version": 1,
+                  "answer": 0.28,
+                  "verification": "1-0.72"
+                },
+                {
+                  "id": "ml-06-03-08",
+                  "type": "s",
+                  "prompt": "比较同一个父节点上的几个候选切分时，目标是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-03",
+                  "source": [
+                    "教师PPT 第06章 19、21页",
+                    "信息增益与加权熵",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "切分的目标是让两个子节点都尽量纯，只让一侧变纯不算好。耳形切分两支都比根更纯，所以排第一。",
+                  "version": 1,
+                  "options": [
+                    "让树尽可能深",
+                    "让两个子节点都尽可能纯",
+                    "让每个节点的样本尽可能多"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《视频讲义：决策树》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md",
+                    "original": "The goal is to find splits such that both child nodes are as pure as possible",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "The goal is to find splits such that both child nodes are as pure as possible",
+                    "basisZh": "目标是找到让两个子节点都尽可能纯的切分。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ml-06-04",
+              "title": "递归建树、独热编码与停止",
+              "pages": "22–26",
+              "lesson": "每到一个子节点，只拿走到那里的记录重新比较候选切分，父熵和权重要重算，根上的排名不能一路往下套。类别特征可用独热编码表示。停止的原因有三种：节点已纯、达到深度上限、样本不足或改善太小。",
+              "topic": "递归切分与停止条件",
+              "questions": [
+                {
+                  "id": "ml-06-04-01",
+                  "type": "s",
+                  "prompt": "决策树的学习过程中，最常用来控制欠拟合与过拟合权衡的是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 26页",
+                    "递归切分与停止条件",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "深度上限是最常用的控制手段：树太深容易过拟合，太浅则欠拟合。课件用“只允许问一层”演示上限的作用。",
+                  "version": 1,
+                  "options": [
+                    "切分节点的子节点个数",
+                    "权重系数的大小",
+                    "决策树的最大深度"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.01 第 3 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_01.md",
+                    "original": "Which aspect of the decision tree learning procedure is most typically used to control the underfitting/overfitting trade-off?",
+                    "options": [
+                      "The number of children of a split node",
+                      "The magnitude of the weight coefficients",
+                      "The maximum depth of the decision tree"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "`max_depth` controls the trade-off between underfitting and overfitting",
+                    "basisZh": "max_depth（最大深度）控制欠拟合与过拟合之间的权衡。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                },
+                {
+                  "id": "ml-06-04-02",
+                  "type": "s",
+                  "prompt": "如果决策树过拟合了，应该增大最大深度。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 26页",
+                    "递归切分与停止条件",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "过拟合说明树已经太复杂，应该减小最大深度（或限制叶的大小），而不是加大。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.04 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_04.md",
+                    "original": "If a decision tree is overfitting, you need to increase the maximum depth.",
+                    "options": [
+                      "True",
+                      "False"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "increasing the depth makes the tree model more expressive. However, a tree that is too deep may overfit the training data",
+                    "basisZh": "增加深度让树模型更有表达能力。然而太深的树可能过拟合训练数据。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_hyperparameters.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-04-03",
+                  "type": "s",
+                  "prompt": "应该怎样选择决策树的最大深度？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 26页",
+                    "递归切分与停止条件",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "深度是超参数，要用交叉验证来选。按训练集选会偏向过深的树；测试集要留到最终评价，不能用来调参。",
+                  "version": 1,
+                  "options": [
+                    "选训练集上得分最高的深度",
+                    "用交叉验证选验证集上得分最高的深度",
+                    "选测试集上得分最高的深度"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.04 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_04.md",
+                    "original": "How should you choose the maximum depth of a decision tree?",
+                    "options": [
+                      "choosing the depth maximizing the score on a validation set with a cross-validation, with a grid-search for instance",
+                      "choosing the depth maximizing the score on the train set",
+                      "choosing the depth maximizing the score on the test set"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "The `max_depth` is one of the hyperparameters that one should optimize via cross-validation and grid-search.",
+                    "basisZh": "max_depth 是应当通过交叉验证和网格搜索来优化的超参数之一。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_hyperparameters.ipynb",
+                    "note": "原题为多选，这里改为单选，三个选项不变"
+                  }
+                },
+                {
+                  "id": "ml-06-04-04",
+                  "type": "s",
+                  "prompt": "根节点选了耳形后，左支只剩 5 条尖耳记录。在尖耳子节点比较脸形切分时，分母应取多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 22页",
+                    "递归切分与停止条件",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "子节点只看走到那里的记录，所以父熵、比例和权重都按这 5 条重算，另外 5 条垂耳记录不参与。",
+                  "version": 1,
+                  "options": [
+                    "10",
+                    "5",
+                    "4"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-06-04-05",
+                  "type": "s",
+                  "prompt": "在根节点上脸形的增益只有 0.03，排最后。为什么在垂耳子节点里胡须反而是合适的切分？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 22–23页",
+                    "递归切分与停止条件",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "每个节点只比较到达该节点的记录。垂耳的 5 条按胡须正好分成 1 猫和 4 非猫，两片都纯；根上的排名不能照搬。",
+                  "version": 1,
+                  "options": [
+                    "胡须在根节点上其实最好",
+                    "脸形在垂耳里增益更大",
+                    "样本变了，要在本节点重新计算"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-04-06",
+                  "type": "s",
+                  "prompt": "垂耳子集是记录 2、3、7、9、10。按胡须切分后，两片的标签各是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 23页",
+                    "递归切分与停止条件",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "有胡须的只有记录 2，是猫；无胡须的 3、7、9、10 都是非猫。两片标签各自一致，可以停止。",
+                  "version": 1,
+                  "options": [
+                    "两片都混杂",
+                    "有胡须 4 非猫，无胡须 1 猫",
+                    "有胡须 1 猫，无胡须 4 非猫"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-04-07",
+                  "type": "s",
+                  "prompt": "用独热编码表示耳形时，一条记录对应的那种耳形列取 1，其余列取 0。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 24–25页",
+                    "递归切分与停止条件",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "每条记录恰好属于一种耳形，所以对应列为 1、其余为 0。标签列虽然也是 0 或 1，却是预测目标，不能当特征。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-06-04-08",
+                  "type": "s",
+                  "prompt": "树只允许问一层。尖耳子节点里仍有猫也有非猫，这时还能再问脸形吗？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-04",
+                  "source": [
+                    "教师PPT 第06章 26页",
+                    "递归切分与停止条件",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "达到深度上限就必须停，叶按当前组的多数类给出类别。纯叶停止是目标达到，上限停止是复杂度限制，原因不同。",
+                  "version": 1,
+                  "options": [
+                    "能，因为标签还不全相同",
+                    "不能，已达到深度上限",
+                    "能，只要记录够多"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-06-05",
+              "title": "连续特征的阈值与等号归属",
+              "pages": "27–32",
+              "lesson": "连续特征要先排序，在相邻两个不同观测值之间取中点作候选阈值，等于阈值走左支。阈值单位与特征相同。选阈值不能只看一支是否纯，要像分类切分一样比较两支的人数和标签，算加权余熵。",
+              "topic": "连续特征的切分阈值",
+              "questions": [
+                {
+                  "id": "ml-06-05-01",
+                  "type": "s",
+                  "prompt": "决策树的切分阈值是怎样确定的？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 30、32页",
+                    "连续特征的切分阈值",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "候选阈值来自相邻观测值的中点，再逐一比较，留下误差（混杂）最小的那个。中点只是候选，不是答案。",
+                  "version": 1,
+                  "options": [
+                    "随机取一个阈值",
+                    "取某个特征的中位数",
+                    "取使误差最小的阈值"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.02 第 3 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_02.md",
+                    "original": "A decision tree split is built:",
+                    "options": [
+                      "using a random threshold",
+                      "using the median value of a single feature as a threshold",
+                      "using a threshold that minimizes an error"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "Whenever we add a new split node, the selected feature and the optimal threshold are tuned by maximizing the improvement in prediction error that would result by the introduction of the split.",
+                    "basisZh": "每增加一个切分节点，所选的特征和最优阈值都要调整，使这次切分带来的预测误差改进最大。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md",
+                    "note": "原题为多选，这里改为单选，三个选项不变"
+                  }
+                },
+                {
+                  "id": "ml-06-05-02",
+                  "type": "s",
+                  "prompt": "树每次只拿一个特征和一个阈值比较，所以数值特征不需要先做缩放。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 28、30页",
+                    "连续特征的切分阈值",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "每个阈值只同一个特征、同一个单位比较，整体缩放不改变切分结果。课件里的阈值也始终以磅计。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《视频讲义：决策树》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md",
+                    "original": "No scaling required for numerical features",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "No scaling required for numerical features",
+                    "basisZh": "数值特征不需要缩放。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/slides/trees.md"
+                  }
+                },
+                {
+                  "id": "ml-06-05-03",
+                  "type": "n",
+                  "prompt": "体重 8.8 磅和 9.2 磅排序后相邻，两者之间没有训练记录。按取中点的规则，候选阈值是多少磅？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 30页",
+                    "连续特征的切分阈值",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "阈值 = (8.8 + 9.2) ÷ 2 = 9.0 磅。在这两个值之间划线不会切散任何相同的值，所以取中点即可。",
+                  "version": 1,
+                  "answer": 9.0,
+                  "verification": "(8.8+9.2)/2"
+                },
+                {
+                  "id": "ml-06-05-04",
+                  "type": "s",
+                  "prompt": "本章规定等于阈值的记录走左支（x ≤ t）。一条新记录的体重恰好是 9.0 磅，它走哪一支？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 30页",
+                    "连续特征的切分阈值",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "x ≤ t 走左支，9.0 ≤ 9.0 成立，所以走左支。等号规则保证每条记录有唯一归属。",
+                  "version": 1,
+                  "options": [
+                    "右支",
+                    "无法确定",
+                    "左支"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-05-05",
+                  "type": "s",
+                  "prompt": "按表，三个体重阈值中哪一个留下的整体混杂最少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 32页",
+                    "连续特征的切分阈值",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "加权余熵最小的是 9 磅（0.39）。13 磅的右支虽然全非猫，左支 7 条里仍有 2 条非猫，整体反而更杂。",
+                  "version": 1,
+                  "options": [
+                    "8 磅",
+                    "9 磅",
+                    "13 磅"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "阈值",
+                      "左支（猫 / 总）",
+                      "右支（猫 / 总）",
+                      "加权余熵（比特）"
+                    ],
+                    "rows": [
+                      [
+                        8,
+                        "2 / 2",
+                        "3 / 8",
+                        0.76
+                      ],
+                      [
+                        9,
+                        "4 / 4",
+                        "1 / 6",
+                        0.39
+                      ],
+                      [
+                        13,
+                        "5 / 7",
+                        "0 / 3",
+                        0.6
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-06-05-06",
+                  "type": "s",
+                  "prompt": "只看“左支是否全是猫”，能选出最好的阈值吗？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 31–32页",
+                    "连续特征的切分阈值",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "8 磅和 9 磅的左支都是纯的猫，分不出好坏；要再比右支的人数和混杂，才知道 9 磅留下的整体混杂更少。",
+                  "version": 1,
+                  "options": [
+                    "能，左支越纯越好",
+                    "能，只要左支记录最多",
+                    "不能，还要看右支有多混杂"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-05-07",
+                  "type": "s",
+                  "prompt": "表里第 8 行 10.2 磅是猫，第 4 行 9.2 磅是非猫。这提醒我们什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 29页",
+                    "连续特征的切分阈值",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "较轻的非猫（9.2 磅）和较重的猫（10.2 磅）同时存在，所以阈值要靠比较标签混杂来选，不能凭印象。",
+                  "version": 1,
+                  "options": [
+                    "9.2 磅就是最好的阈值",
+                    "不能把较轻的样本都当成猫",
+                    "体重和类别完全无关"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-06-05-08",
+                  "type": "s",
+                  "prompt": "阈值取 8 磅时，左支有几条记录，其中几条是猫？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-05",
+                  "source": [
+                    "教师PPT 第06章 31页",
+                    "连续特征的切分阈值",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "不超过 8 磅的只有 7.2 和 7.6 两条，都是猫。超过 8 磅的 8 条里有 3 条猫。这四个数用来算两支的熵和权重。",
+                  "version": 1,
+                  "options": [
+                    "2 条，1 条猫",
+                    "8 条，3 条猫",
+                    "2 条，2 条猫"
+                  ],
+                  "answer": 2
+                }
+              ]
+            },
+            {
+              "id": "ml-06-06",
+              "title": "回归树：叶均值与方差比较",
+              "pages": "33–38",
+              "lesson": "回归树的叶给出到达该叶的训练目标的平均值，单位与目标相同。比较切分时看加权方差：两支的方差各按人数加权，越小越好。方差减少量用平方单位，叶预测用原单位。小而集中的一支不足以决定胜负，还要看另一支。",
+              "topic": "回归树的预测与切分",
+              "questions": [
+                {
+                  "id": "ml-06-06-01",
+                  "type": "s",
+                  "prompt": "拟合决策树回归器时，一片叶上的预测值对应什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 33、35页",
+                    "回归树的预测与切分",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "叶预测是到达该叶的训练目标的均值。课件尖耳圆脸叶 4 条体重平均 8.35 磅，叶里就写 8.35。",
+                  "version": 1,
+                  "options": [
+                    "该节点训练样本的中位数",
+                    "该节点训练样本的均值",
+                    "该节点训练样本中出现最多的值"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.03 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_03.md",
+                    "original": "When fitting a decision tree regressor in scikit-learn, the predicted values on a leaf correspond to:",
+                    "options": [
+                      "the median of the training samples at this node",
+                      "the mean of the training samples at this node",
+                      "the most frequent value of the training samples at this node"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "These values corresponds to the mean values of the training samples in each partition.",
+                    "basisZh": "这些数值对应每个分区中训练样本的均值。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_regression.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-06-02",
+                  "type": "s",
+                  "prompt": "决策树回归器能预测怎样的值？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 35页",
+                    "回归树的预测与切分",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "叶预测是训练目标的平均数，平均数不会超出最小值和最大值，所以回归树不能外推。",
+                  "version": 1,
+                  "options": [
+                    "任何值，包括超出训练目标范围的值",
+                    "只能是训练目标最小值到最大值之间的值"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.03 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_03.md",
+                    "original": "Decision tree regressors can predict:",
+                    "options": [
+                      "any values, including values larger or smaller than those observed in `y_train`;",
+                      "only values in the range from `np.min(y_train)` to `np.max(y_train)`."
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "are not able to extrapolate;",
+                    "basisZh": "决策树不能外推。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_module_take_away.md"
+                  }
+                },
+                {
+                  "id": "ml-06-06-03",
+                  "type": "s",
+                  "prompt": "树回归器的预测函数是什么形状？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 35、38页",
+                    "回归树的预测与切分",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "每片叶只给一个常数，特征空间被分成几块，每块一个值，所以预测是分段常数。",
+                  "version": 1,
+                  "options": [
+                    "分段线性",
+                    "分段常数",
+                    "分段三次"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "决策树测验 M5.03 第 3 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/trees/trees_quiz_m5_03.md",
+                    "original": "The predictions of a tree regressor correspond to:",
+                    "options": [
+                      "a piecewise-linear function",
+                      "a piecewise-constant function",
+                      "a piecewise-cubic function"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "we observe that the predictions of the tree are piecewise constant.",
+                    "basisZh": "可以看到树的预测是分段常数。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/trees_regression.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-06-04",
+                  "type": "n",
+                  "prompt": "两条记录的体重是 8.8 磅和 11 磅，它们落在同一片叶。这片叶的预测值是多少磅？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 33–34页",
+                    "回归树的预测与切分",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "叶只能给一个数，取两者的均值 9.9 磅。向任一侧挪动都会让较远的那条偏差增加得更多。",
+                  "version": 1,
+                  "answer": 9.9,
+                  "verification": "(8.8+11)/2"
+                },
+                {
+                  "id": "ml-06-06-05",
+                  "type": "n",
+                  "prompt": "尖耳圆脸叶里 4 条训练体重是 7.2、8.4、7.6、10.2 磅。这片叶的预测值是多少磅？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 35页",
+                    "回归树的预测与切分",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "四条共 33.4 磅，平均 8.35 磅。新记录进叶只读取训练时已算好的这个均值，不会更新它。",
+                  "version": 1,
+                  "answer": 8.35,
+                  "verification": "(7.2+8.4+7.6+10.2)/4"
+                },
+                {
+                  "id": "ml-06-06-06",
+                  "type": "s",
+                  "prompt": "脸形切分有一支方差只有 1.37，很小。按人数加权后，它为什么反而输给胡须？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 36–37页",
+                    "回归树的预测与切分",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "脸形的小支只代表 3 条，另外 7 条方差 27.80，加权后 19.87；胡须加权方差 14.29 更低，所以胡须胜过脸形。",
+                  "version": 1,
+                  "options": [
+                    "脸形不是可用的特征",
+                    "它的小支人数更多",
+                    "另一支 7 条记录方差达 27.80"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-06-07",
+                  "type": "s",
+                  "prompt": "按表，从方差减少量看，训练根的第一问应该选哪个候选？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 37页",
+                    "回归树的预测与切分",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "耳形的减少量最大（8.84 平方磅），即按耳形一分，组内体重总体最集中。加权方差和减少量两列反向对应。",
+                  "version": 1,
+                  "options": [
+                    "脸形",
+                    "胡须",
+                    "耳形"
+                  ],
+                  "answer": 2,
+                  "table": {
+                    "head": [
+                      "候选",
+                      "加权方差（平方磅）",
+                      "减少量（平方磅）"
+                    ],
+                    "rows": [
+                      [
+                        "耳形",
+                        11.67,
+                        8.84
+                      ],
+                      [
+                        "脸形",
+                        19.87,
+                        0.64
+                      ],
+                      [
+                        "胡须",
+                        14.29,
+                        6.22
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-06-06-08",
+                  "type": "s",
+                  "prompt": "“体重”在分类树和回归树里的角色有什么不同？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-06",
+                  "source": [
+                    "教师PPT 第06章 38页",
+                    "回归树的预测与切分",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "预测猫与非猫时，体重只是输入，切分后仍看标签比例；预测体重时，它是目标，叶写平均磅数，切分比较方差。",
+                  "version": 1,
+                  "options": [
+                    "两种树里都是输入",
+                    "分类时只决定分支，回归时是被预测的数值",
+                    "两种树里都是预测目标"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-06-07",
+              "title": "投票、自助抽样与随机森林",
+              "pages": "39–43",
+              "lesson": "多棵树对同一记录各给一个结果：分类按多数投票合并，回归取平均。自助抽样是每棵树训练前有放回地重抽训练记录，有的记录重复、有的漏掉。随机森林还让每个节点只在随机抽出的一部分特征里比较切分，使各棵树的错误不相关，合起来更稳。",
+              "topic": "自助抽样与随机森林",
+              "questions": [
+                {
+                  "id": "ml-06-07-01",
+                  "type": "s",
+                  "prompt": "默认情况下，装袋（Bagging）分类器或回归器怎样得到每棵树的训练数据？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 42–43页",
+                    "自助抽样与随机森林",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "默认做法是对训练样本有放回地抽样，抽同样多条，于是有的记录重复、有的没被抽到。",
+                  "version": 1,
+                  "options": [
+                    "对训练样本无放回地随机抽样",
+                    "对特征有放回地随机抽样",
+                    "对训练样本有放回地随机抽样",
+                    "对特征无放回地随机抽样"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "集成方法测验 M6.01 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/ensemble/ensemble_quiz_m6_01.md",
+                    "original": "By default, a BaggingClassifier or BaggingRegressor draw:",
+                    "options": [
+                      "random samples with replacement over training points",
+                      "random samples with replacement over features",
+                      "random samples without replacement over training points",
+                      "random samples without replacement over features"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "It uses bootstrap resampling (random sampling with replacement) to learn several models on random variations of the training set.",
+                    "basisZh": "它用自助重抽样（有放回的随机抽样）在训练集的不同随机变体上学习若干模型。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_bagging.ipynb",
+                    "note": "原题为多选，这里改为单选，四个选项内容不变、顺序调整"
+                  }
+                },
+                {
+                  "id": "ml-06-07-02",
+                  "type": "s",
+                  "prompt": "在装袋分类器或回归器里，参数 base_estimator 可以是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 43页",
+                    "自助抽样与随机森林",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "装袋是一种通用策略，基础模型可以是决策树、线性模型等任意预测器；随机森林则限定为决策树。",
+                  "version": 1,
+                  "options": [
+                    "任意一种预测器",
+                    "只能是决策树",
+                    "只能是线性模型"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "集成方法测验 M6.01 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/ensemble/ensemble_quiz_m6_01.md",
+                    "original": "In a BaggingClassifier or BaggingRegressor, the parameter `base_estimator` can be:",
+                    "options": [
+                      "any predictor",
+                      "a decision tree predictor",
+                      "a linear model predictor"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "Even if here we used a decision tree as a base model, nothing prevents us from using any other type of model.",
+                    "basisZh": "即使这里我们用决策树作基础模型，也没有什么能阻止我们使用任何其他类型的模型。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_bagging.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-07-03",
+                  "type": "m",
+                  "prompt": "在分类问题中，随机森林分类器与普通装袋分类器有哪些不同？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 43页",
+                    "自助抽样与随机森林",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "随机森林的基础模型固定是决策树，并且在样本（重抽记录）和特征（每个节点抽一部分候选）两处都随机。阈值仍在候选里选最好的，不是完全随机。",
+                  "version": 1,
+                  "options": [
+                    "随机森林的基本模型总是决策树",
+                    "随机森林的切分阈值完全随机决定",
+                    "随机森林对特征和样本都做随机重抽样"
+                  ],
+                  "answer": [
+                    0,
+                    2
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "集成方法测验 M6.01 第 3 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/ensemble/ensemble_quiz_m6_01.md",
+                    "original": "In the context of a classification problem, what are the differences between a bagging classifier and a random forest classifier:",
+                    "options": [
+                      "in a random forest, the base model is always a decision tree",
+                      "in a random forest, the split threshold values are decided completely at random",
+                      "in a random forest, a random resampling is performed both over features as well as over samples"
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "In random forests, the base classifier or regressor is always a decision tree. Random forests have another particularity: when training a tree, the search for the best split is done only on a subset of the original features taken at random.",
+                    "basisZh": "在随机森林中，基础分类器或回归器总是决策树。随机森林还有另一个特点：训练一棵树时，只在随机抽取的一部分原始特征里搜索最佳切分。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_random_forest.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-07-04",
+                  "type": "s",
+                  "prompt": "随机森林属于哪一类分类器？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 39、43页",
+                    "自助抽样与随机森林",
+                    "改写自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "随机森林把许多棵树的判断合成一次预测，属于集成方法。课件里的多棵树投票就是一种集成。",
+                  "version": 1,
+                  "options": [
+                    "集成（组合多个模型）",
+                    "单个决策树",
+                    "线性模型"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Classification 3 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Random Forest is a ___ type of classifier",
+                    "options": [
+                      "Ensemble",
+                      "Dissemble",
+                      "Assemble"
+                    ],
+                    "key": "A",
+                    "edit": "改写",
+                    "note": "原题三个选项是英文近形词（Ensemble / Dissemble / Assemble），中文无法保留文字游戏，改为意思对应的三个选项"
+                  }
+                },
+                {
+                  "id": "ml-06-07-05",
+                  "type": "s",
+                  "prompt": "一袋树合在一起做预测，比其中单独一棵树更不容易过拟合。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 39、41页",
+                    "自助抽样与随机森林",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "单棵树容易受少数训练记录影响；多棵各自抽样的树合并后，个别错误被平均掉，整体更稳。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《装袋》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_bagging.ipynb",
+                    "original": "As a result, the bag of trees as a whole is less likely to overfit than the individual trees.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "As a result, the bag of trees as a whole is less likely to overfit than the individual trees.",
+                    "basisZh": "结果是，整袋树合在一起比单棵树更不容易过拟合。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_bagging.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-07-06",
+                  "type": "s",
+                  "prompt": "自助抽样时，有些记录会被重复抽中好几次，有些记录一次也没抽到。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 42页",
+                    "自助抽样与随机森林",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "有放回抽样中每条记录每次被抽中的机会相同，抽完放回，所以同一记录可能再次被抽中，也可能始终没抽到。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《装袋》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_bagging.ipynb",
+                    "original": "Some of the points are randomly resampled several times and appear as darker blue circles.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Some of the points are randomly resampled several times and appear as darker blue circles.",
+                    "basisZh": "有些点被随机重抽样了好几次，显示为颜色更深的蓝色圆点。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_bagging.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-07-07",
+                  "type": "s",
+                  "prompt": "三棵树对同一条尖耳、非圆脸、有胡须的记录分别判为猫、非猫、猫。多数投票的结果是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 41页",
+                    "自助抽样与随机森林",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "每棵树到达的叶投一票，猫得 2 票、非猫得 1 票，结果为猫。问题节点不投票。这仍需用真实标签检验。",
+                  "version": 1,
+                  "options": [
+                    "非猫，以第二棵树为准",
+                    "无法决定",
+                    "猫，2 票对 1 票"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-07-08",
+                  "type": "s",
+                  "prompt": "随机森林在训练时引入两类随机性：重抽训练记录，还有一类是什么？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-07",
+                  "source": [
+                    "教师PPT 第06章 43页",
+                    "自助抽样与随机森林",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "每个节点先随机抽一部分候选特征，再在候选里选较好的条件。两处随机都发生在训练时，目的是让各棵树学到不同规则。",
+                  "version": 1,
+                  "options": [
+                    "随机决定每棵树的深度",
+                    "每个节点只在随机抽出的一部分特征里比较切分",
+                    "随机决定叶节点的类别"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-06-08",
+              "title": "逐轮提升与专业数据验证",
+              "pages": "44–50",
+              "lesson": "提升逐轮修正：先算当前预测与实测的残差，再让新树学习这些校正量，按学习率加到现有预测上。残差为正表示低估，要向上修正。分类提升的校正量由损失和当前分数决定，不能只凭类别标签读出。专业数据上要回到新记录检验。",
+              "topic": "梯度提升与专业验证",
+              "questions": [
+                {
+                  "id": "ml-06-08-01",
+                  "type": "s",
+                  "prompt": "梯度提升树把前面各棵树留下的残差（误差）当作后面新树要拟合的目标。",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 44–45页",
+                    "梯度提升与专业验证",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "新树不直接预测目标，而是学习前面的预测还差多少。课件里下一棵回归树把正负校正量当作目标，再加到现有预测上。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《梯度提升决策树》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_gradient_boosting.ipynb",
+                    "original": "GBDT fits successive decision trees on the residual errors (hence the name \"gradient\") of their preceding tree.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "GBDT fits successive decision trees on the residual errors (hence the name \"gradient\") of their preceding tree.",
+                    "basisZh": "梯度提升决策树（GBDT）在前面各棵树的残差（因此得名“梯度”）上依次拟合决策树。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_gradient_boosting.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-06-08-02",
+                  "type": "s",
+                  "prompt": "与随机森林相比，梯度提升通常用什么样的树来训练？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 45页",
+                    "梯度提升与专业验证",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "随机森林让每棵深树各自拟合，再靠平均抵消过拟合；提升用许多浅树，每棵只做一点修正，逐轮减少欠拟合。",
+                  "version": 1,
+                  "options": [
+                    "较深的树",
+                    "较浅的树",
+                    "和随机森林一样深"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "集成方法测验 M6.03 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/ensemble/ensemble_quiz_m6_03.md",
+                    "original": "When compared to random forests, gradient boosting is usually trained using:",
+                    "options": [
+                      "shallower trees",
+                      "deeper trees",
+                      "a subset of features",
+                      "all features"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "random forests typically rely on deep trees (that overfit individually) whereas boosting models build shallow trees (that underfit individually) which are faster to fit and predict.",
+                    "basisZh": "随机森林通常依赖很深的树（单棵会过拟合），而提升模型建立很浅的树（单棵会欠拟合），训练和预测都更快。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_gradient_boosting.ipynb",
+                    "note": "原题为多选、四个选项，这里只保留关于树深的两个选项并加一个对照项，改为单选"
+                  }
+                },
+                {
+                  "id": "ml-06-08-03",
+                  "type": "s",
+                  "prompt": "下面哪个超参数随机森林没有、而梯度提升有？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 45页",
+                    "梯度提升与专业验证",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "学习率控制每棵新树校正的步长，只有逐轮累加的提升才有；森林是各树独立训练后合并，没有这个量。",
+                  "version": 1,
+                  "options": [
+                    "估计器（树）的个数",
+                    "最大深度",
+                    "学习率"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "集成方法测验 M6.03 第 2 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/ensemble/ensemble_quiz_m6_03.md",
+                    "original": "Which of the hyperparameter(s) do not exist in random forest but exists in gradient boosting:",
+                    "options": [
+                      "number of estimators",
+                      "maximum depth",
+                      "learning rate"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "For gradient-boosting, hyperparameters are coupled, so we cannot set them one after the other anymore. The important hyperparameters are `max_iter`, `learning_rate`, and `max_depth` or `max_leaf_nodes`",
+                    "basisZh": "对梯度提升来说，超参数相互耦合，不能再一个接一个地设定。重要的超参数是 max_iter、learning_rate 以及 max_depth 或 max_leaf_nodes。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/ensemble_hyperparameters.ipynb",
+                    "note": "原题为多选，这里改为单选，三个选项内容不变、顺序调整"
+                  }
+                },
+                {
+                  "id": "ml-06-08-04",
+                  "type": "s",
+                  "prompt": "AdaBoost 的特点是：",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 46页",
+                    "梯度提升与专业验证",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "AdaBoost 每轮提高分错样本的权重，让下一轮更重视它们。课件里判错的记录 2、6、8 就是下一轮要重点改进的对象。",
+                  "version": 1,
+                  "options": [
+                    "关注被分错的样本的权重",
+                    "关注离群点",
+                    "关注不正确的数据"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Classification 3 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Adaboost is known for:",
+                    "options": [
+                      "focusing on the weights of incorrectly classified items",
+                      "focusing on outliers",
+                      "focusing on incorrect data"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-06-08-05",
+                  "type": "n",
+                  "prompt": "同一片叶给两条记录都报 9.9 磅。实测 11 磅的那条，残差 r = y − ŷ 是多少磅？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 44页",
+                    "梯度提升与专业验证",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "残差 = 实测 − 当前预测 = 11 − 9.9 = +1.1 磅。实测更高、残差为正，说明当前低估，修正应增大预测。",
+                  "version": 1,
+                  "answer": 1.1,
+                  "verification": "11-9.9"
+                },
+                {
+                  "id": "ml-06-08-06",
+                  "type": "s",
+                  "prompt": "同一片叶报 9.9 磅。另一条记录实测 8.8 磅，下一轮应该怎样校正？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 44–45页",
+                    "梯度提升与专业验证",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "残差 = 8.8 − 9.9 = −1.1 磅，当前高估，要向下校正。新树学到的校正按学习率加到现有预测上。",
+                  "version": 1,
+                  "options": [
+                    "残差为正，向上校正",
+                    "不用校正，保持 9.9",
+                    "残差为负，向下校正"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-06-08-07",
+                  "type": "s",
+                  "prompt": "混凝土 78 个开发配方轮流留一组验证。28 天强度的平均绝对误差，浅层决策树为 5.20 MPa，随机森林是多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 48–49页",
+                    "梯度提升与专业验证",
+                    "本章专业实践验证结果"
+                  ],
+                  "explanation": "四折验证中森林的强度误差 3.21 MPa，低于浅树的 5.20 MPa。误差越小越好；但封存数据上森林的扩展度误差反而更高，要分目标读。",
+                  "version": 1,
+                  "options": [
+                    "6.04 MPa",
+                    "3.21 MPa",
+                    "12.27 MPa"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-06-08-08",
+                  "type": "s",
+                  "prompt": "电子组按电流特征识别 11 种状态。留出第四顺序块时，浅层决策树的识别率 64.05%，随机森林是多少？",
+                  "chapter": "06",
+                  "course": "ml",
+                  "unit": "ml-06-08",
+                  "source": [
+                    "教师PPT 第06章 48–49页",
+                    "梯度提升与专业验证",
+                    "本章专业实践验证结果"
+                  ],
+                  "explanation": "第四块上森林为 75.90%，高于浅树的 64.05%。98.48% 和 84.71% 是随机抽行验证的结果，比按顺序留块乐观得多。",
+                  "version": 1,
+                  "options": [
+                    "98.48%",
+                    "75.90%",
+                    "84.71%"
+                  ],
+                  "answer": 1
+                }
+              ]
+            }
+          ],
+          "enabled": true
         },
         {
           "id": "07",
           "title": "聚类、异常检测与推荐系统",
-          "units": [],
-          "enabled": false
+          "units": [
+            {
+              "id": "ml-07-01",
+              "title": "无监督任务、特征与距离",
+              "pages": "4–7",
+              "lesson": "没有标签时，只能按特征把相近的观测分到一组，交出的输出是组号，不是类别名。距离由各特征的差合成，特征的尺度决定每一维在距离里的份量。几何上相近本身不能判定真实类别，簇的编号也可以互换。",
+              "topic": "无监督学习、特征与距离",
+              "questions": [
+                {
+                  "id": "ml-07-01-01",
+                  "type": "s",
+                  "prompt": "聚类属于哪一类机器学习？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 5页",
+                    "无监督学习、特征与距离",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "聚类没有目标标签，只按特征的相近程度分组，属于无监督学习。课件说去掉标签后能交出的只有分组。",
+                  "version": 1,
+                  "options": [
+                    "监督学习",
+                    "无监督学习",
+                    "强化学习"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Introduction to Clustering 课前测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Clustering is a type of:",
+                    "options": [
+                      "supervised learning",
+                      "unsupervised learning",
+                      "reinforcement learning"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-07-01-02",
+                  "type": "m",
+                  "prompt": "音乐平台想按收听习惯给用户分组，又不想用“流行乐迷”这类预设标签。这是什么问题？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 5页",
+                    "无监督学习、特征与距离",
+                    "改写自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "没有预设标签、要按行为自动分组，既是无监督任务，也是聚类任务。分类和监督学习都要有标签。",
+                  "version": 1,
+                  "options": [
+                    "监督学习任务",
+                    "无监督学习任务",
+                    "分类任务",
+                    "聚类任务"
+                  ],
+                  "answer": [
+                    1,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "聚类测验 M4.01 第 1 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/clustering/clustering_quiz_m4_01.md",
+                    "original": "Imagine you work for a music streaming platform that hosts a vast library of songs, playlists, and podcasts. You have access to detailed listening data from millions of users. For each user, you know their most-listened genres, the devices they use, their average session length, and how often they explore new content. You want to segment users based on their listening patterns to improve personalized recommendations, without relying on rigid, predefined labels like \"pop fan\" or \"casual listener\" which may fail to capture the complexity of their behavior. What kind of problem are you dealing with?",
+                    "options": [
+                      "a supervised task",
+                      "an unsupervised task",
+                      "a classification task",
+                      "a clustering task"
+                    ],
+                    "key": null,
+                    "edit": "改写",
+                    "basis": "In this module we introduce unsupervised learning for the first time. In this notebook we explore the k-means algorithm, which seeks to group data based on the pairwise distances between data points.",
+                    "basisZh": "本模块首次介绍无监督学习。本 notebook 探索 k 均值算法，它试图根据数据点之间的成对距离来分组。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb",
+                    "note": "原题情境较长，这里压缩成两句；四个选项不变"
+                  }
+                },
+                {
+                  "id": "ml-07-01-03",
+                  "type": "s",
+                  "prompt": "好的簇应当紧凑，点彼此靠近，并且和其他簇分得开。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 5–6页",
+                    "无监督学习、特征与距离",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "紧凑和分开是判断分组的两个几何依据。课件里相邻点的距离就是可检验的标准。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《K 均值聚类》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb",
+                    "original": "Intuitively, a good cluster should be compact (with points close to each other), and well-separated from other clusters, which is indeed the case for this subset of the data.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Intuitively, a good cluster should be compact (with points close to each other), and well-separated from other clusters, which is indeed the case for this subset of the data.",
+                    "basisZh": "直观上，好的簇应当紧凑（点彼此靠近），并且与其他簇分得开；在这部分数据上确实如此。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-01-04",
+                  "type": "s",
+                  "prompt": "簇的编号只是 0 到 K−1 之间的任意整数。把两组的编号互换，组内成员不变。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 5页",
+                    "无监督学习、特征与距离",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "组号只标记相似分组，没有物理含义。课件把两组编号互换，组内有哪些样片并没有变化。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《K 均值聚类》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb",
+                    "original": "Cluster labels are coded with an arbitrary integer between 0 and `n_clusters - 1`.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Cluster labels are coded with an arbitrary integer between 0 and `n_clusters - 1`.",
+                    "basisZh": "簇标签用 0 到 n_clusters − 1 之间的任意整数编码。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-01-05",
+                  "type": "s",
+                  "prompt": "簇由数据点之间的距离定义，数值大的特征会主导距离的计算。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 7页",
+                    "无监督学习、特征与距离",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "距离把各特征的差合成一个数。喙长（毫米）和体重（克）数值相差悬殊时，体重几乎决定了距离，所以要先缩放。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《K 均值聚类》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb",
+                    "original": "Clusters are defined by the distance between data points, and the `KMeans` algorithm tries to minimize the distance between data points and their cluster centroid. But as we can see on the axis of the scatter plot, the values of \"Culmen Length (mm)\" and \"Body Mass (g)\" are not on the same scale.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Clusters are defined by the distance between data points, and the `KMeans` algorithm tries to minimize the distance between data points and their cluster centroid. But as we can see on the axis of the scatter plot, the values of \"Culmen Length (mm)\" and \"Body Mass (g)\" are not on the same scale.",
+                    "basisZh": "簇由数据点之间的距离定义，KMeans 算法试图最小化数据点到其簇中心的距离。但从散点图的坐标轴可以看出，“喙长（毫米）”和“体重（克）”的数值不在同一尺度上。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-01-06",
+                  "type": "n",
+                  "prompt": "两点的横向差是 3，纵向差是 4。平方距离 d² 是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 7页",
+                    "无监督学习、特征与距离",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "d² = 3² + 4² = 9 + 16 = 25。距离把两项差合成一个数，每一项以平方进入。",
+                  "version": 1,
+                  "answer": 25.0,
+                  "verification": "3*3+4*4"
+                },
+                {
+                  "id": "ml-07-01-07",
+                  "type": "s",
+                  "prompt": "所有点和中心的纵坐标都除以 2。纵向差值的平方项变为原来的多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 7页",
+                    "无监督学习、特征与距离",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "差值减半，平方后只剩四分之一。横向差不变，所以纵向在距离里的份量被压低了。",
+                  "version": 1,
+                  "options": [
+                    "二分之一",
+                    "不变",
+                    "四分之一"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-07-01-08",
+                  "type": "s",
+                  "prompt": "回到初始中心，只把纵坐标减半。C 到蓝中心的平方距离从 29 降到 10.25，于是改选蓝叉。原因是什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-01",
+                  "source": [
+                    "教师PPT 第07章 7页",
+                    "无监督学习、特征与距离",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "C 没有动，变的是尺子。纵向被压低后，蓝侧原本较大的纵向差被削弱，相似性的判断随之改变。",
+                  "version": 1,
+                  "options": [
+                    "C 自己移动了位置",
+                    "缩放压低了纵向差的权重",
+                    "两个中心互换了"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-07-02",
+              "title": "K 均值：分配、更新与失真",
+              "pages": "8–18",
+              "lesson": "K 均值交替做两步：固定中心，把每个样本分给最近的中心；固定成员，把中心移到成员的均值。失真是各样本到所属中心的平均平方距离，每次更新不会让它变大，但不同起点可能停在不同的划分。",
+              "topic": "K 均值的迭代与失真",
+              "questions": [
+                {
+                  "id": "ml-07-02-01",
+                  "type": "s",
+                  "prompt": "使用 K 均值时，必须先确定 k 的值。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 9、18页",
+                    "K 均值的迭代与失真",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "簇数是算法的输入，要在运行前给定。课件说簇数是正整数，且不超过样本数。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "K-Means Clustering 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Using K-Means, you must first determine the value of 'k'",
+                    "options": [
+                      "true",
+                      "false"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-07-02-02",
+                  "type": "s",
+                  "prompt": "惯性（inertia，簇内平方距离和）是",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 11页",
+                    "K 均值的迭代与失真",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "惯性就是各点到所属中心距离的平方和，衡量簇内部的紧凑程度。课件里的失真按样本数取平均，是同一个量。",
+                  "version": 1,
+                  "options": [
+                    "衡量簇内部有多紧凑一致的量",
+                    "衡量簇移动了多大的量",
+                    "衡量聚类质量的量"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "K-Means Clustering 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Inertia is",
+                    "options": [
+                      "a measure of how internally coherent clusters are",
+                      "a measure of how much clusters move",
+                      "a measure of cluster quality"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-07-02-03",
+                  "type": "m",
+                  "prompt": "关于簇内平方距离和（WCSS），哪些说法正确？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 11、18页",
+                    "K 均值的迭代与失真",
+                    "译自INRIA scikit-learn 在线课程（CC BY 4.0）"
+                  ],
+                  "explanation": "簇越紧凑，各点到中心的平方距离越小；中心越多，每个点离某个中心更近，WCSS 只会下降或不变。它和计算成本没有这种关系。",
+                  "version": 1,
+                  "options": [
+                    "簇数固定时，簇越紧凑，WCSS 越低",
+                    "簇数固定时，簇越宽，WCSS 越低",
+                    "簇数固定时，WCSS 越低说明训练的计算成本越低",
+                    "只要 n_init 足够大以保证收敛，WCSS 总随簇数增加而下降"
+                  ],
+                  "answer": [
+                    0,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "聚类测验 M4.01 第 4 题",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/jupyter-book/clustering/clustering_quiz_m4_01.md",
+                    "original": "Which of the following statements correctly describe how WCSS (within-cluster sum of squares, or inertia) behaves in k-means clustering?",
+                    "options": [
+                      "For a fixed number of clusters, WCSS is lower when clusters are compact.",
+                      "For a fixed number of clusters, WCSS is lower for wider clusters.",
+                      "For a fixed number of clusters, lower WCSS implies lower computational cost during training.",
+                      "Assuming `n_init` is large enough to ensure convergence, WCSS always decreases as the number of clusters increases."
+                    ],
+                    "key": null,
+                    "edit": "译",
+                    "basis": "However, the WCSS value decreases monotonically as the number of clusters increases",
+                    "basisZh": "然而，WCSS 的值随簇数增加而单调下降。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-02-04",
+                  "type": "s",
+                  "prompt": "WCSS 随簇数增加单调下降，所以常找曲线的“肘部”，也就是弯曲最厉害处附近的簇数作候选。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 18页",
+                    "K 均值的迭代与失真",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "只看 WCSS 会偏向尽量多的簇，因为它总在下降。肘部给出候选档数，之后还要比较试穿覆盖和库存成本。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《K 均值聚类》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb",
+                    "original": "We can observe the so-called \"elbow\" in the curve (the point with maximum curvature) around `n_clusters=3`. However, the WCSS value decreases monotonically as the number of clusters increases",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "We can observe the so-called \"elbow\" in the curve (the point with maximum curvature) around `n_clusters=3`. … However, the WCSS value decreases monotonically as the number of clusters increases",
+                    "basisZh": "可以观察到曲线中所谓的“肘部”（曲率最大的点）大约在 n_clusters=3 附近。……然而，WCSS 的值随簇数增加而单调下降。",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/clustering_kmeans.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-02-05",
+                  "type": "n",
+                  "prompt": "点 A 的坐标是 (10, 15)，红中心在 (6, 11)。A 到红中心的平方距离是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 12页",
+                    "K 均值的迭代与失真",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "(10−6)² + (15−11)² = 16 + 16 = 32。到蓝中心是 2² + 9² = 85，所以 A 先归红组。",
+                  "version": 1,
+                  "answer": 32.0,
+                  "verification": "(10-6)**2+(15-11)**2"
+                },
+                {
+                  "id": "ml-07-02-06",
+                  "type": "s",
+                  "prompt": "按表，首轮分配时每个点归到距离较小的中心。哪些点归蓝组？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 13页",
+                    "K 均值的迭代与失真",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "D（50 < 53）和 E（17 < 50）离蓝中心更近；A、B、C 归红组。首轮分组只是暂时的，中心移动后还会重判。",
+                  "version": 1,
+                  "options": [
+                    "A、B",
+                    "D、E",
+                    "C、D"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "点",
+                      "到红中心 d²",
+                      "到蓝中心 d²"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        32,
+                        85
+                      ],
+                      [
+                        "B",
+                        74,
+                        101
+                      ],
+                      [
+                        "C",
+                        16,
+                        29
+                      ],
+                      [
+                        "D",
+                        53,
+                        50
+                      ],
+                      [
+                        "E",
+                        50,
+                        17
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-02-07",
+                  "type": "n",
+                  "prompt": "首轮红组是 A(10, 15)、B(13, 16)、C(10, 11)。红组新中心的横坐标是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 13页",
+                    "K 均值的迭代与失真",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "横坐标取三个成员的平均：(10 + 13 + 10) ÷ 3 = 11，纵坐标是 14。中心移到成员的均值处，样本坐标不变。",
+                  "version": 1,
+                  "answer": 11.0,
+                  "verification": "(10+13+10)/3"
+                },
+                {
+                  "id": "ml-07-02-08",
+                  "type": "s",
+                  "prompt": "中心更新后重判 C：到红中心 10，到蓝中心 9.25。C 应归哪组，变化来自什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-02",
+                  "source": [
+                    "教师PPT 第07章 14页",
+                    "K 均值的迭代与失真",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "C 的坐标没有变，变的是参照点。9.25 < 10，C 改归蓝组；重分剩余各点后，再用新的成员更新中心。",
+                  "version": 1,
+                  "options": [
+                    "蓝组，尺度改变了",
+                    "红组，C 自己移动了",
+                    "蓝组，变化来自中心移动"
+                  ],
+                  "answer": 2
+                }
+              ]
+            },
+            {
+              "id": "ml-07-03",
+              "title": "概率密度、正常基线与告警",
+              "pages": "19–23",
+              "lesson": "异常检测先用正常记录估计参考分布，再看新测量在这个分布下是否少见。密度的高度随单位变化，曲线下的面积才是概率。均值和方差只由正常训练记录确定。低密度触发复查，是否有故障还要检修证据。",
+              "topic": "异常检测与概率密度",
+              "questions": [
+                {
+                  "id": "ml-07-03-01",
+                  "type": "s",
+                  "prompt": "异常检测的输入是什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 20页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "异常检测拿待检测的新测量，和用正常记录估计出的参考分布比较，输出异常分数或按门槛形成的告警。",
+                  "version": 1,
+                  "options": [
+                    "新测量和作为参照的正常记录",
+                    "带故障类别的标注数据",
+                    "大量已标注的故障样本"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-07-03-02",
+                  "type": "s",
+                  "prompt": "概率密度曲线在一段区间下方的面积代表什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 20页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "Pr(a ≤ X ≤ b) 等于曲线下这段区间的面积。密度描述单点附近集中的程度，面积才是概率。",
+                  "version": 1,
+                  "options": [
+                    "测量值落在这段区间的概率",
+                    "这条记录故障的概率",
+                    "测量的单位"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-07-03-03",
+                  "type": "s",
+                  "prompt": "密度的纵轴高度能直接读成“故障的概率”吗？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 20、22页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "密度的高度是测量单位的倒数，换单位高度就变。曲线下的面积始终是概率，不随单位改变。",
+                  "version": 1,
+                  "options": [
+                    "不能，单位一变高度就变，面积才是概率",
+                    "能，越低就是越可能故障",
+                    "能，高度就是概率"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-07-03-04",
+                  "type": "n",
+                  "prompt": "两个正常读数是 4 和 6，均值是 5。方差（平方离差除以样本数）是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 22页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "(4−5)² + (6−5)² = 2，再除以 2 得 1。方差按样本数平均，标准差是它的平方根。",
+                  "version": 1,
+                  "answer": 1.0,
+                  "verification": "((4-5)**2+(6-5)**2)/2"
+                },
+                {
+                  "id": "ml-07-03-05",
+                  "type": "s",
+                  "prompt": "估计均值和方差时，待判断的新点要不要放进来？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 22页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "参照必须固定。新点若参与估计，等于拿被怀疑的记录去改动尺子。待测样本沿用训练所得的均值与方差。",
+                  "version": 1,
+                  "options": [
+                    "要，否则均值不准",
+                    "不要，参数只由正常训练记录确定",
+                    "要，但要降低它的权重"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-07-03-06",
+                  "type": "s",
+                  "prompt": "标准差变小时，高斯密度曲线怎样变化？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 22页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "标准差描述曲线宽度，越小越窄。总面积始终为 1，所以峰一般更高。",
+                  "version": 1,
+                  "options": [
+                    "变宽，面积不变",
+                    "形状不变",
+                    "变窄，峰通常更高，面积仍为 1"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-07-03-07",
+                  "type": "s",
+                  "prompt": "按表，密度低于门槛 ε = 0.02 就触发复查。哪条探针会被触发？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 23页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "探针 2 的 0.0021 小于 0.02，触发复查；探针 1 的 0.0426 高于门槛，不触发。",
+                  "version": 1,
+                  "options": [
+                    "探针 2",
+                    "探针 1",
+                    "两条都触发"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "记录",
+                      "联合密度",
+                      "复查门槛"
+                    ],
+                    "rows": [
+                      [
+                        "探针 2",
+                        0.0021,
+                        0.02
+                      ],
+                      [
+                        "探针 1",
+                        0.0426,
+                        0.02
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-03-08",
+                  "type": "s",
+                  "prompt": "探针 2 触发了复查。这说明什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-03",
+                  "source": [
+                    "教师PPT 第07章 21、23页",
+                    "异常检测与概率密度",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "低密度只说明这个读数在正常记录里罕见。实际工况还要检修证据核对，告警是一项待核对的判断。",
+                  "version": 1,
+                  "options": [
+                    "它一定已经损坏",
+                    "它在正常参考中少见，是否有故障还要核对",
+                    "它的密度为零"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-07-04",
+              "title": "异常阈值、四格与独立评估",
+              "pages": "24–31",
+              "lesson": "告警只是待核对的判断。以故障为正类，每条记录按真实状态和是否告警落入 TP、FP、FN、TN 四格。门槛在验证集上选，测试集只做独立复验。没有标签时只能约束告警工作量，不能把告警率读成误报率。",
+              "topic": "告警阈值与四格评估",
+              "questions": [
+                {
+                  "id": "ml-07-04-01",
+                  "type": "s",
+                  "prompt": "按表，用来拟合正常分布的参考记录来自哪一段？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 25页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "训练段有 6000 条已知正常的记录、没有故障，正适合拟合正常基线。验证和测试段带故障标签，用来选门槛和复验。",
+                  "version": 1,
+                  "options": [
+                    "训练段",
+                    "验证段",
+                    "测试段"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "用途",
+                      "正常",
+                      "故障"
+                    ],
+                    "rows": [
+                      [
+                        "训练",
+                        6000,
+                        0
+                      ],
+                      [
+                        "验证",
+                        2000,
+                        10
+                      ],
+                      [
+                        "测试",
+                        2000,
+                        10
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-04-02",
+                  "type": "s",
+                  "prompt": "为什么不能在测试集上反复挑选告警门槛？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 25页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "验证集有标签，可以约束误报和漏报来选门槛。测试集用已锁定的门槛，取得真实状态后再报告误差。",
+                  "version": 1,
+                  "options": [
+                    "测试集里没有故障",
+                    "测试集数据太少",
+                    "测试集只做独立复验，挑门槛用验证集"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-07-04-03",
+                  "type": "s",
+                  "prompt": "一条记录触发了告警，事后核对为正常。它落入哪一格？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 26页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "有告警且实为正常记 FP；若后来核实为故障，则改入 TP。无告警而实为故障记 FN。",
+                  "version": 1,
+                  "options": [
+                    "FP（误报）",
+                    "TP",
+                    "FN（漏报）"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-07-04-04",
+                  "type": "s",
+                  "prompt": "按表，门槛取 0.010（密度低于它就告警）。TP 和 FP 各是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 27–28页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "只用最左一档：故障 6 条是 TP，正常 1 条是 FP。门槛提到 0.020 时前两档都算，TP 8、FP 4。",
+                  "version": 1,
+                  "options": [
+                    "TP 6，FP 1",
+                    "TP 8，FP 4",
+                    "TP 6，FP 4"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "实际类别",
+                      "低于 0.010",
+                      "0.010 至 0.020",
+                      "从 0.020 起"
+                    ],
+                    "rows": [
+                      [
+                        "正常",
+                        1,
+                        3,
+                        1996
+                      ],
+                      [
+                        "故障",
+                        6,
+                        2,
+                        2
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-04-05",
+                  "type": "n",
+                  "prompt": "门槛取 0.020 时检出的故障是 8 条，验证集里故障共 10 条。召回率是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 28页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "召回率 = TP ÷（TP + FN）= 8 ÷ 10 = 0.8。门槛 0.010 时是 6 ÷ 10 = 0.6，提高门槛多检出 2 条。",
+                  "version": 1,
+                  "answer": 0.8,
+                  "verification": "8/10"
+                },
+                {
+                  "id": "ml-07-04-06",
+                  "type": "s",
+                  "prompt": "门槛从 0.010 提到 0.020，多检出 2 条故障，同时多误报几条正常记录？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 28页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "FP 从 1 升到 4，多误报 3 条。多检出和多误报同时发生，两种变化对应不同的现场代价。",
+                  "version": 1,
+                  "options": [
+                    "4 条",
+                    "1 条",
+                    "3 条"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-07-04-07",
+                  "type": "s",
+                  "prompt": "同类裂纹有大量可靠标签时，优先考虑哪种方法？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 29页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "标签充分且缺陷形态典型时，分类器可以直接学习区分规则。目标缺陷没有可靠标签时，才先拟合正常基线。",
+                  "version": 1,
+                  "options": [
+                    "监督分类",
+                    "只拟合正常基线",
+                    "随机抽查"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-07-04-08",
+                  "type": "n",
+                  "prompt": "玻璃有 600 个跨厂牌候选，其中 78 个与原牌号同簇。同簇的占百分之多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-04",
+                  "source": [
+                    "教师PPT 第07章 31页",
+                    "告警阈值与四格评估",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "78 ÷ 600 = 13%。同簇只能把候选清单缩短，最终仍要看实际工作波段。",
+                  "version": 1,
+                  "answer": 13.0,
+                  "verification": "78/600*100"
+                }
+              ]
+            },
+            {
+              "id": "ml-07-05",
+              "title": "评分矩阵、掩码与协同过滤",
+              "pages": "32–36",
+              "lesson": "评分矩阵里每行是一部影片、每列是一位用户，空白表示没有评分。拟合只用已观察的格子，用观测掩码把它们选出来。预测分是用户权重与影片属性的内积，误差只累加在已评分的配对上，用户参数和影片特征联合学习。",
+              "topic": "评分矩阵与协同过滤",
+              "questions": [
+                {
+                  "id": "ml-07-05-01",
+                  "type": "s",
+                  "prompt": "推荐系统可以用来做什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 32页",
+                    "评分矩阵与协同过滤",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "推荐系统的任务是从大量候选里挑出值得展示的对象，餐馆、穿搭、电影都在其列。",
+                  "version": 1,
+                  "options": [
+                    "推荐一家好餐馆",
+                    "推荐值得尝试的穿搭",
+                    "以上都可以"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Classification 4 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Recommendation systems might be used for",
+                    "options": [
+                      "Recommending a good restaurant",
+                      "Recommending fashions to try",
+                      "Both of these"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-07-05-02",
+                  "type": "s",
+                  "prompt": "评分矩阵里缺失并不等于数值零，也不代表用户不喜欢；用稠密矩阵表示时必须配合单独的观测掩码。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 33–34页",
+                    "评分矩阵与协同过滤",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "空白说明没有收到评分。掩码记录每格是否观察到评分，占位的 0 不能读成用户打了零分。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《MovieLens 数据集》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/movielens.html",
+                    "original": "缺失并不等于数值零，也不代表用户不喜欢该电影；因此只要采用稠密矩阵表示，就必须配合单独的观测掩码。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "缺失并不等于数值零，也不代表用户不喜欢该电影；因此只要采用稠密矩阵表示，就必须配合单独的观测掩码。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/movielens.html"
+                  }
+                },
+                {
+                  "id": "ml-07-05-03",
+                  "type": "s",
+                  "prompt": "决定哪些重构误差计入损失的是观测掩码，而不是缺失位置填的占位数。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 34页",
+                    "评分矩阵与协同过滤",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "掩码的 0 表示这一格训练时跳过，不能读成用户打了零分。只有已观察的评分进入误差。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《AutoRec：基于自编码器的评分预测》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/autorec.html",
+                    "original": "决定哪些重构误差计入损失的是观测掩码，而非缺失位置所填的占位数值。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "决定哪些重构误差计入损失的是观测掩码，而非缺失位置所填的占位数值。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/autorec.html"
+                  }
+                },
+                {
+                  "id": "ml-07-05-04",
+                  "type": "s",
+                  "prompt": "有的用户打分普遍偏高，有的物品普遍得高分。矩阵分解引入用户偏置和物品偏置来表示这种系统偏移。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 36页",
+                    "评分矩阵与协同过滤",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "预测式里加在最后的 b⁽ʲ⁾ 就是偏置项，表达用户整体给分的差异。正则项限制的是表示的大小，不是偏置的作用。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《矩阵分解》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/mf.html",
+                    "original": "单纯的内积忽略了系统性偏移：有些用户打分普遍偏高，有些物品在所有用户中得分普遍偏高。引入用户偏置与物品偏置即可刻画这类效应",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "单纯的内积忽略了系统性偏移：有些用户打分普遍偏高，有些物品在所有用户中得分普遍偏高。引入用户偏置与物品偏置即可刻画这类效应",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/mf.html"
+                  }
+                },
+                {
+                  "id": "ml-07-05-05",
+                  "type": "s",
+                  "prompt": "按表，Alice 对 Cute puppies of love 那一格是什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 33页",
+                    "评分矩阵与协同过滤",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "Alice 列的两个 0 分在 Nonstop car chases 和 Swords vs. karate 两行，是已收到的评分；问号不是 0 分，把问号当 0 会把“没看过”误写成“打了最低分”。",
+                  "version": 1,
+                  "options": [
+                    "0 分",
+                    "问号，表示还没观察到评分",
+                    "5 分"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "电影",
+                      "Alice",
+                      "Bob",
+                      "Carol",
+                      "Dave"
+                    ],
+                    "rows": [
+                      [
+                        "Love at last",
+                        5,
+                        5,
+                        0,
+                        0
+                      ],
+                      [
+                        "Romance forever",
+                        5,
+                        "?",
+                        "?",
+                        0
+                      ],
+                      [
+                        "Cute puppies of love",
+                        "?",
+                        4,
+                        0,
+                        "?"
+                      ],
+                      [
+                        "Nonstop car chases",
+                        0,
+                        0,
+                        5,
+                        4
+                      ],
+                      [
+                        "Swords vs. karate",
+                        0,
+                        0,
+                        5,
+                        "?"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-05-06",
+                  "type": "s",
+                  "prompt": "按表，Alice 的三格里哪几格进入拟合？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 34页",
+                    "评分矩阵与协同过滤",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "掩码为 1 的两格进入拟合，未知的格可以预测但不能算误差。真正的 0 分只要已观察，就正常进入误差。",
+                  "version": 1,
+                  "options": [
+                    "三格都进入",
+                    "Love at last 和 Nonstop car chases",
+                    "只有 Love at last"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "电影",
+                      "Alice 评分",
+                      "观测掩码"
+                    ],
+                    "rows": [
+                      [
+                        "Love at last",
+                        5,
+                        1
+                      ],
+                      [
+                        "Cute puppies of love",
+                        "未知",
+                        0
+                      ],
+                      [
+                        "Nonstop car chases",
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-05-07",
+                  "type": "n",
+                  "prompt": "Alice 的爱情权重为 5，动作权重和偏置为 0。影片的爱情属性 0.99、动作 0，预测分是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 35页",
+                    "评分矩阵与协同过滤",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "预测 = 5 × 0.99 + 0 × 0 + 0 = 4.95 分。同一组权重用在爱情属性 0.90 的第一部上得到 4.5。",
+                  "version": 1,
+                  "answer": 4.95,
+                  "verification": "5*0.99+0*0+0"
+                },
+                {
+                  "id": "ml-07-05-08",
+                  "type": "s",
+                  "prompt": "一条已评分记录产生误差后，这次更新会改动谁？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-05",
+                  "source": [
+                    "教师PPT 第07章 36页",
+                    "评分矩阵与协同过滤",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "联合学习时，同一个已评分格的误差同时为两侧提供信息。掩码为零的格没有训练误差，不进入求和。",
+                  "version": 1,
+                  "options": [
+                    "只改用户权重",
+                    "用户权重和影片向量两侧",
+                    "只改影片向量"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-07-06",
+              "title": "二元反馈、居中与冷启动",
+              "pages": "37–43",
+              "lesson": "曝光之后的点击与否才记成 1 或 0，没展示的保持未知。新用户没有记录时，先把每部影片的评分减去行均值，再给新用户预测 0，加回均值。评价要用时间切分：今天的预测只能和后来收到的评分比。",
+              "topic": "二元反馈与冷启动",
+              "questions": [
+                {
+                  "id": "ml-07-06-01",
+                  "type": "s",
+                  "prompt": "隐式反馈记录的是曝光、点击、购买、完整观看这类行为，而不是用户主动给出的分数。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 38页",
+                    "二元反馈与冷启动",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "显式反馈是星级评分这类主动评价；隐式反馈只看用户看没看、点没点。二元反馈把展示后的动作编码成 1 或 0。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《推荐系统概述》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html",
+                    "original": "隐式反馈（implicit feedback）记录曝光、点击、购买或完整观看等行为",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "隐式反馈（implicit feedback）记录曝光、点击、购买或完整观看等行为",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html"
+                  }
+                },
+                {
+                  "id": "ml-07-06-02",
+                  "type": "s",
+                  "prompt": "没被观测到的用户—影片配对，不一定是不喜欢，也可能只是没有曝光。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 38页",
+                    "二元反馈与冷启动",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "用户看不到的内容，日志无从知道其偏好。若把未展示全作负例，下一轮可能倾向重复旧的曝光。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《推荐系统中的个性化排序》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/ranking.html",
+                    "original": "观测到的点击或购买是交互证据，但未观测到的配对既可能代表不喜欢，也可能只是缺乏曝光或尚未发生的未来交互。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "观测到的点击或购买是交互证据，但未观测到的配对既可能代表不喜欢，也可能只是缺乏曝光或尚未发生的未来交互。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/ranking.html"
+                  }
+                },
+                {
+                  "id": "ml-07-06-03",
+                  "type": "s",
+                  "prompt": "点击率预测是以已发生的曝光为条件、预测是否点击的二元概率任务。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 38页",
+                    "二元反馈与冷启动",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "一次曝光是一条样本，标签记录有没有点击。S 形函数把模型分数转换成点击概率的估计。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《富含特征的推荐系统》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/ctr.html",
+                    "original": "点击率预测是以已观测曝光及其用户、物品和上下文特征为条件的二元概率预测任务。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "点击率预测是以已观测曝光及其用户、物品和上下文特征为条件的二元概率预测任务。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/ctr.html"
+                  }
+                },
+                {
+                  "id": "ml-07-06-04",
+                  "type": "s",
+                  "prompt": "冷启动评估会留出训练时没见过的用户或物品，因此要借助属性等信息为新对象打分。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 42页",
+                    "二元反馈与冷启动",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "新用户缺历史时可回到影片均值；新影片缺评分时可先用类型、年份等内容。两类冷启动的解法不同。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《推荐系统概述》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html",
+                    "original": "冷启动（cold-start）协议则留出未见过的用户、物品或二者兼有，因而需要借助属性或其他机制为新标识符打分",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "冷启动（cold-start）协议则留出未见过的用户、物品或二者兼有，因而需要借助属性或其他机制为新标识符打分",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html"
+                  }
+                },
+                {
+                  "id": "ml-07-06-05",
+                  "type": "s",
+                  "prompt": "序列感知模式把每位用户最近一次交互留作测试，其余按时间排序用于训练。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 41页",
+                    "二元反馈与冷启动",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "这是按时间切分。今天的预测只能和后来收到的评分比；把明天的评分放进今天的均值，就用到了未来信息。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《MovieLens 数据集》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/movielens.html",
+                    "original": "在 seq-aware（序列感知）模式下，每位用户最近一次交互被留作测试，其余较早交互按时间排序用于训练。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "在 seq-aware（序列感知）模式下，每位用户最近一次交互被留作测试，其余较早交互按时间排序用于训练。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/movielens.html"
+                  }
+                },
+                {
+                  "id": "ml-07-06-06",
+                  "type": "n",
+                  "prompt": "第一部电影已评分是 5、5、0、0，Eve 那格是问号。这部影片的行均值是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 39页",
+                    "二元反馈与冷启动",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "只数已评分的 4 格：(5 + 5 + 0 + 0) ÷ 4 = 2.5。两个零分都计入人次，Eve 的问号不算。",
+                  "version": 1,
+                  "answer": 2.5,
+                  "verification": "(5+5+0+0)/4"
+                },
+                {
+                  "id": "ml-07-06-07",
+                  "type": "n",
+                  "prompt": "Nonstop car chases 一行，Alice 至 Dave 的评分是 0、0、5、4。这部影片的行均值是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 40页",
+                    "二元反馈与冷启动",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "(0 + 0 + 5 + 4) ÷ 4 = 2.25。四个已评分格进入平均，Eve 的问号不进分母。",
+                  "version": 1,
+                  "answer": 2.25,
+                  "verification": "(0+0+5+4)/4"
+                },
+                {
+                  "id": "ml-07-06-08",
+                  "type": "n",
+                  "prompt": "上一题的行均值是 2.25。Carol 给了 5 分，她的居中分是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-06",
+                  "source": [
+                    "教师PPT 第07章 40页",
+                    "二元反馈与冷启动",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "居中分 = 评分 − 行均值 = 5 − 2.25 = 2.75。Eve 在居中尺度上的估计为 0，加回均值 2.25 就是她的恢复分。",
+                  "version": 1,
+                  "answer": 2.75,
+                  "verification": "5-2.25"
+                }
+              ]
+            },
+            {
+              "id": "ml-07-07",
+              "title": "双塔推荐：候选检索与排序",
+              "pages": "44–50",
+              "lesson": "片库很大时先检索候选、去重去已看，再排序。双塔分别编码用户和影片，两侧输出同维向量后做点积得到匹配分。影片向量可以离线算好。没入围的影片排序再准也推荐不出来，检索质量用候选召回率核对。",
+              "topic": "双塔推荐与候选检索",
+              "questions": [
+                {
+                  "id": "ml-07-07-01",
+                  "type": "s",
+                  "prompt": "推荐模型给候选集中的物品打分，所得分数用来对候选排序。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 45页",
+                    "双塔推荐与候选检索",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "双塔输出向量的点积就是匹配分。分数本身不是推荐名单，还要经过候选检索和排序。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《推荐系统概述》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html",
+                    "original": "用户、物品及可选的上下文信息共同输入打分模型；所得分数对候选集排序，而随后产生的交互又成为后续的新观测数据。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "用户、物品及可选的上下文信息共同输入打分模型；所得分数对候选集排序，而随后产生的交互又成为后续的新观测数据。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html"
+                  }
+                },
+                {
+                  "id": "ml-07-07-02",
+                  "type": "s",
+                  "prompt": "系统无法直接观测用户的真实偏好，只能看到由偏好、曝光机会和情境共同产生的行为。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 50页",
+                    "双塔推荐与候选检索",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "下一批点击或评分只能从已经发生的展示中观察。比较策略时要同时记录曝光和后续结果。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《推荐系统概述》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html",
+                    "original": "系统无法直接观测用户的真实偏好，只能看到由偏好、曝光机会、界面设计与具体情境共同作用所产生的行为。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "系统无法直接观测用户的真实偏好，只能看到由偏好、曝光机会、界面设计与具体情境共同作用所产生的行为。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html"
+                  }
+                },
+                {
+                  "id": "ml-07-07-03",
+                  "type": "s",
+                  "prompt": "展示决定会影响之后收集到的反馈，这种反馈闭环让推荐不同于样本独立采样的监督学习数据集。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 50页",
+                    "双塔推荐与候选检索",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "今天的展示决策会改变明天能收集到的反馈。评估时要问：这些评分是在哪些展示下被观察到的。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《推荐系统概述》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html",
+                    "original": "正是这一反馈闭环，使推荐系统区别于样本独立于模型采样的常规监督学习数据集。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "正是这一反馈闭环，使推荐系统区别于样本独立于模型采样的常规监督学习数据集。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/recsys-intro.html"
+                  }
+                },
+                {
+                  "id": "ml-07-07-04",
+                  "type": "s",
+                  "prompt": "点击率预测里，一个样本对应一次曝光：系统在某个情境下向一位用户展示了一个物品。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 50页",
+                    "双塔推荐与候选检索",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "先有展示，才谈得上点没点。未展示的条目没有反馈，所以比较策略时要同时记录曝光和后续结果。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《富含特征的推荐系统》",
+                    "url": "https://zh.d2l.ai/chapter_recommender-systems/ctr.html",
+                    "original": "在点击率（click-through rate，CTR）预测任务中，单个样本是一次曝光（impression）：系统在特定上下文中向某位用户展示了一个物品。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "在点击率（click-through rate，CTR）预测任务中，单个样本是一次曝光（impression）：系统在特定上下文中向某位用户展示了一个物品。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_recommender-systems/ctr.html"
+                  }
+                },
+                {
+                  "id": "ml-07-07-05",
+                  "type": "s",
+                  "prompt": "双塔的两侧输入不同，为什么输出必须同维？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 45页",
+                    "双塔推荐与候选检索",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "匹配分是用户向量与影片向量的点积，点积要求两个向量同维。上塔编码用户，下塔编码影片。",
+                  "version": 1,
+                  "options": [
+                    "为了让两塔一样深",
+                    "才能按对应分量做点积",
+                    "为了节省计算"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-07-07-06",
+                  "type": "s",
+                  "prompt": "按表，Alice 只看过 A。按爱情属性从高到低，排第一的是哪部？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 48页",
+                    "双塔推荐与候选检索",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "先去掉已看过的 A，剩下 B、C、D 按爱情属性排序：B 1.00 最高。若系统没找到 B，第一名会变成 C，这时要先查检索阶段。",
+                  "version": 1,
+                  "options": [
+                    "C：Cute puppies of love",
+                    "A：Love at last",
+                    "B：Romance forever"
+                  ],
+                  "answer": 2,
+                  "table": {
+                    "head": [
+                      "代号",
+                      "电影",
+                      "爱情属性"
+                    ],
+                    "rows": [
+                      [
+                        "A",
+                        "Love at last",
+                        0.9
+                      ],
+                      [
+                        "B",
+                        "Romance forever",
+                        1.0
+                      ],
+                      [
+                        "C",
+                        "Cute puppies of love",
+                        0.99
+                      ],
+                      [
+                        "D",
+                        "Nonstop car chases",
+                        0.1
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-07-07",
+                  "type": "n",
+                  "prompt": "已知相关影片是 B 和 C，检索只找回了 C。候选召回率是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 49页",
+                    "双塔推荐与候选检索",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "候选召回率 = 找回的相关项 ÷ 全部相关项 = 1 ÷ 2 = 0.5。改排序分找不回 B，检索质量要从候选集合核对。",
+                  "version": 1,
+                  "answer": 0.5,
+                  "verification": "1/2"
+                },
+                {
+                  "id": "ml-07-07-08",
+                  "type": "n",
+                  "prompt": "按表，三路候选合并前最多有多少条（未去重）？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-07",
+                  "source": [
+                    "教师PPT 第07章 47页",
+                    "双塔推荐与候选检索",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "10 × 10 + 3 × 10 + 20 = 150 条。合并后还要去重、去掉已看，只保留有资格的条目再打分。",
+                  "version": 1,
+                  "answer": 150.0,
+                  "verification": "10*10+3*10+20",
+                  "table": {
+                    "head": [
+                      "来源",
+                      "保留规则"
+                    ],
+                    "rows": [
+                      [
+                        "最近看过的 10 部电影",
+                        "每部取 10 部相似电影"
+                      ],
+                      [
+                        "最常看的类型",
+                        "3 类，每类取前 10 部"
+                      ],
+                      [
+                        "本国热门",
+                        "取前 20 部"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ml-07-08",
+              "title": "主成分：投影、重构与残差",
+              "pages": "51–59",
+              "lesson": "主成分分析不用标签，先对训练数据居中，再找坐标方差最大的方向作为第一主轴。投影只保留沿主轴的位置，丢掉垂直方向的差异。逆变换回到原来的列数，但保留的成分少时重构有残差，残差平方的平均衡量丢了多少。",
+              "topic": "主成分分析与重构误差",
+              "questions": [
+                {
+                  "id": "ml-07-08-01",
+                  "type": "s",
+                  "prompt": "主成分分析是一种无监督方法：只使用特征，没有目标变量。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 52页",
+                    "主成分分析与重构误差",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "PCA 先看训练观测自身的变化，不预测任何一列。双塔的方向由评分监督学出来，两者不同。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《PCA 的几何直觉》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb",
+                    "original": "Principal Component Analysis (PCA) is a dimensionality reduction technique. It is an unsupervised learning method, i.e. it works with features only but there is **no target variable**.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Principal Component Analysis (PCA) is a dimensionality reduction technique. It is an unsupervised learning method, i.e. it works with features only but there is **no target variable**.",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-08-02",
+                  "type": "s",
+                  "prompt": "第一主成分是数据变化最大的方向。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 52页",
+                    "主成分分析与重构误差",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "各样本减去训练均值后，第一主轴取使轴坐标方差最大的单位方向，保留最大的总体变化。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《PCA 的几何直觉》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb",
+                    "original": "The first PC is the direction along which our data varies the most.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "The first PC is the direction along which our data varies the most.",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-08-03",
+                  "type": "s",
+                  "prompt": "PCA 让每个点到主轴的垂直距离最小，两个特征被对称对待，不分预测量和目标。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 54页",
+                    "主成分分析与重构误差",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "线性回归最小化竖直方向的残差，有预测量和目标之分；PCA 比较的是观测和轴上垂足的距离。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《PCA 的几何直觉》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb",
+                    "original": "PCA minimises the perpendicular distance from each point to the line. It treats both features symmetrically, with no notion of predictor/target.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "PCA minimises the perpendicular distance from each point to the line. It treats both features symmetrically, with no notion of predictor/target.",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-08-04",
+                  "type": "s",
+                  "prompt": "保留的成分少于原特征个数时会丢失信息：重构后的点全落在一条线上，垂直方向的方差丢了。",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 56–57页",
+                    "主成分分析与重构误差",
+                    "据INRIA scikit-learn 在线课程课文编写（CC BY 4.0）"
+                  ],
+                  "explanation": "保留一轴时，六行两列压成六行一列，逆变换回到两列，但重构点都落在主轴上。保留两轴才能还原原六点。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "SKL",
+                    "name": "INRIA scikit-learn 在线课程",
+                    "licence": "CC BY 4.0",
+                    "item": "课文《PCA 的几何直觉》",
+                    "url": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb",
+                    "original": "The reconstructed points all lie on a line, that is, we have lost the variance perpendicular to it, but retained the main pattern.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "The reconstructed points all lie on a line, that is, we have lost the variance perpendicular to it, but retained the main pattern.",
+                    "basisUrl": "https://github.com/inria/scikit-learn-mooc/blob/main/notebooks/dimred_intuitions.ipynb"
+                  }
+                },
+                {
+                  "id": "ml-07-08-05",
+                  "type": "n",
+                  "prompt": "观测 x = (2, 3)，主轴方向 u ≈ (0.71, 0.71)。它在轴上的坐标 z 是多少？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 54–55页",
+                    "主成分分析与重构误差",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "z = 2 × 0.71 + 3 × 0.71 = 1.42 + 2.13 = 3.55。它只给出轴上的位置，没有记住红叉偏离蓝轴多少。",
+                  "version": 1,
+                  "answer": 3.55,
+                  "verification": "2*0.71+3*0.71"
+                },
+                {
+                  "id": "ml-07-08-06",
+                  "type": "s",
+                  "prompt": "用 z = 3.55 沿主轴重构后，原观测减重构点得到的残差代表什么？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 56页",
+                    "主成分分析与重构误差",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "残差从垂足指向原观测，是垂直于主轴、被舍掉的那部分差异。方向用了近似值，不保证完全垂直。",
+                  "version": 1,
+                  "options": [
+                    "训练均值的位置",
+                    "样本的个数",
+                    "主轴没有保住的差异"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-07-08-07",
+                  "type": "s",
+                  "prompt": "按表，只保留 1 个成分时，坐标表是几行几列？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 57页",
+                    "主成分分析与重构误差",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "六个二维观测保留一轴，得到 6 行 1 列；保留两轴是 6 行 2 列。逆变换都回到两列，但保留的信息不同。",
+                  "version": 1,
+                  "options": [
+                    "6 行 2 列",
+                    "6 行 1 列",
+                    "1 行 6 列"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "保留成分",
+                      "变换后坐标",
+                      "逆变换后"
+                    ],
+                    "rows": [
+                      [
+                        1,
+                        "6 行 1 列",
+                        "6 行 2 列"
+                      ],
+                      [
+                        2,
+                        "6 行 2 列",
+                        "6 行 2 列"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-07-08-08",
+                  "type": "s",
+                  "prompt": "按表，只比告警总数（A 69、B 22）就说 B 更保守，哪里不妥？",
+                  "chapter": "07",
+                  "course": "ml",
+                  "unit": "ml-07-08",
+                  "source": [
+                    "教师PPT 第07章 58页",
+                    "主成分分析与重构误差",
+                    "本章专业实践验证结果"
+                  ],
+                  "explanation": "A 的验证分母是 1381 小时，B 是 453 小时，告警率都约 5%。课件提醒先找出各方案实际参与验证的小时数。",
+                  "version": 1,
+                  "options": [
+                    "告警总数越少越好",
+                    "B 的拟合小时更多",
+                    "两方案的验证分母不同，应比告警率"
+                  ],
+                  "answer": 2,
+                  "table": {
+                    "head": [
+                      "方案",
+                      "拟合小时",
+                      "验证小时",
+                      "告警"
+                    ],
+                    "rows": [
+                      [
+                        "A 全工况",
+                        4910,
+                        1381,
+                        69
+                      ],
+                      [
+                        "B 强日光",
+                        2793,
+                        453,
+                        22
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "enabled": true
         },
         {
           "id": "08",
           "title": "强化学习与序贯决策",
-          "units": [],
-          "enabled": false
+          "units": [
+            {
+              "id": "ml-08-01",
+              "title": "火星车：状态、动作与奖励",
+              "pages": "4–9",
+              "lesson": "序贯决策里，智能体读到当前状态后选择动作，环境返回奖励和后继状态。一步的得分叫奖励，一条轨迹上的奖励按时间顺序排好。火星车从 4 号出发，每步按出发格记分：中间格 0 分，1 号 100 分，6 号 40 分。",
+              "topic": "状态、动作、奖励与轨迹",
+              "questions": [
+                {
+                  "id": "ml-08-01-01",
+                  "type": "s",
+                  "prompt": "什么是强化学习？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 5页",
+                    "状态、动作、奖励与轨迹",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "强化学习让智能体在环境里反复试验，从奖励里找出最好的行为。火星车没有每一步的标准答案，靠走到格子上的得分来评价走法。",
+                  "version": 1,
+                  "options": [
+                    "反复教某件事，直到学会为止",
+                    "通过大量实验弄清智能体在环境中最佳行为的学习方法",
+                    "理解怎样同时运行多个实验"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 1 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What is reinforcement learning?",
+                    "options": [
+                      "teaching someone something over and over again until they understand",
+                      "a learning technique that deciphers the optimal behavior of an agent in some environment by running many experiments",
+                      "understanding how to run multiple experiments at once"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-01-02",
+                  "type": "s",
+                  "prompt": "状态是对环境的完整描述；观测只是对状态的部分描述，可能遗漏信息。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 6页",
+                    "状态、动作、奖励与轨迹",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "两者不是一回事。只记位置、不记速度就是描述不完整：同样的刹车动作可能产生不同结果。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 1 章习题 状态与观测",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter1/chapter1_questions&keywords",
+                    "original": "状态是对环境的完整描述，不会隐藏环境信息。观测是对状态的部分描述，可能会遗漏一些信息。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "状态是对环境的完整描述，不会隐藏环境信息。观测是对状态的部分描述，可能会遗漏一些信息。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter1/chapter1_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-01-03",
+                  "type": "s",
+                  "prompt": "奖励函数为环境的每个状态返回一个分数。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 7页",
+                    "状态、动作、奖励与轨迹",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "火星车的奖励表正是给每个格子一个分数：中间格 0，1 号 100，6 号 40。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 1 课前测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "A reward function returns a score for each state of an environment.",
+                    "options": [
+                      "true",
+                      "false"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-01-04",
+                  "type": "s",
+                  "prompt": "强化学习的训练算法靠什么知道自己做得好不好？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 5、7页",
+                    "状态、动作、奖励与轨迹",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "没有标准答案可对，算法只能看奖励。火星车每走一步读到的分数，就是这种反馈。",
+                  "version": 1,
+                  "options": [
+                    "看准确率高不高",
+                    "看困惑度这个指标",
+                    "用奖励函数"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 22E Reinforcement Learning 课后测验第 1 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "How does RL training algorithm knows how well it did?",
+                    "options": [
+                      "It achieves high accuracy",
+                      "Using perplexity metric",
+                      "Using reward function"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-01-05",
+                  "type": "s",
+                  "prompt": "强化学习让智能体通过试错与环境交互，并把奖励（正或负）当作唯一的反馈。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 5页",
+                    "状态、动作、奖励与轨迹",
+                    "据Hugging Face 深度强化学习课程课文编写（Apache-2.0）"
+                  ],
+                  "explanation": "试错加奖励，就是强化学习的反馈方式：智能体从环境学习，每一步只收到奖励，没有正确答案。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 1 测验第 1 题（解答）",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit1/quiz",
+                    "original": "Reinforcement learning is a framework for solving control tasks (also called decision problems) by building agents that learn from the environment by interacting with it through trial and error and receiving rewards (positive or negative) as unique feedback.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "Reinforcement learning is a framework for solving control tasks (also called decision problems) by building agents that learn from the environment by interacting with it through trial and error and receiving rewards (positive or negative) as unique feedback.",
+                    "basisZh": "强化学习是解决控制任务（也叫决策问题）的框架：让智能体通过试错与环境交互来学习，并把奖励（正或负）作为唯一的反馈。",
+                    "basisUrl": "https://huggingface.co/learn/deep-rl-course/unit1/quiz"
+                  }
+                },
+                {
+                  "id": "ml-08-01-06",
+                  "type": "s",
+                  "prompt": "一步交互的正确顺序是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 5页",
+                    "状态、动作、奖励与轨迹",
+                    "译自Hugging Face 深度强化学习课程（Apache-2.0）"
+                  ],
+                  "explanation": "每一步：智能体先收到状态 s0，据此采取动作 a0，环境进入新状态 s1，再给出奖励 r1。",
+                  "version": 1,
+                  "options": [
+                    "动作 a0、动作 a0、状态 s0、状态 s1、奖励 r1",
+                    "状态 s0、状态 s0、动作 a0、新状态 s1、奖励 r1",
+                    "状态 s0、状态 s0、动作 a0、状态 s1、动作 a1"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 1 测验第 2 题",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit1/quiz",
+                    "original": "At every step: Our Agent receives ______ from the environment. Based on that ______ the Agent takes an ______. The Environment goes to a ______. The Environment gives a ______ to the Agent.",
+                    "options": [
+                      "an action a0, action a0, state s0, state s1, reward r1",
+                      "state s0, state s0, action a0, new state s1, reward r1",
+                      "a state s0, state s0, action a0, state s1, action a1"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-01-07",
+                  "type": "s",
+                  "prompt": "按表，火星车从 4 号出发，第一次决策有几个合法动作？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 7页",
+                    "状态、动作、奖励与轨迹",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "4 号左右各有一格，所以有两个合法动作。1 号和 6 号是终点，到了就结束，不再有动作。",
+                  "version": 1,
+                  "options": [
+                    "1 个：只能向左",
+                    "2 个：向左或向右",
+                    "4 个：每格都能去"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "状态",
+                      "奖励（分）",
+                      "到达后"
+                    ],
+                    "rows": [
+                      [
+                        1,
+                        100,
+                        "回合结束"
+                      ],
+                      [
+                        2,
+                        0,
+                        "继续"
+                      ],
+                      [
+                        3,
+                        0,
+                        "继续"
+                      ],
+                      [
+                        4,
+                        0,
+                        "继续"
+                      ],
+                      [
+                        5,
+                        0,
+                        "继续"
+                      ],
+                      [
+                        6,
+                        40,
+                        "回合结束"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-01-08",
+                  "type": "n",
+                  "prompt": "沿 4 → 3 → 2 → 1 连续左行，到 1 号后回合结束。这条轨迹一共读到多少分？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-01",
+                  "source": [
+                    "教师PPT 第08章 8–9页",
+                    "状态、动作、奖励与轨迹",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "出发格 4 号读 0 分，之后 3 号、2 号各读 0 分，到 1 号读 100 分后停止，合计 100 分。",
+                  "version": 1,
+                  "answer": 100.0,
+                  "verification": "0+0+0+100"
+                }
+              ]
+            },
+            {
+              "id": "ml-08-02",
+              "title": "折扣回报与状态到动作的策略",
+              "pages": "10–17",
+              "lesson": "折扣回报把一条轨迹上的奖励按等待步数加权再求和：G = R₁ + γR₂ + γ²R₃ + …。折扣越小，晚到的奖励越不值钱。同一策略在不同状态可以给出不同方向；策略是从状态到动作的映射，一条轨迹只显示它实际经过的状态。",
+              "topic": "折扣回报与策略",
+              "questions": [
+                {
+                  "id": "ml-08-02-01",
+                  "type": "m",
+                  "prompt": "强化学习的任务有哪两类？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 7、9页",
+                    "折扣回报与策略",
+                    "译自Hugging Face 深度强化学习课程（Apache-2.0）"
+                  ],
+                  "explanation": "回合式任务有起点和终点，火星车走到端点就是一局；持续式任务没有终止状态，要一直交互。",
+                  "version": 1,
+                  "options": [
+                    "回合式任务",
+                    "递归任务",
+                    "对抗任务",
+                    "持续式任务"
+                  ],
+                  "answer": [
+                    0,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 1 测验第 4 题",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit1/quiz",
+                    "original": "A task is an instance of a Reinforcement Learning problem. What are the two types of tasks?",
+                    "options": [
+                      "Episodic",
+                      "Recursive",
+                      "Adversarial",
+                      "Continuing"
+                    ],
+                    "key": "AD",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-02-02",
+                  "type": "n",
+                  "prompt": "沿左行轨迹 4 → 3 → 2 → 1，折扣 0.9。折扣回报 G 是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 10–11页",
+                    "折扣回报与策略",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "G = 0 + 0.9 × 0 + 0.9² × 0 + 0.9³ × 100 = 0.729 × 100 = 72.9。终点在第三次移动后到达，指数是 3。",
+                  "version": 1,
+                  "answer": 72.9,
+                  "verification": "0.9**3*100"
+                },
+                {
+                  "id": "ml-08-02-03",
+                  "type": "n",
+                  "prompt": "同一条左行轨迹，折扣改成 0.5。折扣回报 G 是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 12页",
+                    "折扣回报与策略",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "G = 0.5³ × 100 = 0.125 × 100 = 12.5。车没有多走，也没少得分，只是晚到的奖励被折得更低。",
+                  "version": 1,
+                  "answer": 12.5,
+                  "verification": "0.5**3*100"
+                },
+                {
+                  "id": "ml-08-02-04",
+                  "type": "s",
+                  "prompt": "按表，从 5 号出发应该选哪个方向？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 13–14页",
+                    "折扣回报与策略",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "从 5 号右行一步就到 6 号，回报 0.5 × 40 = 20；左行要等四步，只有 6.25。从 4 号出发则相反，左行 12.5 更高。",
+                  "version": 1,
+                  "options": [
+                    "向右",
+                    "向左",
+                    "两个方向一样好"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "起点",
+                      "首步",
+                      "要等几步",
+                      "回报"
+                    ],
+                    "rows": [
+                      [
+                        4,
+                        "左",
+                        3,
+                        12.5
+                      ],
+                      [
+                        4,
+                        "右",
+                        2,
+                        10
+                      ],
+                      [
+                        5,
+                        "左",
+                        4,
+                        6.25
+                      ],
+                      [
+                        5,
+                        "右",
+                        1,
+                        20
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-02-05",
+                  "type": "s",
+                  "prompt": "什么是策略？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 15页",
+                    "折扣回报与策略",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "策略就是“状态 → 动作”的规则：4 号向左，5 号向右。完整的策略还要覆盖 2 号和 3 号。",
+                  "version": 1,
+                  "options": [
+                    "在任意给定状态下返回动作的函数",
+                    "告诉你能不能退货的文件",
+                    "用于随机目的的函数"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 1 课前测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What is a policy?",
+                    "options": [
+                      "a function that returns the action at any given state",
+                      "a document that tells you whether or not you can return an item",
+                      "a function that is used for a random purpose"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-02-06",
+                  "type": "s",
+                  "prompt": "为什么要给晚到的奖励打折？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 10、12页",
+                    "折扣回报与策略",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "折扣给第 t 步的奖励乘上权重 γᵗ，越晚权重越小。100 分等三步才拿到，折扣 0.5 时只值 12.5。",
+                  "version": 1,
+                  "options": [
+                    "眼前的奖励通常比日后同样的奖励更有价值",
+                    "晚到的奖励数值一定更大",
+                    "打折以后计算更快"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《马尔可夫决策过程》",
+                    "url": "https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html",
+                    "original": "此外，眼前的奖励通常也比日后同样的奖励更有价值。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "此外，眼前的奖励通常也比日后同样的奖励更有价值。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html"
+                  }
+                },
+                {
+                  "id": "ml-08-02-07",
+                  "type": "s",
+                  "prompt": "折扣因子设为 0 时，回报里算哪些奖励？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 10页",
+                    "折扣回报与策略",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "折扣为 0 时未来的权重全是 0，只看眼前；设为 1 则不打折，未来与当前同样重要。",
+                  "version": 1,
+                  "options": [
+                    "只算当前这一步的奖励",
+                    "只算最后一步的奖励",
+                    "所有奖励都算，不打折"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 2 章习题 折扣因子",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords",
+                    "original": "还有，在有些时候，折扣因子也可以设为0。当它被设为0后，我们就只关注它当前的奖励。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "还有，在有些时候，折扣因子也可以设为0。当它被设为0后，我们就只关注它当前的奖励。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-02-08",
+                  "type": "s",
+                  "prompt": "只观察到一条 5 → 6 的轨迹。两条策略在 5 号都选右，在 4 号分别选左和选右。凭这条记录能区分它们吗？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-02",
+                  "source": [
+                    "教师PPT 第08章 16页",
+                    "折扣回报与策略",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "一条轨迹只显示实际经过的状态上的动作。4 号没被访问，它在两条策略下的规定就没被检验到。",
+                  "version": 1,
+                  "options": [
+                    "能，4 号一定选右",
+                    "不能，4 号没有出现在这条轨迹里",
+                    "能，4 号一定选左"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-08-03",
+              "title": "动作价值、贝尔曼与最优方向",
+              "pages": "18–23",
+              "lesson": "动作价值回答：在这个状态先走这一步、之后按规定走，能得多少期望回报。贝尔曼方程把它拆成当前奖励和折扣后的后继价值。六格火星车用 0.5 折扣填出动作价值表，每个状态比较两个首动作，取较大的方向。",
+              "topic": "动作价值与贝尔曼方程",
+              "questions": [
+                {
+                  "id": "ml-08-03-01",
+                  "type": "s",
+                  "prompt": "动作价值函数（Q 函数）定义的是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 19页",
+                    "动作价值与贝尔曼方程",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "Q 函数要同时给定状态和动作。课件里“4 号先向左”的 12.5 分，就是这样一个期望回报。",
+                  "version": 1,
+                  "options": [
+                    "环境在某一时刻的全部信息",
+                    "每一步实际拿到的即时奖励",
+                    "在某个状态采取某个动作后，有可能得到的回报的期望"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 2 章习题 Q 函数",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords",
+                    "original": "其定义的是某一个状态和某一个动作所对应的有可能得到的回报的期望。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "其定义的是某一个状态和某一个动作所对应的有可能得到的回报的期望。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-03-02",
+                  "type": "s",
+                  "prompt": "什么是 Q 学习？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 21页",
+                    "动作价值与贝尔曼方程",
+                    "译自Hugging Face 深度强化学习课程（Apache-2.0）"
+                  ],
+                  "explanation": "Q 学习是训练 Q 函数的算法，不是函数本身，也不是那张表。火星车的动作价值表是它要填出来的结果。",
+                  "version": 1,
+                  "options": [
+                    "用来训练 Q 函数的算法",
+                    "一种价值函数",
+                    "确定某状态下采取某动作的价值的算法",
+                    "一张表"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 2 第二次测验第 1 题",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit2/quiz2",
+                    "original": "What is Q-Learning?",
+                    "options": [
+                      "The algorithm we use to train our Q-function",
+                      "A value function",
+                      "An algorithm that determines the value of being at a particular state and taking a specific action at that state",
+                      "A table"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-03-03",
+                  "type": "s",
+                  "prompt": "用字典保存 Q 表时，键和值各是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 21页",
+                    "动作价值与贝尔曼方程",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "Q 表按（状态，动作）查估值：4 号向左是一个键，4 号向右是另一个键。",
+                  "version": 1,
+                  "options": [
+                    "（状态, 动作）作键，Q 表条目作值",
+                    "状态作键，动作作值",
+                    "qvalues 函数的值作键，动作作值"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 2 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What pair did we use as the dictionary key-value?",
+                    "options": [
+                      "(state, action) as the key, Q-Table entry as the value",
+                      "state as the key, action as the value",
+                      "the value of the qvalues function as the key, action as the value"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-03-04",
+                  "type": "s",
+                  "prompt": "贝尔曼方程表示：当前状态的价值可以由下一个状态的价值计算出来。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 23页",
+                    "动作价值与贝尔曼方程",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "4 号向左的价值 = 这一步的 0 分 + 折扣后的 3 号价值。三号之后的各步已经含在 25 里。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 2 章习题 贝尔曼方程",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords",
+                    "original": "其定义了当前状态与未来状态的迭代关系，表示当前状态的价值函数可以通过下个状态的价值函数来计算。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "其定义了当前状态与未来状态的迭代关系，表示当前状态的价值函数可以通过下个状态的价值函数来计算。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-03-05",
+                  "type": "n",
+                  "prompt": "折扣 0.5。从 3 号先向左到 2 号，之后按最优走。Q(3, 左) 是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 21页",
+                    "动作价值与贝尔曼方程",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "当前奖励 0；到 2 号后的最佳续值是 50，折扣一半是 25。也可以直接算 0.5² × 100 = 25。",
+                  "version": 1,
+                  "answer": 25.0,
+                  "verification": "0+0.5*50"
+                },
+                {
+                  "id": "ml-08-03-06",
+                  "type": "s",
+                  "prompt": "按表，2 号首步向右的价值是 12.5，而不是一直向右的 2.5。原因是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 20–21页",
+                    "动作价值与贝尔曼方程",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "表格只固定第一步。2 号向右到 3 号后，接下来按最优应向左，续值是 25，折扣后为 12.5。",
+                  "version": 1,
+                  "options": [
+                    "首步之后可以重新选方向，回到 3 号后向左更好",
+                    "右端的奖励更高",
+                    "折扣变大了"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "首步",
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "rows": [
+                      [
+                        "向左",
+                        50,
+                        25,
+                        12.5,
+                        6.25
+                      ],
+                      [
+                        "向右",
+                        12.5,
+                        6.25,
+                        10,
+                        20
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-03-07",
+                  "type": "n",
+                  "prompt": "贝尔曼方程：从 4 号向左，当前奖励 0，折扣 0.5，3 号的最佳续值 25。Q(4, 左) 是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 23页",
+                    "动作价值与贝尔曼方程",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "当前奖励 0 加上折扣后的后继价值 0.5 × 25 = 12.5。三号之后的各步已经含在 25 里，不再重复打折。",
+                  "version": 1,
+                  "answer": 12.5,
+                  "verification": "0+0.5*25"
+                },
+                {
+                  "id": "ml-08-03-08",
+                  "type": "s",
+                  "prompt": "按表，右端奖励从 40 改成 10 后，5 号的最优方向怎样变化？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-03",
+                  "source": [
+                    "教师PPT 第08章 22页",
+                    "动作价值与贝尔曼方程",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "右行只剩 0.5 × 10 = 5，低于向左的 6.25，所以 5 号改选左。最优方向依赖奖励的设计。",
+                  "version": 1,
+                  "options": [
+                    "不变，仍是向右",
+                    "两个方向一样好",
+                    "由右改为左"
+                  ],
+                  "answer": 2,
+                  "table": {
+                    "head": [
+                      "右端奖励",
+                      "5 号向左",
+                      "5 号向右",
+                      "最优方向"
+                    ],
+                    "rows": [
+                      [
+                        40,
+                        6.25,
+                        20,
+                        "向右"
+                      ],
+                      [
+                        10,
+                        6.25,
+                        5,
+                        "向左"
+                      ]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ml-08-04",
+              "title": "随机转移、概率与期望备份",
+              "pages": "24–28",
+              "lesson": "随机转移下，同一状态同一动作不再唯一决定后继，环境给各落点分配条件概率。先对可能的落点取期望，再把后继的期望折扣到当前。概率描述落点的机会，折扣描述未来的价值，两者数值相同也不能互换。",
+              "topic": "随机转移与期望备份",
+              "questions": [
+                {
+                  "id": "ml-08-04-01",
+                  "type": "s",
+                  "prompt": "状态转移概率是条件概率：表示智能体到达某个状态后，到达其他各状态的概率。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 24、26页",
+                    "随机转移与期望备份",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "概率以当前格和已选动作为条件。4 号发出向左指令后，到 3 号 0.9、到 5 号 0.1，就是一组条件概率。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 2 章习题 状态转移矩阵",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords",
+                    "original": "状态转移矩阵类似于条件概率（conditional probability），其表示当智能体到达某状态后，到达其他所有状态的概率。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "状态转移矩阵类似于条件概率（conditional probability），其表示当智能体到达某状态后，到达其他所有状态的概率。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter2/chapter2_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-04-02",
+                  "type": "s",
+                  "prompt": "按表，从 4 号发出向左指令，落到 5 号的概率是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 24页",
+                    "随机转移与期望备份",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "表里向左指令有两支：九成落到 3 号，一成落到 5 号。偏到 5 号仍是同一个向左指令的结果。",
+                  "version": 1,
+                  "options": [
+                    "0.9",
+                    "0.5",
+                    "0.1"
+                  ],
+                  "answer": 2,
+                  "table": {
+                    "head": [
+                      "当前在 4 号的指令",
+                      "落到 3 号",
+                      "落到 5 号"
+                    ],
+                    "rows": [
+                      [
+                        "向左",
+                        0.9,
+                        0.1
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-04-03",
+                  "type": "n",
+                  "prompt": "从 4 号发出向左指令，落到 3 号和 5 号的概率相加是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 26页",
+                    "随机转移与期望备份",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "两个落点涵盖了全部可能，概率之和为 1。如果还可能停在原地，就要再加一列并相应调整。",
+                  "version": 1,
+                  "answer": 1.0,
+                  "verification": "0.9+0.1"
+                },
+                {
+                  "id": "ml-08-04-04",
+                  "type": "n",
+                  "prompt": "常到 3 号（续值 25，概率 0.9），偶尔到 5 号（续值 20，概率 0.1）。按概率加权的期望续值是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 27页",
+                    "随机转移与期望备份",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "0.9 × 25 = 22.5，0.1 × 20 = 2，两支贡献相加为 24.5。它是对随机落点提前作出的平均估值。",
+                  "version": 1,
+                  "answer": 24.5,
+                  "verification": "0.9*25+0.1*20"
+                },
+                {
+                  "id": "ml-08-04-05",
+                  "type": "s",
+                  "prompt": "0.9 这个数描述的是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 25–26页",
+                    "随机转移与期望备份",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "0.9 是在“4 号已发出向左指令”的条件下，落到 3 号的概率。当前动作已经给定，它不是选左的概率。",
+                  "version": 1,
+                  "options": [
+                    "未来奖励的折扣",
+                    "选择向左的概率",
+                    "发出左指令后落到 3 号的机会"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-08-04-06",
+                  "type": "s",
+                  "prompt": "0.5 这个折扣描述的是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 26页",
+                    "随机转移与期望备份",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "折扣是对未来奖励的计价方式，不表示目的地。概率要合为一，折扣不需要。",
+                  "version": 1,
+                  "options": [
+                    "落到某一格的概率",
+                    "后一步的价值按多少计入当前回报",
+                    "环境随机程度"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-08-04-07",
+                  "type": "s",
+                  "prompt": "“期望回报”指的是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 27页",
+                    "随机转移与期望备份",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "期望是多次尝试的平均结果。一次实际转移只落到一格，读到那一格的续值：3 号 25 或 5 号 20，不会正好是 24.5。",
+                  "version": 1,
+                  "options": [
+                    "某一次尝试实际拿到的奖励",
+                    "只算第一步的奖励",
+                    "多次独立尝试平均能收获的结果"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《马尔可夫决策过程》",
+                    "url": "https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html",
+                    "original": "我们最大化这一期望回报，因为它正是多次独立尝试平均能收获的结果。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "我们最大化这一期望回报，因为它正是多次独立尝试平均能收获的结果。",
+                    "basisUrl": "https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html"
+                  }
+                },
+                {
+                  "id": "ml-08-04-08",
+                  "type": "s",
+                  "prompt": "转移核 P(s′ | s, a) 表示什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-04",
+                  "source": [
+                    "教师PPT 第08章 24、26页",
+                    "随机转移与期望备份",
+                    "据《动手学深度学习》课文编写（CC BY-SA 4.0）"
+                  ],
+                  "explanation": "它是以落点为变量的条件概率：火星车在 4 号发出向左指令，到 3 号 0.9、到 5 号 0.1，两支合起来是 1。",
+                  "version": 1,
+                  "options": [
+                    "动作 a 被选中的概率",
+                    "在状态 s 执行动作 a 后到达状态 s′ 的概率",
+                    "从状态 s′ 回到 s 的概率"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "D2L",
+                    "name": "《动手学深度学习》",
+                    "licence": "CC BY-SA 4.0",
+                    "item": "课文《马尔可夫决策过程》",
+                    "url": "https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html",
+                    "original": "即在状态 \\(s\\) 执行动作 \\(a\\) 后到达状态 \\(s'\\) 的概率",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "即在状态 \\(s\\) 执行动作 \\(a\\) 后到达状态 \\(s'\\) 的概率",
+                    "basisUrl": "https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html",
+                    "note": "公式为网页源码写法。"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ml-08-05",
+              "title": "着陆器的状态、动作与奖励",
+              "pages": "29–33",
+              "lesson": "位置和速度可以连续变化，无法把所有状态列成表，只能用向量表示观测、用网络估计价值。着陆器有八项观测：六个连续量和两个腿的接触标记；四种动作是不点火、左、主、右推进器。点火立即扣分，是否值得要看后续回报。",
+              "topic": "连续状态与着陆器",
+              "questions": [
+                {
+                  "id": "ml-08-05-01",
+                  "type": "s",
+                  "prompt": "国际象棋和围棋这类游戏的状态是连续的。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 30页",
+                    "连续状态与着陆器",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "棋盘上的布局只有有限种，是离散状态。着陆器的位置和速度可以连续变化，才是连续状态。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 2 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "Chess and Go are games with continuous states.",
+                    "options": [
+                      "true",
+                      "false"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-05-02",
+                  "type": "s",
+                  "prompt": "强化学习适用于哪些问题？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 30页",
+                    "连续状态与着陆器",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "离散和连续环境都可以：火星车的六个格子是离散状态，着陆器的位置和速度是连续状态。",
+                  "version": 1,
+                  "options": [
+                    "只有离散环境",
+                    "只有连续环境",
+                    "两者都适用"
+                  ],
+                  "answer": 2,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 22E Reinforcement Learning 课后测验第 2 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "Which problem(s) is RL is applicable to?",
+                    "options": [
+                      "With discrete environment",
+                      "With continuous environment",
+                      "Both"
+                    ],
+                    "key": "C",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-05-03",
+                  "type": "s",
+                  "prompt": "为什么不能直接用经典的 Q 学习去玩雅达利游戏？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 29–30页",
+                    "连续状态与着陆器",
+                    "译自Hugging Face 深度强化学习课程（Apache-2.0）"
+                  ],
+                  "explanation": "状态太多时没法逐格填表，只能让网络根据观测来估计价值。着陆器的连续状态也是同样的困难。",
+                  "version": 1,
+                  "options": [
+                    "雅达利环境对 Q 学习来说太快了",
+                    "观测空间很大，建立和更新 Q 表效率太低"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 3 测验第 2 题",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit3/quiz",
+                    "original": "Why can't we use a classical Q-Learning to solve an Atari Game?",
+                    "options": [
+                      "Atari environments are too fast for Q-Learning",
+                      "Atari environments have a big observation space. So creating an updating the Q-Table would not be efficient"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-05-04",
+                  "type": "s",
+                  "prompt": "实际任务的状态数量通常巨大，连续任务还会遇到维度灾难，用表格存价值函数往往不切实际。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 29–30页",
+                    "连续状态与着陆器",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "所以改用与价值函数近似的表示，也就是用网络来估计。课件从这里开始用网络给着陆器的观测估值。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 6 章习题 深度 Q 网络与 Q 学习",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords",
+                    "original": "但是在我们的实际任务中，状态量通常数量巨大，并且在连续任务中会遇到维度灾难等问题，使用真正的价值函数通常是不切实际的，所以使用了与价值函数近似的表示方法。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "但是在我们的实际任务中，状态量通常数量巨大，并且在连续任务中会遇到维度灾难等问题，使用真正的价值函数通常是不切实际的，所以使用了与价值函数近似的表示方法。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-05-05",
+                  "type": "s",
+                  "prompt": "着陆器的八项观测里，哪两项是二值标记？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 32页",
+                    "连续状态与着陆器",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "前六项是连续量：横纵位置、两项速度、倾角和角速度；最后两项是各腿的接触标记，只有接地和不接地两种取值。",
+                  "version": 1,
+                  "options": [
+                    "横纵两个位置",
+                    "左右两条腿是否接地",
+                    "机体倾角和角速度"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-08-05-06",
+                  "type": "s",
+                  "prompt": "两台着陆器高度相同但下降速度不同。只把高度记作状态，有什么问题？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 31页",
+                    "连续状态与着陆器",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "下降速度不同，很短时间后的位置就不同。状态描述要尽量保留预测下一步所需的信息，所以位置和速度要分开记。",
+                  "version": 1,
+                  "options": [
+                    "高度无法测量",
+                    "速度不需要记录",
+                    "它们的后续位置可能不同，状态却写成一样"
+                  ],
+                  "answer": 2
+                },
+                {
+                  "id": "ml-08-05-07",
+                  "type": "s",
+                  "prompt": "按表，着陆器坠毁记多少分？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 33页",
+                    "连续状态与着陆器",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "坠毁是 −100，软着陆是 +100，是两类不同的结束结果。单腿接地 +10，点火还要扣分。",
+                  "version": 1,
+                  "options": [
+                    "−100 分",
+                    "+100 分",
+                    "+10 分"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "着陆情况",
+                      "计分"
+                    ],
+                    "rows": [
+                      [
+                        "到达着陆台",
+                        "100 至 140"
+                      ],
+                      [
+                        "坠毁",
+                        "−100"
+                      ],
+                      [
+                        "软着陆",
+                        "+100"
+                      ],
+                      [
+                        "单腿接地",
+                        "+10"
+                      ],
+                      [
+                        "点火消耗",
+                        "主 −0.3 / 侧 −0.03"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-05-08",
+                  "type": "s",
+                  "prompt": "点主推进器会立即扣分。这是不是意味着永远不要点火？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-05",
+                  "source": [
+                    "教师PPT 第08章 33页",
+                    "连续状态与着陆器",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "一步的扣分和之后的收益方向可能不同。点火也许帮助避免坠毁或实现软着陆，要比较累计回报。",
+                  "version": 1,
+                  "options": [
+                    "是，扣分的动作都不该做",
+                    "是，只在最后一步点火",
+                    "不是，要连同它帮助避免坠毁等后续回报一起比较"
+                  ],
+                  "answer": 2
+                }
+              ]
+            },
+            {
+              "id": "ml-08-06",
+              "title": "动作价值网络与训练目标",
+              "pages": "34–42",
+              "lesson": "深度 Q 网络把观测和动作编码一起输入，输出一个动作价值。非终止状态的训练目标是即时奖励加折扣后的后继最大估值；真实终止时只用奖励。时序差分误差是目标减估计，带符号说明调整方向，平方后只剩大小。",
+              "topic": "深度 Q 网络与训练目标",
+              "questions": [
+                {
+                  "id": "ml-08-06-01",
+                  "type": "m",
+                  "prompt": "蒙特卡洛方法和时序差分方法有什么区别？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 39页",
+                    "深度 Q 网络与训练目标",
+                    "译自Hugging Face 深度强化学习课程（Apache-2.0）"
+                  ],
+                  "explanation": "蒙特卡洛要等一局结束，把奖励加总；时序差分只走一步，就用下一步的估值来更新。着陆器的训练目标用的就是后一种。",
+                  "version": 1,
+                  "options": [
+                    "蒙特卡洛方法用完整的一局来更新价值函数",
+                    "蒙特卡洛方法用一步来更新价值函数",
+                    "时序差分方法用完整的一局来更新价值函数",
+                    "时序差分方法用一步来更新价值函数"
+                  ],
+                  "answer": [
+                    0,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 2 阶段测验第 4 题",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit2/mid-way-quiz",
+                    "original": "What is the difference between Monte Carlo and Temporal Difference learning methods?",
+                    "options": [
+                      "With Monte Carlo methods, we update the value function from a complete episode",
+                      "With Monte Carlo methods, we update the value function from a step",
+                      "With TD learning methods, we update the value function from a complete episode",
+                      "With TD learning methods, we update the value function from a step"
+                    ],
+                    "key": "AD",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-06-02",
+                  "type": "s",
+                  "prompt": "Q 函数只给状态作输入时，输出的仍然是一个标量。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 34、42页",
+                    "深度 Q 网络与训练目标",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "输入状态—动作对，输出是一个标量；只输入状态时，一次输出的是多个价值。课件对比过这两种输出结构。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 6 章习题 6-6 问 动作价值函数与状态价值函数",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords",
+                    "original": "其输入是一个状态-动作对，即在某一具体的状态采取对应的动作 … 仅使用状态表示时，即当Q函数的输入仅是一个状态时，输出就是多个价值。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "其输入是一个状态-动作对，即在某一具体的状态采取对应的动作 … 仅使用状态表示时，即当Q函数的输入仅是一个状态时，输出就是多个价值。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords",
+                    "note": "两句分别摘自该问两条回答的前半句。"
+                  }
+                },
+                {
+                  "id": "ml-08-06-03",
+                  "type": "s",
+                  "prompt": "时序差分方法用下一步的 Q 值来更新当前步的 Q 值。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 39页",
+                    "深度 Q 网络与训练目标",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "不必等一局结束，走到下一步就能更新。课件用后继状态的最佳估值来构造当前这一步的训练目标。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 3 章习题 时序差分方法",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter3/chapter3_questions&keywords",
+                    "original": "一种Q函数（Q值）的更新方式，流程是使用下一步的Q值",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "一种Q函数（Q值）的更新方式，流程是使用下一步的Q值",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter3/chapter3_questions&keywords",
+                    "note": "原句在“下一步的Q值”之后是带下标的公式，这里只摘到公式之前。"
+                  }
+                },
+                {
+                  "id": "ml-08-06-04",
+                  "type": "n",
+                  "prompt": "八项观测加四位动作编码，网络一共有多少项输入？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 34–35页",
+                    "深度 Q 网络与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "八项状态之后接四位独热编码（不点火、左、主、右），一共 12 项输入，输出一个动作价值。",
+                  "version": 1,
+                  "answer": 12.0,
+                  "verification": "8+4"
+                },
+                {
+                  "id": "ml-08-06-05",
+                  "type": "s",
+                  "prompt": "按表的顺序，动作“右推进器”的独热编码是什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 35页",
+                    "深度 Q 网络与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "独热编码只把所选动作那一位写成 1。右推进器是第四位，所以是 0、0、0、1。",
+                  "version": 1,
+                  "options": [
+                    "0、0、0、1",
+                    "0、0、1、0",
+                    "0、1、0、0"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "动作",
+                      "不点火",
+                      "左",
+                      "主",
+                      "右"
+                    ],
+                    "rows": [
+                      [
+                        "不点火",
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        "左",
+                        0,
+                        1,
+                        0,
+                        0
+                      ],
+                      [
+                        "主",
+                        0,
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        "右",
+                        0,
+                        0,
+                        0,
+                        1
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-06-06",
+                  "type": "n",
+                  "prompt": "这一步奖励 2 分，后继四个动作的估值是 6、3、8、5，折扣 0.985。训练目标是多少分？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 39页",
+                    "深度 Q 网络与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "2 + 0.985 × 8 = 9.88。8 分是模型对下一步最佳动作的估计，还没有真正拿到。",
+                  "version": 1,
+                  "answer": 9.88,
+                  "verification": "2+0.985*8"
+                },
+                {
+                  "id": "ml-08-06-07",
+                  "type": "n",
+                  "prompt": "训练目标 9.88 分，当前估计 7.88 分。有符号的时序差分误差是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 40–41页",
+                    "深度 Q 网络与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "目标减估计：9.88 − 7.88 = +2。符号为正，说明这条样本希望把估计调高；平方后是 4，只剩差距的大小。",
+                  "version": 1,
+                  "answer": 2.0,
+                  "verification": "9.88-7.88"
+                },
+                {
+                  "id": "ml-08-06-08",
+                  "type": "s",
+                  "prompt": "记录显示这一步已经真实终止。训练目标还应不应该加后继估值？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-06",
+                  "source": [
+                    "教师PPT 第08章 37页",
+                    "深度 Q 网络与训练目标",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "真实终止后没有后继。终点奖励只记一次，不能把重置后的第一步算进来。",
+                  "version": 1,
+                  "options": [
+                    "应，加上后继最大估值",
+                    "不应，只用这一步的奖励",
+                    "应，加上重置后第一步的估值"
+                  ],
+                  "answer": 1
+                }
+              ]
+            },
+            {
+              "id": "ml-08-07",
+              "title": "探索、经验回放与小批量",
+              "pages": "43–49",
+              "lesson": "模型只能用已经收集的经验训练。探索让没试过的动作也有机会被选中：以概率 ε 随机抽动作，以 1 − ε 利用当前最大估值。回放缓冲区保存转移记录，训练时抽一小批量重复使用。探索改变采到哪些转移，回放决定本轮用哪些记录。",
+              "topic": "探索、经验回放与小批量",
+              "questions": [
+                {
+                  "id": "ml-08-07-01",
+                  "type": "s",
+                  "prompt": "ε 贪婪策略以概率 1 − ε 利用（选估值最高的动作），以概率 ε 探索（随机尝试动作）。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 45–46页",
+                    "探索、经验回放与小批量",
+                    "据Hugging Face 深度强化学习课程课文编写（Apache-2.0）"
+                  ],
+                  "explanation": "两个分支的概率合起来是 1。课件的 0.95 利用、0.05 探索，就是 ε = 0.05 时的安排。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 2 第二次测验第 4 题（解答）",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit2/quiz2",
+                    "original": "With probability 1 — ɛ : we do exploitation (aka our agent selects the action with the highest state-action pair value). … With probability ɛ : we do exploration (trying random action).",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "With probability 1 — ɛ : we do exploitation (aka our agent selects the action with the highest state-action pair value). … With probability ɛ : we do exploration (trying random action).",
+                    "basisZh": "以概率 1 − ε：我们做利用（智能体选择状态—动作对价值最高的动作）。……以概率 ε：我们做探索（尝试随机动作）。",
+                    "basisUrl": "https://huggingface.co/learn/deep-rl-course/unit2/quiz2"
+                  }
+                },
+                {
+                  "id": "ml-08-07-02",
+                  "type": "m",
+                  "prompt": "深度 Q 学习有哪两个阶段？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 47–48页",
+                    "探索、经验回放与小批量",
+                    "译自Hugging Face 深度强化学习课程（Apache-2.0）"
+                  ],
+                  "explanation": "采样是执行动作并把经验存入回放记忆；训练是随机取一小批经验做梯度更新。",
+                  "version": 1,
+                  "options": [
+                    "采样",
+                    "打乱",
+                    "重排",
+                    "训练"
+                  ],
+                  "answer": [
+                    0,
+                    3
+                  ],
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 3 测验第 4 题",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit3/quiz",
+                    "original": "What are the two phases of Deep Q-Learning?",
+                    "options": [
+                      "Sampling",
+                      "Shuffling",
+                      "Reranking",
+                      "Training"
+                    ],
+                    "key": "AD",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-07-03",
+                  "type": "s",
+                  "prompt": "经验回放保存经验样本供训练时重复使用，避免遗忘之前的经验，并降低经验之间的相关性。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 38、48页",
+                    "探索、经验回放与小批量",
+                    "据Hugging Face 深度强化学习课程课文编写（Apache-2.0）"
+                  ],
+                  "explanation": "不是用完就丢，而是存起来反复抽取。课件的回放缓冲区保留最近一万条，就是这个用途。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 3 测验第 5 题（解答）",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit3/quiz",
+                    "original": "But, with experience replay, we create a replay buffer that saves experience samples that we can reuse during the training. … Avoid forgetting previous experiences and reduce the correlation between experiences",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "But, with experience replay, we create a replay buffer that saves experience samples that we can reuse during the training. … Avoid forgetting previous experiences and reduce the correlation between experiences",
+                    "basisZh": "有了经验回放，我们建立一个回放缓冲区，保存训练时可以重复使用的经验样本。……避免遗忘之前的经验，并降低经验之间的相关性。",
+                    "basisUrl": "https://huggingface.co/learn/deep-rl-course/unit3/quiz"
+                  }
+                },
+                {
+                  "id": "ml-08-07-04",
+                  "type": "s",
+                  "prompt": "Q 学习中用到哪些超参数？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 47页",
+                    "探索、经验回放与小批量",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "学习率、折扣因子和探索率都是训练前要定的量。课件的 ε 就是探索/利用因子。",
+                  "version": 1,
+                  "options": [
+                    "Q 表的值、当前奖励、随机动作",
+                    "学习率、折扣因子、探索/利用因子",
+                    "累计奖励、学习率、探索因子"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 2 课后测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What are the hyperparameters we used during Q-Learning?",
+                    "options": [
+                      "q-table value, current reward, random action",
+                      "learning rate, discount factor, exploration/exploitation factor",
+                      "cumulative rewards, learning rate, exploration factor"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-07-05",
+                  "type": "s",
+                  "prompt": "ε 贪心策略在实现上，一开始用较大的力气探索，随着训练次数增加再减少探索。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 47页",
+                    "探索、经验回放与小批量",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "早期估值不可靠，要多试；后来对策略比较有把握，就少探索。课件的 ε 日程从 1.0 降到 0.01 就是一种安排。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 6 章习题 6-10 问 探索的方法",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords",
+                    "original": "也就是在最开始的时候，因为还不知道哪个动作是比较好的，所以我们会花比较大的力气做探索。 … 接下来随着训练的次数越来越多，我们已经比较确定哪一种策略是比较好的，就会减少探索",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "也就是在最开始的时候，因为还不知道哪个动作是比较好的，所以我们会花比较大的力气做探索。 … 接下来随着训练的次数越来越多，我们已经比较确定哪一种策略是比较好的，就会减少探索",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords",
+                    "note": "原句在“就会减少探索”之后还有下半句，这里只摘前半句。"
+                  }
+                },
+                {
+                  "id": "ml-08-07-06",
+                  "type": "n",
+                  "prompt": "利用的概率 0.95；探索的概率 0.05，探索时四个动作均匀抽取。当前最大动作被选中的总概率是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 46页",
+                    "探索、经验回放与小批量",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "利用分支一定选它：0.95；探索分支也可能抽到它：0.05 × 0.25 = 0.0125。合计 0.9625。",
+                  "version": 1,
+                  "answer": 0.9625,
+                  "verification": "0.95+0.05/4"
+                },
+                {
+                  "id": "ml-08-07-07",
+                  "type": "s",
+                  "prompt": "按表，回放缓冲区保留多少条转移，一轮更新用多少条？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 48页",
+                    "探索、经验回放与小批量",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "存储框里是一万条，本轮训练框里是一千条。一千条就要为一千次经验分别构造目标。",
+                  "version": 1,
+                  "options": [
+                    "保留 10,000 条，用 1,000 条",
+                    "保留 1,000 条，用 10,000 条",
+                    "全部都用"
+                  ],
+                  "answer": 0,
+                  "table": {
+                    "head": [
+                      "环节",
+                      "数量"
+                    ],
+                    "rows": [
+                      [
+                        "保留经验",
+                        "最近 10,000 条转移"
+                      ],
+                      [
+                        "本轮训练",
+                        "其中随机抽 1,000 条"
+                      ],
+                      [
+                        "构造目标",
+                        "每条抽中的转移各算一次"
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-07-08",
+                  "type": "s",
+                  "prompt": "想靠经验回放补到一个从未执行过的动作的数据，行得通吗？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-07",
+                  "source": [
+                    "教师PPT 第08章 44、48页",
+                    "探索、经验回放与小批量",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "回放只能重复利用已经采集的记录，记录里没有的动作提供不了证据。要靠探索把它采进来。",
+                  "version": 1,
+                  "options": [
+                    "行，回放会自动生成",
+                    "行，只要抽样次数够多",
+                    "不行，数据里没有这条转移"
+                  ],
+                  "answer": 2
+                }
+              ]
+            },
+            {
+              "id": "ml-08-08",
+              "title": "软更新、仿真与策略评价",
+              "pages": "50–54",
+              "lesson": "软更新把在线网络的一小部分新参数和大部分旧目标参数加权平均，写回目标网络，让训练目标跟得慢一些。评价策略要在同条件下比较：同一初温、相同的逐步外部信号、同样的计分与终止，同时报告平均回报和是否越界。",
+              "topic": "软更新与策略评价",
+              "questions": [
+                {
+                  "id": "ml-08-08-01",
+                  "type": "s",
+                  "prompt": "如果一直更新价值网络的参数，训练目标会不断变化，就像追逐一个不断变化的目标，训练会不稳定。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 49–50页",
+                    "软更新与策略评价",
+                    "据Datawhale《蘑菇书》课文编写（CC BY-NC-SA 4.0）"
+                  ],
+                  "explanation": "目标网络把目标一侧固定住，只改另一侧的参数，让回归更稳定。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "EASYRL",
+                    "name": "Datawhale《蘑菇书》",
+                    "licence": "CC BY-NC-SA 4.0",
+                    "item": "第 6 章习题 6-2 问 目标网络与经验回放",
+                    "url": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords",
+                    "original": "在深度Q网络中某个动作价值函数的更新依赖于其他动作价值函数。如果我们一直更新价值网络的参数，会导致更新目标不断变化，也就是我们在追逐一个不断变化的目标，这样势必会不太稳定。",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "在深度Q网络中某个动作价值函数的更新依赖于其他动作价值函数。如果我们一直更新价值网络的参数，会导致更新目标不断变化，也就是我们在追逐一个不断变化的目标，这样势必会不太稳定。",
+                    "basisUrl": "https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords"
+                  }
+                },
+                {
+                  "id": "ml-08-08-02",
+                  "type": "n",
+                  "prompt": "软更新：新参数权重 0.01，旧参数权重 0.99。目标网络的旧权重 2.0，在线网络的新权重 2.4。更新后目标网络的权重是多少？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 50页",
+                    "软更新与策略评价",
+                    "教学示例（自编数据）"
+                  ],
+                  "explanation": "0.01 × 2.4 + 0.99 × 2.0 = 0.024 + 1.98 = 2.004。结果写回目标网络，只向新值挪了一小步。2.0 和 2.4 是自编的示例数值，公式取自课件。",
+                  "version": 1,
+                  "answer": 2.004,
+                  "verification": "0.01*2.4+0.99*2.0"
+                },
+                {
+                  "id": "ml-08-08-03",
+                  "type": "s",
+                  "prompt": "要训练强化学习模型，我们需要什么？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 52页",
+                    "软更新与策略评价",
+                    "译自微软《人工智能入门》（MIT）"
+                  ],
+                  "explanation": "强化学习靠交互取得经验，所以要有一个能反复交互的环境。课件的温控仿真就是这样的环境。",
+                  "version": 1,
+                  "options": [
+                    "仿真环境",
+                    "有标签的数据集",
+                    "无标签的数据集"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "AIFB",
+                    "name": "微软《人工智能入门》",
+                    "licence": "MIT",
+                    "item": "Lesson 22B Reinforcement Learning 课前测验第 1 题",
+                    "url": "https://github.com/microsoft/AI-For-Beginners/blob/main/etc/quiz-src/questions-en.txt",
+                    "original": "To train RL model, we need",
+                    "options": [
+                      "Simulation environment",
+                      "Labeled dataset",
+                      "Unlabeled dataset"
+                    ],
+                    "key": "A",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-08-04",
+                  "type": "s",
+                  "prompt": "用什么工具可以推演一局游戏里各种可能的状态？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 51–52页",
+                    "软更新与策略评价",
+                    "译自微软《机器学习入门》（MIT）"
+                  ],
+                  "explanation": "仿真能让规则从同一初温出发、遇到相同的外部信号，反复比较。",
+                  "version": 1,
+                  "options": [
+                    "猜和试",
+                    "仿真环境",
+                    "状态转移测试"
+                  ],
+                  "answer": 1,
+                  "provenance": {
+                    "set": "MLFB",
+                    "name": "微软《机器学习入门》",
+                    "licence": "MIT",
+                    "item": "Reinforcement 2 课前测验第 3 题",
+                    "url": "https://github.com/microsoft/ML-For-Beginners/blob/main/quiz-app/src/assets/translations/en.json",
+                    "original": "What tool can we use to play out different scenarios of potential states in a game?",
+                    "options": [
+                      "guess and check",
+                      "simulation environments",
+                      "state transition testing"
+                    ],
+                    "key": "B",
+                    "edit": "译"
+                  }
+                },
+                {
+                  "id": "ml-08-08-05",
+                  "type": "s",
+                  "prompt": "两间试验箱第一次外扰不同，一套规则刚好遇到更小的扰动而回报更高。为什么不能据此说规则更好？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 51页",
+                    "软更新与策略评价",
+                    "课件例题（原创题）"
+                  ],
+                  "explanation": "回报里混进了扰动大小的差别。要让两条规则从同一初温出发，遇到相同的逐步外部信号，同样计分及终止。",
+                  "version": 1,
+                  "options": [
+                    "回报高就是规则好",
+                    "比较的条件不同，要在相同外扰下比",
+                    "应该改比越界次数"
+                  ],
+                  "answer": 1
+                },
+                {
+                  "id": "ml-08-08-06",
+                  "type": "s",
+                  "prompt": "按表，材料组两种学得策略在 12 局验证里的结果如下。应该锁定哪一个？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 53页",
+                    "软更新与策略评价",
+                    "本章专业实践验证结果"
+                  ],
+                  "explanation": "代价 1 的学得策略回报 −2.676 高于代价 4 的 −4.997，越界也更少。但固定的目标温度反馈没有越界，越界优先时它更合适。",
+                  "version": 1,
+                  "options": [
+                    "代价 4：越界更多但调档更少",
+                    "代价 1：平均回报更高，越界更少",
+                    "两个都不行"
+                  ],
+                  "answer": 1,
+                  "table": {
+                    "head": [
+                      "策略（12 局验证）",
+                      "平均折扣回报（分）",
+                      "越界局数"
+                    ],
+                    "rows": [
+                      [
+                        "学得策略，调档代价 1",
+                        "−2.676",
+                        1
+                      ],
+                      [
+                        "学得策略，调档代价 4",
+                        "−4.997",
+                        3
+                      ],
+                      [
+                        "目标温度反馈",
+                        "−4.060",
+                        0
+                      ]
+                    ]
+                  }
+                },
+                {
+                  "id": "ml-08-08-07",
+                  "type": "s",
+                  "prompt": "电子组：学得策略平均回报 −1.761 分、越界 1 局；恒高档 −3.648 分、越界 1 局。能说学得策略更好吗？",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 53–54页",
+                    "软更新与策略评价",
+                    "本章专业实践验证结果"
+                  ],
+                  "explanation": "验证里它回报更高，越界同为 1 局。但留出情景里它越界 4 局、恒高档 3 局：没有越界也只说明这一批情景的结果。",
+                  "version": 1,
+                  "options": [
+                    "回报更高、越界未增，但还要重测",
+                    "能，策略已经达标",
+                    "不能，两者一样"
+                  ],
+                  "answer": 0
+                },
+                {
+                  "id": "ml-08-08-08",
+                  "type": "s",
+                  "prompt": "计算 Q 目标时可以用两张网络：一张选出后继状态的最佳动作，另一张给出该动作的目标 Q 值。",
+                  "chapter": "08",
+                  "course": "ml",
+                  "unit": "ml-08-08",
+                  "source": [
+                    "教师PPT 第08章 49页",
+                    "软更新与策略评价",
+                    "据Hugging Face 深度强化学习课程课文编写（Apache-2.0）"
+                  ],
+                  "explanation": "选动作和算目标分开，由两张网络各管一项。课件的目标网络也是负责后继估值的一侧。",
+                  "version": 1,
+                  "options": [
+                    "正确",
+                    "错误"
+                  ],
+                  "answer": 0,
+                  "provenance": {
+                    "set": "HFRL",
+                    "name": "Hugging Face 深度强化学习课程",
+                    "licence": "Apache-2.0",
+                    "item": "Unit 3 测验第 6 题（解答）",
+                    "url": "https://huggingface.co/learn/deep-rl-course/unit3/quiz",
+                    "original": "When we compute the Q target, we use two networks to decouple the action selection from the target Q value generation.",
+                    "options": [],
+                    "key": null,
+                    "edit": "课文",
+                    "basis": "When we compute the Q target, we use two networks to decouple the action selection from the target Q value generation.",
+                    "basisZh": "计算 Q 目标时，我们用两张网络，把“选动作”和“生成目标 Q 值”分开。",
+                    "basisUrl": "https://huggingface.co/learn/deep-rl-course/unit3/quiz"
+                  }
+                }
+              ]
+            }
+          ],
+          "enabled": true
         }
       ]
     },
