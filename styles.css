@@ -3879,6 +3879,10 @@ dialog input,textarea {
   .lab-tabs .tab { min-height: 36px; padding: 5px 9px; }
   .lab-side .slider-row input { min-height: 32px; }
   .lab-side .actions button { min-height: 40px; }
+  /* 让引导目标整体留在可点区域，避开屏幕底缘和吸顶图表。 */
+  .lab-workspace .lab-side :is(button, input, select) {
+    scroll-margin-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
   .lab-workspace .lab-parameter-fields { gap: 10px; }
   .lab-workspace>.residuals { margin-top: 12px; }
   .spotlight-tip { padding: 10px; }
