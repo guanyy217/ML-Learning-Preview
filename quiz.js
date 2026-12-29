@@ -176,7 +176,7 @@ function questionPlot(id) {
 }
 
   function mount(container, unit, questions, api) {
-    const {el, button} = api, session = QuizState.create(questions, api.draft);
+    const {el, button} = api, session = QuizState.create(questions, api.draft, api.questionId);
     const persist = () => api.saveDraft?.(session);
     // 首次显示即保存排列，尚未作答就刷新也不会重新洗牌。
     persist();

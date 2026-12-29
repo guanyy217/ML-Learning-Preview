@@ -426,7 +426,7 @@
     screen.append(layout);
   }
   // 以关卡或题目集合为草稿标识，退出后可恢复未完成练习。
-  function start(unit, subset) {
+  function start(unit, subset, questionId) {
     cleanup();
     closeRail();
     document.body.classList.remove("learn-page");
@@ -443,9 +443,15 @@
       wasExposed: q => !!state.exposures[q.id],
       inWrongbook,
       changeBook,
+      questionId,
       draft: state.drafts[draftId],
       saveDraft: d => {
         state.drafts[draftId] = d;
+        // 课程单元内可以复制当前题的网址。错题本等其他入口保留原来的返回位置。
+        const page = location.hash.slice(1), next = qs[d.index]?.id;
+        if(next && next !== page && (page === unit.id || byId.get(page)?.unit === unit.id)) {
+          history.replaceState(history.state, "", "#"+next);
+        }
         save();
       },
       clearDraft: () => {
@@ -455,6 +461,9 @@
       context: q => byUnit.get(q.unit) || unit,
       classStats: apiEnabled && account?.role ==="student" ? q => request("/api/question-stats?id="+encodeURIComponent(q.id)) : null,
       finish: (done, correct, total, assisted, first) => {
+        if(byId.get(location.hash.slice(1))?.unit === unit.id) {
+          history.replaceState(history.state, "", "#"+unit.id);
+        }
         if(!done) {
           render();
           return;
@@ -678,6 +687,9 @@
           applyPreferences();
         }
       });
+    } else if(byId.has(page)){
+      const q = byId.get(page), unit = byUnit.get(q.unit), extra = Curriculum.extra(unit);
+      start(unit, extra.some(item => item.id === q.id) ? extra : undefined, q.id);
     } else if(byUnit.has(page)){
       lesson(byUnit.get(page));
     } else learn();
