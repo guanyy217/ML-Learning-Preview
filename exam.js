@@ -1,15 +1,94 @@
 (function() {
   "use strict";
-  // 仅静态站使用的示范纸，不会提交或冒充正式成绩。
-  const demo = [
-    {id: "1", type: "s", prompt: "某实验室根据传感器数据和已有故障标签训练分类器。这属于哪种学习范式？", options: ["无监督学习", "监督学习", "强化学习"], answer: 1},
-    {id: "2", type: "n", prompt: "五个预测绝对误差分别是 2、4、6、8、10。平均绝对误差是多少？", answer: 6},
-    {id: "3", type: "s", prompt: "在已有训练集和验证集时，测试集通常用于什么？", options: ["调整模型参数", "选择超参数", "最终独立评价"], answer: 2},
-    {id: "4", type: "n", prompt: "模型 ŷ=3x+2，当 x=5 时，预测值是多少？", answer: 17}
-  ];
+  // 每个单元抽一道选择题。体验卷只在交卷后复盘，绝不向正式考核接口提交。
+  function trial(container,api) {
+    const {el,button,card}=api,chapters=window.COURSE_CATALOG.courses[0].chapters;
+    const head = el('div','page-header');head.append(el('h1','','章节自测'));
+    const stage=el('div');container.append(head,stage);
+    let ci=0;
+    function choose(){
+      const intro=card("选择章节");
+      const sel=el('select','demo-chapter');
+      sel.setAttribute('aria-label','选择章节');
+      chapters.forEach((c,i)=>{
+        const o=el('option','', '第 '+(i+1)+' 章　'+c.title);o.value=i;sel.append(o);
+      });
+      sel.value=ci;
+      sel.onchange=()=>{ci=Number(sel.value)};
+      intro.append(el('p','muted','每章 8 道单选题，作答后可以回看题目。交卷后显示分数和解析，自测不计入课堂成绩。'),sel,
+        button('开始自测',()=>start(chapters[ci]),'primary'));
+      stage.replaceChildren(intro);
+    }
+    function start(ch){
+      const qs=ch.units.map(u=>{
+        const subset=Curriculum.extra(u).filter(q=>q.type==='s');
+        const pool=subset.length?subset:u.questions.filter(q=>q.type==='s');
+        return pool[Math.floor(Math.random()*pool.length)];
+      });
+      const order=qs.map(q=>QuizState.shuffleOptions(q)),ans=Array(qs.length).fill(null);
+      let index=0;
+      function render(){
+        const q=qs[index],done=index===qs.length-1;
+        const panel=card('第 '+ch.id+' 章　·　第 '+(index+1)+' / '+qs.length+' 题');
+        const box=el('section','exam-question');
+        box.append(el('p','question-context',q.context));
+        if(q.table){
+          const frame=el('div','table-wrap quiz-table'),table=el('table');
+          [q.table.head,...q.table.rows].forEach((row,i)=>{
+            const tr=el('tr');
+            row.forEach(t=>tr.append(el(i?'td':'th','',String(t))));table.append(tr);
+          });
+          frame.append(table);box.append(frame);
+        }
+        const img=Quiz.questionPlot(q.id);if(img)box.insertAdjacentHTML('beforeend',img);
+        box.append(el('h3','',q.prompt));
+        const actions=el('div','actions');
+        if(index)actions.append(button('上一题',()=>{index--;render()},'secondary'));
+        const next=button(done?'交卷并看解析':'下一题',()=>{
+          if(ans[index]==null)return;
+          if(done){if(ans.every(a=>a!=null))results()}else{index++;render()}
+        },'primary');
+        next.disabled=ans[index]==null;
+        order[index].forEach(j=>{
+          const op=el('label'),radio=el('input');
+          radio.name='demo-'+q.id;radio.value=j;radio.type='radio';radio.checked=ans[index]===j;
+          radio.onchange=()=>{ans[index]=j;next.disabled=false};
+          op.append(radio,el('span','',q.options[j]));box.append(op);
+        });
+        actions.append(next);panel.append(box,actions);stage.replaceChildren(panel);
+        panel.scrollIntoView({block:'start'});
+      }
+      function results(){
+        const right=qs.filter((q,i)=>q.answer===ans[i]).length;
+        const panel=card('答对 '+right+' / '+qs.length+' 题，得 '+(100*right/qs.length)+' 分');
+        panel.append(el('p','muted','展开任一题，查看你的选择和判断依据。'));
+        qs.forEach((q,i)=>{
+          const d=el('details','demo-review');
+          d.append(el('summary','', (i+1)+'. '+(q.answer===ans[i]?'答对':'答错')+'　'+q.label),
+              el('p','',q.context));
+          if(q.table){
+            const wrap=el('div','table-wrap quiz-table'),table=el('table');
+            [q.table.head,...q.table.rows].forEach((row,l)=>{
+              const tr=el('tr');row.forEach(t=>tr.append(el(l?'td':'th','',String(t))));table.append(tr);
+            });wrap.append(table);d.append(wrap)
+          }
+          const img=Quiz.questionPlot(q.id);if(img)d.insertAdjacentHTML('beforeend',img);
+          d.append(el('p','',q.prompt),el('p','','你的选择　'+q.options[ans[i]]));
+          if(q.answer!==ans[i])d.append(el('p','','正确答案　'+q.options[q.answer]));
+          d.append(el('p','',q.explanation));panel.append(d);
+        });
+        panel.append(button('返回章节选择',choose,'secondary'));stage.replaceChildren(panel);
+        panel.scrollIntoView({block:'start'});
+      }
+      render();
+    }
+    choose();
+  }
+
   // 考核入口按公开体验和已登录学生区分。
   function mount(container, api) {
     const {el, button, card, request, account, preview, openLogin, toast} = api;
+    if(preview || account?.demo || !account)return trial(container,api);
     const formHost = el("div");
     let busy = false;
     const title = el("div", "page-header");
@@ -18,12 +97,6 @@
     const rule = card("提交规则");
     rule.append(el("p", "", "每章 8 题，总分 100。每题 12.5 分，所有题目作答后才能交卷。"), el("p", "small muted", "考核不提供提示或答案，交卷后不可修改；平时练习、提示与答案查看不计入正式成绩。"));
     container.append(rule);
-    if(preview || account?.demo || !account) {
-      const c = card("尚未连接课堂考核");
-      c.append(el("p", "muted", (preview || account?.demo)?"当前仅提供体验卷，不提交正式成绩。": "请先登录课堂测试账号。"), button((preview || account?.demo)?"体验考核流程": "学生登录", () => (preview || account?.demo)?paper({questions: demo, exam_id: "demo", chapter: "demo"}, true): openLogin(), "primary"));
-      container.append(c, formHost);
-      return;
-    }
     const chapters = el("div");
     container.append(chapters, formHost);
     // 读取服务端考核状态，提交过的试卷不可再次开启。
@@ -77,6 +150,16 @@
       }
       exam.questions.forEach((q, i) => {
         const d = el("section", "exam-question");
+        if(q.context)d.append(el("p","question-context",q.context));
+        if(q.table){
+          const frame=el("div","table-wrap quiz-table"),table=el("table");
+          for(const [r,record] of [q.table.head,...q.table.rows].entries()){
+            const tr=el("tr");record.forEach(v=>tr.append(el(r?"td":"th","",String(v))));table.append(tr);
+          }
+          frame.append(table);d.append(frame);
+        }
+        const img=Quiz.questionPlot(q.id);
+        if(img)d.insertAdjacentHTML("beforeend",img);
         d.append(el("h3", "", (i+1)+". "+q.prompt));
         if(q.type ==="s") {
           // 展示顺序独立于服务端使用的原始选项索引。
