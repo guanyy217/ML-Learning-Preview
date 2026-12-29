@@ -86,7 +86,7 @@ async function history(env,a) {
       const correct=!exposed&&Science.mark(q,p.answer);
       const first=!exposed&&!state.firstAttempts[q.id];
       LearningState.recordAttempt(state,q.id,p.answer,correct,p.assistance,exposed,row.created_at);
-      recent.push({question:q.prompt,id:q.id,kind:row.kind,correct:exposed?null:correct,
+      recent.push({question:[q.context,q.prompt].filter(Boolean).join(" "),id:q.id,kind:row.kind,correct:exposed?null:correct,
         assistance:exposed?4:state.mastery[q.id].lastAssistance,first,ts:row.created_at});
     }
   }

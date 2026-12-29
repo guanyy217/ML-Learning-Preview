@@ -21,7 +21,9 @@ test("编号、归属与来源逐题一致", () => {
     assert.equal(q.chapter, ch.id);
     assert.equal(q.course, course.id);
     assert(q.prompt && q.explanation, q.id);
-    assert.equal(q.version, 1, q.id);
+    assert.equal(q.version,3,q.id);
+    assert(q.context && q.context.trim().length>=10,q.id);
+    assert(q.label && q.label.trim(),q.id);
     assert.equal(q.source.length, 3, q.id);
     assert.match(q.source[0], /^教师PPT 第\d{2}章 [\d、–]+页$/, q.id);
   }
@@ -92,15 +94,17 @@ test("只有“正确／错误”两个选项的单选题显示为判断题", ()
   assert.equal(Quiz.typeName({type: "f"}), "填空题");
 });
 
-// 课程组自编题的依据；第 1、2 章沿用它原有的标注。其余题目的 source[2] 由出处对象推出。
-const WRITTEN = ["课件例题（原创题）", "本章专业实践验证结果", "教学示例（自编数据）", "Google MLCC / 西瓜书基础知识（原创题）"];
-
 test("取自开放题源的题目带出处、原题和答案依据", () => {
   let taken = 0;
   for(const [u, q] of every(() => null)) {
     const p = q.provenance;
     if(!p) {
-      assert(WRITTEN.includes(q.source[2]), q.id + " " + q.source[2]);
+      const ref=q.reference;
+      assert(ref && ref.task && ref.topic && ref.credit, q.id);
+      assert(["Zhou","MIT6036","MIT15071"].includes(ref.set),q.id);
+      assert.equal(q.source[2],ref.name+" · "+ref.item,q.id);
+      assert.match(ref.url,/^https:\/\/(cs\.nju\.edu\.cn|github\.com|ocw\.mit\.edu)\//);
+      assert.match(ref.item, /^(习题 \d+\.\d+|作业 \d+ · .+)$/);
       continue;
     }
     taken++;
@@ -126,10 +130,19 @@ test("取自开放题源的题目带出处、原题和答案依据", () => {
     }
     if(p.edit === "译")assert.equal(p.options.length, ["s", "m"].includes(q.type)? q.options.length: 0, q.id);
     // 选项一一对应且顺序不变时，中文答案必须就是题源给出的答案。
-    if(q.type === "s" && /^[A-Z]+$/.test(p.key || "") && p.options.length === q.options.length)
+    if(p.edit === "译" && q.type === "s" && /^[A-Z]+$/.test(p.key || "") && p.options.length === q.options.length)
       assert.equal(q.answer, p.key.charCodeAt(0) - 65, q.id);
-    if(q.type === "m" && /^[A-Z]+$/.test(p.key || "") && p.options.length === q.options.length)
+    if(p.edit === "译" && q.type === "m" && /^[A-Z]+$/.test(p.key || "") && p.options.length === q.options.length)
       assert.deepEqual([...q.answer], [...p.key].map(c => c.charCodeAt(0) - 65), q.id);
   }
-  assert(taken > 0, "no question taken from an open set");
+  assert.equal(taken,99);
+});
+
+test("题号和来源可追溯，旧题版本不与新题复用",()=>{
+ const rows=every(q=>q).map(r=>r[2]);
+ assert.equal(rows.filter(q=>q.reference?.set==="Zhou").length,258);
+ assert.equal(rows.filter(q=>q.reference?.set?.startsWith("MIT")).length,155);
+ assert.equal(rows.filter(q=>q.version===3).length,512);
+ assert.equal(new Set(rows.map(q=>q.context+" "+q.prompt)).size,512);
+ assert(rows.every(q=>q.reference || ["译","改写"].includes(q.provenance?.edit)));
 });

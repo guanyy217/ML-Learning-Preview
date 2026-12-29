@@ -17,7 +17,8 @@
       order.every(i => Number.isInteger(i) && i>=0 && i<n) ? order : shuffleOptions(q);
   }
   // 题号和题目版本组成草稿签名，题库变更后不复用旧草稿。
-  function create(questions, saved) {
+  function create(questions, saved, questionId) {
+    const start = questionId ? questions.findIndex(q => q.id === questionId) : -1;
     const signature = questions.map(q => q.id+":"+q.version).join("|");
     if(saved?.signature ===signature && Array.isArray(saved.items) && saved.items.length ===questions.length &&
     Number.isInteger(saved.index) && saved.index>=0 && saved.index<questions.length &&
@@ -25,13 +26,14 @@
     Number.isInteger(item.help) && item.help>=0 && item.help<=3 && typeof item.checked ==="boolean" &&
     (!item.checked || item.last) && (!["m", "o", "p"].includes(questions[i].type) || Array.isArray(item.value)))) {
       const session = clone(saved);
+      if(start >= 0)session.index = start;
       // 恢复排列及原始选项索引，保证切题、刷新、订正一致。
       session.items.forEach((item, i) => { item.order = restoreOrder(questions[i], item.order); });
       return session;
     }
     return {
       signature,
-      index: 0,
+      index: Math.max(0, start),
       items: questions.map(q => ({value: initial(q), order: shuffleOptions(q), help: 0, checked: false, first: null, last: null, attempts: 0}))
     };
   }

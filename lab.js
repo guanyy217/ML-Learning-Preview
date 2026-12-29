@@ -186,16 +186,21 @@
     narrow.addEventListener("change", onViewport);
     window.addEventListener("resize", onResize);
     document.addEventListener("keydown", onEscape);
-    const foot = card("课堂独立实验");
+    const foot=card("第二章 · 读一份模拟数据");
+    foot.append(el("p","muted","两份 CSV 各有 8 条模拟记录。任选一份，找出变化的输入和保持不变的条件，再判断这批数据能回答什么问题。"));
     foot.style.marginTop = "18px";
     for(const [name, file] of [["材料方向", "第二章独立实验_材料方向.zip"], ["电子方向", "第二章独立实验_电子方向.zip"]]) {
       const preview = document.documentElement.dataset.mode ==="preview",
         row = el("div", "assignment"),
-        a = el("a", "secondary", preview?"下载模拟 CSV": "下载实验包"),
-        actual = preview?(name ==="材料方向"?"material-demo.csv": "electronics-demo.csv"): file;
+        a = el("a", "secondary", "下载模拟 CSV"),
+        actual = name ==="材料方向"?"material-demo.csv":"electronics-demo.csv";
       a.href = (document.documentElement.dataset.scope ==="qa"?"../":"")+"downloads/"+actual;
       a.download = actual;
-      row.append(el("strong", "", name), a);
+      const material=name==="材料方向";
+      const rowText=el("div");
+      rowText.append(el("strong","",material?"材料 · 水灰比与抗压强度":"电子 · 负载和逆变器温度"),
+        el("p","small",material?"把水灰比放在横轴，强度放在纵轴。能用这批 7 天记录验证对 28 天强度的预测吗？":"把负载率放在横轴，设备温度放在纵轴。这里的气温都为 24 ℃，能据此估计气温升高的影响吗？"));
+      row.append(rowText,a);
       foot.append(row);
     }
     container.append(foot);
@@ -256,7 +261,7 @@
       modeText = el("strong", "", "");
       modeActions = el("div", "lab-mode-actions");
       if(mode ==="free") {
-        modeText.textContent = finished ? (understood?"理解检查通过 · 自由探索":"操作完成 · 试试理解检查") : "自由探索";
+        modeText.textContent = finished ? (understood?"判断正确":"根据刚才的操作作出判断") : "自由探索";
         modeActions.append(button("跟我做", () => startMode("guide"), "primary"), button("自动演示", () => startMode("demo"), "secondary"));
       }
       else if(mode ==="guide") {
@@ -330,16 +335,17 @@
     // 实际操作与概念理解单独核验，答错时留在同一问题。
     function showUnderstanding() {
       modeBar.querySelector(".lab-understanding")?.remove();
-      const [prompt, answers, correct] = LabModel.checks[view];
+      const [prompt, answers, correct, reference, explanation, hint] = LabModel.checks[view];
       const section = el("section", "lab-understanding"), result = el("p", "small");
-      section.append(el("strong", "", prompt));
+      section.append(el("p", "small", reference),el("strong", "", prompt));
       for(const [i, answer] of answers.entries())section.append(button(answer, () => {
+        section.querySelectorAll("button").forEach((answer,j)=>{answer.dataset.choice=i===j?(i===correct?"right":"wrong"):"";});
         understood = i ===correct;
-        result.textContent = understood?"✓ 理解正确，可以继续自由探索。":"再观察图表，想想刚才改变的量。";
+        result.textContent = understood?"答对了。"+explanation:hint;
         result.className = understood?"understanding-good":"understanding-wrong";
         if(understood) {
           if(mode ==="demo") { mode = "free"; modeUI(); }
-          else modeText.textContent = "理解检查通过 · 自由探索";
+          else modeText.textContent = "判断正确";
         }
       }, "secondary"));
       section.append(result);
@@ -710,7 +716,12 @@
           const body = el("div", "lab-kbody"), example = el("div", "lab-kexample");
           knowledgeReadout = el("strong", "");
           example.append(el("span", "", "当前实验"), knowledgeReadout);
-          body.append(el("div", "lab-formula", formula), el("p", "", desc), example);
+          const [src,width]=LabModel.formulas[formula];
+          const math=el("div","lab-formula"),image=el("img");
+          image.alt=title+"的公式。"+desc;
+          image.src=src;image.width=width;image.style="max-width:100%;height:auto;display:block;margin:0 auto";
+          math.append(image);
+          body.append(el("p","",desc),math,example);
           k.append(body);
         }
         knowledgeCard.append(k);
@@ -729,19 +740,19 @@
           g = Science.gradient(m.points, m.w, m.b),
           best = LabModel.leastSquares(m.points),
           next = Science.step(m.points, m.w, m.b, m.rate);
-        if(view ==="fit")values = ["点 "+(m.selected2+1)+"：e = "+f(pred-y), "J = "+f(j), "ŷ = "+f(pred)+"（x = "+f(x)+"）"];
-        if(view ==="surface")values = ["J = "+f(j), "w = "+f(m.w)+" · b = "+f(m.b), best?"最小 J = "+f(Science.cost(m.points, best.w, best.b)): "斜率不唯一"];
-        if(view ==="train")values = ["下一步 J = "+f(next.cost), "∂J/∂w = "+f(g[0])+" · ∂J/∂b = "+f(g[1]), "迭代 "+(m.history.length-1)+" 次 · J = "+f(j)];
+        if(view ==="fit")values = ["第 "+(m.selected2+1)+" 个点的误差为 "+f(pred-y),"当前代价为 "+f(j),"输入 "+f(x)+" 时估计值为 "+f(pred)];
+        if(view ==="surface")values = ["当前代价为 "+f(j),"斜率 "+f(m.w)+"，截距 "+f(m.b),best?"最低代价为 "+f(Science.cost(m.points,best.w,best.b)):"斜率不唯一"];
+        if(view ==="train")values = ["预计下一步代价为 "+f(next.cost),"斜率梯度 "+f(g[0])+"，截距梯度 "+f(g[1]),"已更新 "+(m.history.length-1)+" 次，代价为 "+f(j)];
       }
       if(view ==="plane") {
-        const [x, z, y] = m.points3[m.selected], pred = m.w1*x+m.w2*z+m.b3;
-        values = ["点 "+(m.selected+1)+"：ŷ = "+f(pred), "e = "+f(pred-y), "w₁ = "+f(m.w1)+" · w₂ = "+f(m.w2)];
+        const [x,z,y]=m.points3[m.selected],pred=m.w1*x+m.w2*z+m.b3;
+        values = ["第 "+(m.selected+1)+" 个点的预测值为 "+f(pred),"当前点误差为 "+f(pred-y),"第一项 "+f(m.w1)+"，第二项 "+f(m.w2)];
       }
       if(view ==="lift") {
         const hit = rings.filter(([x, z, c]) => Number(x*x+z*z>m.threshold) ===c).length;
-        values = ["升维进度 "+Math.round(m.t*100)+"%", m.t ===1?"正确率 "+f(hit/rings.length*100)+"%": "完成升维后比较正确率", m.t ===1?"3 个特征": "2 → 3 个特征"];
+        values = ["升维进度 "+Math.round(m.t*100)+"%", m.t ===1?"正确率 "+f(hit/rings.length*100)+"%": "完成升维后比较正确率", m.t ===1?"3 个特征": "由两项增加到三项"];
       }
-      if(view ==="projection")values = [m.pca?"当前：PCA 投影": "特征 "+(m.ax+1)+" / 特征 "+(m.ay+1), m.pca?"PC1 / PC2": "开启 PCA 可观察主成分", "前两主成分： "+f(pca.ratio*100)+"%"];
+      if(view ==="projection")values = [m.pca?"现在显示主成分投影": "特征 "+(m.ax+1)+" / 特征 "+(m.ay+1), m.pca?"PC1 / PC2": "开启 PCA 可观察主成分", "前两个方向保留 "+f(pca.ratio*100)+"%"];
       knowledgeReadout.textContent = values[i] || "";
     }
     // 统一刷新二维图、三维场景、指标和知识卡片。

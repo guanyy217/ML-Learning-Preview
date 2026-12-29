@@ -52,8 +52,8 @@ test("重答未提交时不允许结束本轮，揭晓不产生正确反馈", ()
   assert.equal(Quiz.result(s).correct,1);
 });
 test("实验残差与课程采用相同方向，六项理解检查完整", () => {
-  assert.equal(Lab.cards.fit[0][2],"e = ŷ − y");
-  assert.equal(Lab.cards.plane[1][2],"e = ŷ − y");
+  assert.equal(Lab.cards.fit[0][2],"e=\\hat{y}-y");
+  assert.equal(Lab.cards.plane[1][2],"e=\\hat{y}-y");
   assert.equal(Object.keys(Lab.checks).length,6);
   for(const [prompt, opts, answer] of Object.values(Lab.checks)) {
     assert(prompt && opts.length === 2 && Number.isInteger(answer) && opts[answer]);

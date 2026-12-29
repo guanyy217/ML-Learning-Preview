@@ -3896,3 +3896,87 @@ dialog input,textarea {
 .auth-role label:has(input:checked){background:#e4f3ed;border-color:#38816d;color:#24614f}
 .auth-role input[type=radio]{width:18px;height:18px;margin:0;accent-color:#27816d}
 #authDialog{max-width:min(420px,calc(100vw - 32px))}
+
+/* Keep the observation, its evidence and one decision in reading order. */
+.quiz-body .question-context,.question-context {
+  margin: 4px 0 18px; line-height: 1.8; font-size: clamp(17px,1.4vw,19px);
+  text-wrap: pretty; overflow-wrap:anywhere;
+}
+.wrongbook-context {display:block; margin:6px 0; line-height:1.7;}
+.quiz-body .question {font-size:clamp(20px,1.72vw,24px);line-height:1.56;text-wrap:pretty;}
+.quiz-question-area .quiz-table {margin: 8px 0 20px;max-width:100%;outline-offset:4px;}
+.quiz-question-area .quiz-table table {max-width:100%;min-width:0;width:100%;margin:auto;}
+.quiz-question-area .quiz-table th,.quiz-question-area .quiz-table td {
+  padding:8px 9px;line-height:1.5;word-break:normal;overflow-wrap:anywhere;white-space:normal;
+}
+.quiz-table thead th{border-bottom:1px solid #9fb3c8;}
+.quiz-table thead tr th:first-child,.quiz-table tbody tr td:first-child{font-weight:650;}
+.quiz-review-pages {font-size:14px;line-height:1.5;opacity:.82;margin:10px 0;}
+.quiz-interaction .hint-head {display:none;}
+.quiz-interaction .hint-area {padding-block:8px 0;}
+.quiz-interaction .hint-list:empty {display:none;}
+.quiz-body .quiz-question-area .quiz-meta {row-gap:8px;margin-bottom:13px;}
+.quiz-body .option-grid button,.quiz-body .option{white-space:normal;text-align:left;line-height:1.58;}
+.quiz-body .quiz-feedback{line-height:1.66;}
+@media(max-width:740px){
+  .quiz-body .question-context {font-size:16px;line-height:1.68;margin-bottom:13px;}
+  .quiz-body .question {font-size:19px;}
+  .quiz-question-area .quiz-table{margin-bottom:16px;}
+  .quiz-question-area .quiz-table th,.quiz-question-area .quiz-table td{padding:6px 4px;font-size:14px;}
+  .quiz-question-area .quiz-table .wide-data th,.quiz-question-area .quiz-table .wide-data td{font-size:13.5px;padding:6px 2px;}
+  .quiz-interaction .quiz-answer-title{margin-bottom:6px;font-size:15px;}
+  .quiz-question-area{padding-bottom:10px;}
+}
+
+/* 在课堂上可直接按小节进入，选项下不保留空白帮助栏。 */
+.feed-heading {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.feed-heading .unit-chooser {max-width:185px;min-width:0;padding:8px;border:1px solid #cbd8dd;border-radius:7px;color:#25485b;background:white;font:inherit;font-size:15px;cursor:pointer;}
+.feed-heading .feed-count{margin-left:auto}
+.quiz-body .task-and-hint {display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;justify-content:space-between;}
+.quiz-body .task-and-hint .hint-button {font-size:15px;line-height:1.4;border:0;box-shadow:none;background:transparent;padding:2px 4px;color:#155694;min-height:31px;text-decoration:underline;text-underline-offset:4px;}
+.quiz-body .hint-area[hidden],.quiz-body .hint-button[hidden]{display:none!important}
+.quiz-body .quiz-interaction .hint-area {margin:0 0 14px;padding:10px 14px;background:#f6f7fa;border-color:#cbd8dd;}
+.quiz-body .hint-area .hint-list {grid-row:1;margin:0}
+.quiz-body .quiz-interaction .quiz-answer-title{margin-bottom:9px}
+.quiz-body .quiz-interaction {padding-top:12px}
+.quiz-body .quiz-top {padding-top:12px;padding-bottom:9px;}
+.quiz-body .question-jump {padding-bottom:10px}
+.quiz-body .quiz-question-area {padding-block:17px 19px;}
+@media(max-width:680px){
+  .feed-heading{gap:8px}
+  .feed-heading .unit-chooser{max-width:141px;padding:7px 3px;font-size:14px;}
+  .quiz-body .quiz-question-area{padding-block:12px 10px;}
+  .quiz-body .quiz-question-area .quiz-meta {margin-bottom:10px}
+  .quiz-body .question-context{margin-bottom:10px}
+  .quiz-body .quiz-interaction{padding-block:8px 12px;}
+  .quiz-body .quiz-interaction .option{padding:7px 10px;min-height:48px}
+  .quiz-body .quiz-interaction .quiz-answer-title{margin-bottom:5px}
+  .quiz-body .quiz-table{margin-bottom:12px;}
+  .quiz-body .option-grid{gap:8px;}
+}
+/* 章末自测 */
+.demo-chapter{max-width:100%;border:1px solid #acbfd2;border-radius:8px;display:block;font-size:16px;font-family:inherit;margin:18px 0;padding:10px 12px;color:#193d69;background:white}
+.demo-review{padding:14px 0;border-top:1px solid #d3ddea;line-height:1.7}
+.demo-review summary{cursor:pointer;color:#184f91;font-weight:600}
+.demo-review:last-of-type{margin-bottom:16px}
+.exam-question .quiz-table table,.demo-review .quiz-table table{width:100%;table-layout:auto}
+.exam-question .quiz-table :is(td,th),.demo-review .quiz-table :is(td,th){font-variant-numeric:tabular-nums;padding:7px 6px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.exam-question label{overflow-wrap:anywhere}
+.exam-question label:has(input:checked){border-color:#0959a8;background:#eef6ff}
+.exam-question label input[type=radio]{width:18px;height:18px;flex-shrink:0}
+@media(max-width:500px){.exam-question .quiz-table :is(td,th),.demo-review .quiz-table :is(td,th){font-size:13px;padding:6px 3px}}
+/* 实验公式 */
+.lab-kbody .lab-formula{padding:8px 3px;background:#fff;overflow:auto;max-width:100%}
+.lab-mode-bar:has(.lab-understanding){background:white;border-color:#d1dae4}
+.lab-mode-bar:has(.lab-understanding:not(:has(.understanding-good))) .lab-mode-actions{display:none}
+.lab-mode-bar:has(.lab-understanding)>strong:first-child{display:none}
+.lab-mode-bar:has(.lab-understanding) .lab-mode-actions{order:3}
+.lab-mode-bar:has(.lab-understanding) .lab-mode-actions button{font-size:14px;border:0;color:#165a9d;background:none;box-shadow:none;padding:3px 8px}
+.lab-mode-bar .lab-understanding{border-top:0;padding:5px 0}
+.lab-understanding>strong{font-size:17px;line-height:1.6}
+.lab-understanding button.secondary{font-size:16px;line-height:1.6;box-shadow:none;border:1px solid #bfcbdf;color:#213e60;background:white;width:100%;text-align:left;padding:9px 13px;justify-content:flex-start}
+.lab-understanding button.secondary[data-choice=right]{background:#eef5fe;border-color:#2165a4}
+.lab-understanding button.secondary[data-choice=wrong]{background:#fffbf9;border-color:#b7433f}
+.lab-understanding .understanding-good{font-size:16px;line-height:1.7;color:#204b77}
+.lab-kbody :is(p,.lab-kexample){line-height:1.65}
+.lab-kbody .lab-kexample strong{white-space:normal;overflow-wrap:anywhere}

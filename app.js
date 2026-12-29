@@ -22,7 +22,7 @@
   // 公开体验不调用课堂 API；验收页使用独立浏览器存储。
   const preview = document.documentElement.dataset.mode ==="preview",
     qaMode = document.documentElement.dataset.scope ==="qa",
-    guestKey = qaMode?"ml-v31-qa:guest": "ml-v2-preview:guest";
+    guestKey = qaMode?"ml-v31-qa-r3:guest": "ml-v2-preview-r3:guest";
   const apiEnabled = !preview && location.protocol !=="file:";
   let account = null, state = LearningState.get(guestKey), key = guestKey, syncing = false, active = "ml", toastTimer;
   let labCleanup = null;
@@ -50,7 +50,7 @@
     ["practice", "错题复习", "M20 7a8 8 0 1 0 1 9 M20 3v5h-5 M12 8v4l3 2"],
     ["lab", "算法实验", "M9 3h6 M10 3v7l-6 9h16l-6-9V3 M7 15h10"],
     ["profile", "学习档案", "M4 20V4h16v16z M8 9h8 M8 13h8 M8 17h5"],
-    ["exam", "课程考核", "M6 3h12v18H6z M9 8h6 M9 12h6 M9 16l2 2 4-4"],
+    ["exam", preview?"章节自测":"课程考核", "M6 3h12v18H6z M9 8h6 M9 12h6 M9 16l2 2 4-4"],
     ["settings", "设置", "M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2"]
   ];
   function icon(path) {
@@ -96,7 +96,7 @@
   // 切换账号同时切换状态命名空间，避免混用访客与学生记录。
   function selectAccount(acc) {
     account = acc;
-    key = acc?"ml-v4:student:"+acc.id: guestKey;
+    key = acc?"ml-v4-r3:student:"+acc.id: guestKey;
     state = LearningState.get(key);
     active = catalog.courses.some(c => c.id ===state.activeCourse && c.enabled)?state.activeCourse: "ml";
     $("course").value = active;
@@ -270,7 +270,7 @@
       const core = Curriculum.core(u), solved = core.filter(resolved).length, done = completion(u), current = u ===next, pos = offset[i%8];
       const row = el("div", "trail-row");
       row.style.setProperty("--station-x", pos+"%");
-      const node = button("", () => lesson(u), "trail-node "+(done?"completed": current?"current": "upcoming")+(pos>=50?" label-left": " label-right"));
+      const node = button("", () => goto(u.id), "trail-node "+(done?"completed": current?"current": "upcoming")+(pos>=50?" label-left": " label-right"));
       node.setAttribute("aria-label", u.title+" · "+(done?"已完成，重新练习": current?"继续学习": "预习")+" · "+solved+"/"+core.length);
       const face = el("span", "node-face");
       face.append(icon(done?glyphs.check: glyphs[icons[i%8]]));
@@ -348,6 +348,17 @@
     rail.append(mini);
     const feedHeader = el("div", "feed-heading");
     feedHeader.append(el("h1", "", "学习地图"), el("span", "feed-count", completed+" / "+localUnits.length+" 关"));
+    const jumpMenu=el("select","unit-chooser");
+    jumpMenu.setAttribute("aria-label","按章节选择课堂练习");
+    jumpMenu.append(new Option("按章节选练习","",true,true));
+    for(const chapter of c.chapters.filter(ch=>ch.enabled)){
+      const chapterGroup=el("optgroup");
+      chapterGroup.label="第 "+Number(chapter.id)+" 章　"+chapter.title;
+      chapter.units.forEach((u,i)=>chapterGroup.append(new Option(Number(chapter.id)+"."+(1+Math.floor(i/2))+"　"+u.title,u.id)));
+      jumpMenu.append(chapterGroup);
+    }
+    jumpMenu.addEventListener("change",()=>{const id=jumpMenu.value;if(byUnit.has(id))goto(id)});
+    feedHeader.insertBefore(jumpMenu,feedHeader.lastChild);
     feed.append(feedHeader);
     for(const ch of c.chapters.filter(ch => ch.enabled))feed.append(chapterTrail(ch, next));
     const upcoming = el("details", "upcoming-courses"), upcomingHead = el("summary", "", "后续课程章节");
@@ -357,7 +368,7 @@
       row.append(icon(glyphs.lock), el("b", "", (Number(ch.id))+" · "+ch.title), el("span", "small", "待开放"));
       upcoming.append(row);
     });
-    feed.append(upcoming);
+    if(c.chapters.some(ch=>!ch.enabled))feed.append(upcoming);
     const progress = card("学习进度"), count = el("div", "progress-count");
     count.append(el("strong", "", Math.round(completed/localUnits.length*100)+"%"), el("span", "muted", completed+"/"+localUnits.length+" 关已通过"));
     progress.append(count, bar(completed/localUnits.length*100));
@@ -388,26 +399,26 @@
     screen.replaceChildren();
     window.scrollTo(0, 0);
     const layout = el("article", "lesson-intro "+chapterTone(unit.questions[0].chapter)), main = el("div", "lesson-main"), visual = el("aside", "lesson-example");
-    const back = button("← 学习地图", () => goto("learn"), "quiet");
-    main.append(back, el("span", "lesson-kicker", "第 "+Number(unit.questions[0].chapter)+" 章 · "+unit.topic), el("h1", "", unit.title), el("p", "lesson-concept", unit.lesson));
-    visual.append(el("h2", "", "例子"), el("p", "", Curriculum.example(unit)));
+    const back = button("← 返回学习地图", () => goto("learn"), "quiet");
+    main.append(back, el("span", "lesson-kicker", "第 "+Number(unit.questions[0].chapter)+" 章　课件第 "+unit.pages+" 页"), el("h1", "", unit.title), el("p", "lesson-concept", unit.lesson));
+    visual.append(el("h2", "", "示例"), el("p", "", Curriculum.example(unit)));
     const core = Curriculum.core(unit), extra = Curriculum.extra(unit);
     const begin = button((state.drafts?.[unit.id]?"继续练习":"开始练习")+" · "+core.length+" 题", () => start(unit), "primary lesson-start");
     if(unit.id ==="ml-01-07") {
       const output = el("pre", "notebook-output", "尚未执行");
-      let x, restarted = false;
-      begin.disabled = !completion(unit) && !state.drafts?.[unit.id];
-      const run = () => {
-        output.textContent = x ===undefined?"NameError: x 未定义":"输出 "+(2*x+1);
-        if(restarted && x !== undefined) { begin.disabled = false; output.textContent += " · 复现成功"; }
-      };
-      visual.append(el("p", "small", "重启模拟内核，再依次运行两个单元得到输出。"));
-      visual.append(el("code", "", "In [1]: x = 4"), button("运行单元 1", () => { x = 4; output.textContent = "变量 x = 4"; }, "secondary"),
-        el("code", "", "In [2]: print(2*x+1)"), button("运行单元 2", run, "secondary"),
-        button("重启模拟内核", () => { x = undefined; restarted = true; output.textContent = "内核已重启"; }, "quiet"), output,
-        el("p", "small", "此处演示变量依赖与执行顺序。"));
+      let words;
+      function restart(){
+        words=undefined;output.textContent="内核已重启。先运行第 1 格建立词表。";
+      }
+      function encode(){
+        output.textContent = words ? "输出　"+words.map(k=>"脆，有点酸".includes(k)?1:0).join("，")+"\\n第一列是 0，因为这条评论里没有“甜”。" : "还没有词表。先运行第 1 格，再回到这里。";
+      }
+      visual.append(el("p","small","在网页里试一次。第 1 格确定列顺序，第 2 格检查“脆，有点酸”里出现了哪些字。"),
+        el("code","","词表 = ['甜', '脆', '酸']"),button("运行第 1 格",()=>{words=["甜","脆","酸"];output.textContent="已建好三列　甜、脆、酸";},"secondary"),
+        el("code","","[int(字 in '脆，有点酸') for 字 in 词表]"),button("运行第 2 格",encode,"secondary"),output,
+        button("重启模拟内核",restart,"quiet"),el("p","small","重启会清除词表。试着直接运行第 2 格，观察结果有何不同。"));
     }
-    const labs = {"ml-02-01":"fit","ml-02-02":"fit","ml-02-03":"surface","ml-02-04":"train","ml-02-05":"train","ml-02-06":"plane","ml-01-06":"projection","ml-02-07":"projection"};
+    const labs = {"ml-02-01":"fit","ml-02-02":"fit","ml-02-03":"surface","ml-02-04":"train","ml-02-05":"train","ml-02-06":"plane","ml-03-03":"lift","ml-03-02":"lift","ml-07-01":"projection","ml-07-08":"projection"};
     if(labs[unit.id])visual.append(button("打开关联实验 ↗", () => { sessionStorage.setItem("ml-lab-open", labs[unit.id]); goto("lab"); }, "secondary"));
     main.append(begin,
       button("拓展练习 · "+extra.length+" 题", () => start(unit, extra), "secondary lesson-extra"));
@@ -415,7 +426,7 @@
     screen.append(layout);
   }
   // 以关卡或题目集合为草稿标识，退出后可恢复未完成练习。
-  function start(unit, subset) {
+  function start(unit, subset, questionId) {
     cleanup();
     closeRail();
     document.body.classList.remove("learn-page");
@@ -432,9 +443,15 @@
       wasExposed: q => !!state.exposures[q.id],
       inWrongbook,
       changeBook,
+      questionId,
       draft: state.drafts[draftId],
       saveDraft: d => {
         state.drafts[draftId] = d;
+        // 课程单元内可以复制当前题的网址。错题本等其他入口保留原来的返回位置。
+        const page = location.hash.slice(1), next = qs[d.index]?.id;
+        if(next && next !== page && (page === unit.id || byId.get(page)?.unit === unit.id)) {
+          history.replaceState(history.state, "", "#"+next);
+        }
         save();
       },
       clearDraft: () => {
@@ -444,6 +461,9 @@
       context: q => byUnit.get(q.unit) || unit,
       classStats: apiEnabled && account?.role ==="student" ? q => request("/api/question-stats?id="+encodeURIComponent(q.id)) : null,
       finish: (done, correct, total, assisted, first) => {
+        if(byId.get(location.hash.slice(1))?.unit === unit.id) {
+          history.replaceState(history.state, "", "#"+unit.id);
+        }
         if(!done) {
           render();
           return;
@@ -458,7 +478,7 @@
           el("p", "muted", "本轮首次独立答对 "+first+" / "+total+" · 重答属于练习"),
           bar(correct/total*100));
         if(assisted)c.append(el("p", "muted", assisted+" 道使用提示或查看答案"));
-        if(!subset && !passed)c.append(el("p", "", "核心题全部答对即可通过，未答对的题可以继续订正。"),
+        if(!subset && !passed)c.append(el("p", "", "随堂题全部答对即可通过，未答对的题可以继续订正。"),
           button("继续订正", () => start(unit), "primary wide"));
         if(passed)c.append(button("拓展练习 · "+Curriculum.extra(unit).length+" 题", () => start(unit, Curriculum.extra(unit)), "secondary wide"));
         c.append(button("返回学习路径", () => goto("learn"), "primary wide"), button("查看错题本", () => goto("practice"), "secondary wide"));
@@ -512,10 +532,10 @@
     const renderCandidates = () => {
       const query = search.value.trim().toLowerCase();
       candidates.replaceChildren();
-      const found = qs.filter(q => !inWrongbook(q) && (!query || (q.prompt+" "+(byUnit.get(q.unit)?.title || "")).toLowerCase().includes(query))).slice(0, 12);
+      const found = qs.filter(q => !inWrongbook(q) && (!query || ([q.label,q.context,q.prompt].filter(Boolean).join(" ")+" "+(byUnit.get(q.unit)?.title || "")).toLowerCase().includes(query))).slice(0, 12);
       for(const q of found) {
         const r = el("div", "wrongbook-candidate");
-        r.append(el("span", "", q.prompt), button("添加", () => {
+        r.append(el("span", "", [q.label,q.context,q.prompt].filter(Boolean).join("　")), button("添加", () => {
           changeBook(q, "add");
           refresh();
         }, "secondary"));
@@ -541,7 +561,7 @@
           main = el("div", "wrongbook-info"),
           meta = el("div", "wrongbook-meta");
         meta.append(el("span", "pill "+(corrected?"green": entry.wrongCount?"wrongbook-red": "gold"), corrected?"已订正": entry.wrongCount?"待巩固": "手动添加"), el("span", "small muted", QuizState.typeName(q)), el("span", "small muted", "答错 "+entry.wrongCount+" 次"));
-        main.append(meta, el("strong", "wrongbook-prompt", q.prompt), el("span", "small muted", byUnit.get(q.unit)?.title || ""));
+        main.append(meta, el("span","wrongbook-context",q.context || ""), el("strong", "wrongbook-prompt", q.prompt), el("span", "small muted", byUnit.get(q.unit)?.title || ""));
         if(entry.lastValue != null)main.append(el("span", "small wrongbook-answer", "最近错误作答："+displayAnswer(q, entry.lastValue)));
         const actions = el("div", "wrongbook-actions");
         const normalActions = () => {
@@ -667,6 +687,11 @@
           applyPreferences();
         }
       });
+    } else if(byId.has(page)){
+      const q = byId.get(page), unit = byUnit.get(q.unit), extra = Curriculum.extra(unit);
+      start(unit, extra.some(item => item.id === q.id) ? extra : undefined, q.id);
+    } else if(byUnit.has(page)){
+      lesson(byUnit.get(page));
     } else learn();
   }
   function openLogin() {
